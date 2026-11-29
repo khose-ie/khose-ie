@@ -1,12 +1,12 @@
 ---
-name: "architecture-configuration"
-description: "Architecture configuration documentation for the [Product-Name] application."
+name: "configuration"
+description: "Configuration documentation for the [Product-Name] application."
 version: "1.0"
 created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Architecture Configuration Documentation
+# Configuration Documentation
 
 [This document describes architecture-level configuration design, including configuration domains, sources, precedence, and governance.]
 [It should clarify what can be configured, where values come from, and how changes are controlled.]

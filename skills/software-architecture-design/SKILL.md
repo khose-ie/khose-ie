@@ -76,8 +76,8 @@ When AI completes each stage, it should summarize the findings and confirm with 
   Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
   Question Reference: 
-  [`embedded-firmware-questions.md`](./appendix/embedded-firmware-questions.md) for embedded firmware; 
-  [`application-software-questions.md`](./appendix/application-software-questions.md) for application software.
+  [`embedded-firmware-arch-questions.md`](./appendix/embedded-firmware-arch-questions.md) for embedded firmware; 
+  [`application-software-arch-questions.md`](./appendix/application-software-arch-questions.md) for application software.
 
 
 
@@ -111,9 +111,9 @@ The architecture document provides a comprehensive design of the system's archit
 
 
 
-- **File:** `architecture.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture.template.md`
+- **File:** `architecture-design.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/architecture-design.template.md`
 
 
 
@@ -123,9 +123,9 @@ The communication document provides the common used communication methods, proto
 
 
 
-- **File:** `architecture-communication.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture-communication.template.md`
+- **File:** `communication-design.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/communication-design.template.md`
 
 
 
@@ -159,9 +159,9 @@ The definition document provides detailed definitions of the system's components
 
 
 
-- **File:** `architecture-definition.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture-definition.template.md`
+- **File:** `common-definition.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/common-definition.template.md`
 
 
 
@@ -171,9 +171,9 @@ The configuration document provides detailed information about the system's conf
 
 
 
-- **File:** `architecture-configuration.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture-configuration.template.md`
+- **File:** `configuration.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/configuration.template.md`
 
 
 
@@ -185,9 +185,9 @@ The persistent data document includes the application configuration files and da
 
 
 
-- **File:** `architecture-persistent-data.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture-persistent-data.template.md`
+- **File:** `persistent-data-design.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/persistent-data-design.template.md`
 
 
 
@@ -199,21 +199,21 @@ It serves as a reference for the development team to understand how each module 
 
 
 
-- **File:** `module-design-<module-name>.md`
-- **Path:** `./docs/design/<module-name>`
-- **Template:** `./templates/architecture-module-design.template.md`
+- **File:** `[module-name]-design.md`
+- **Path:** `./docs/design/module`
+- **Template:** `./templates/example-module-design.template.md`
 
 
 
-### Decision Record Documentation
+### Decision Documentation
 
 The decision record document records all architecture decisions reached during the communication phase, including the reasons for the decisions and alternative options. It also captures any changes in the architecture design during subsequent feature design.
 
 
 
-- **File:** `architecture-decision-record.md`
-- **Path:** `./docs/design`
-- **Template:** `./templates/architecture-decision-record.template.md`
+- **File:** `architecture-design-decision.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/architecture-design-decision.template.md`
 
 
 

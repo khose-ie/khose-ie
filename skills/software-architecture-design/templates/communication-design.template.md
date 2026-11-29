@@ -1,12 +1,12 @@
 ---
-name: "architecture-communication"
-description: "Architecture communication documentation for the [Product-Name] application."
+name: "communication-design"
+description: "Communication design documentation for the [Product-Name] application."
 version: "1.0"
 created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Architecture Communication Documentation
+# Communication Design Documentation
 
 [This document describes architecture-level communication strategies, protocols, and contracts used across the system.]
 [It should include cross-terminal communication, in-system communication, and third-party integration communication.]

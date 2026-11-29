@@ -16,6 +16,7 @@ This skill provides guidance on how to effectively analyze software requirements
 The skill defineds a multiple-round of question and answer loop to collect all necessary information, discuss ambiguities and conflicts, and at last output a series of documents in Markdown.
 
 
+
 There are some basic principles for the skill itself and we list them here.
 
 - **Human Decision**: The AI shall not make any decisions in architecture design. Every decision must be made by the human user, the AI could only provide suggestions and recommendations.
@@ -34,7 +35,9 @@ This skill is going to analysis the requirements that inputed by the human user 
 
 ## Mandatory Stages
 
-You must operate in a loop across the following 5 states and are forbidden from skipping states:
+You must operate in a loop across the following states and are forbidden from skipping states:
+
+
 
 - **Stage S0: Background**
 
