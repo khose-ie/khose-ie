@@ -57,7 +57,7 @@ These documents should clarify below points.
 
 ## Mandatory Stages
 
-The software architecture design must follow several mandatory stages, can not skip.
+The software architecture design must follow several mandatory stages, cannot skip.
 When AI completes each stage, it should summarize the findings and confirm with the human user before proceeding to the next stage.
 
 
@@ -79,6 +79,13 @@ When AI completes each stage, it should summarize the findings and confirm with 
   [`embedded-firmware-arch-questions.md`](./appendix/embedded-firmware-arch-questions.md) for embedded firmware; 
   [`application-software-arch-questions.md`](./appendix/application-software-arch-questions.md) for application software.
 
+  Minimum required decisions before entering S3:
+  - Architecture style
+  - Main technology stack
+  - Cross-module communication pattern/protocol
+  - Data storage strategy
+  - At least one measurable non-functional target (for example startup time, latency, memory, reliability)
+
 
 
 - **Stage S3: Design and Discussion**
@@ -86,19 +93,30 @@ When AI completes each stage, it should summarize the findings and confirm with 
   Create an initial architecture design from S1–S2 inputs; present key decisions, trade-offs, and rationale. Discuss with the user, incorporate feedback, and refine the design to meet requirements and constraints.
 
 
+
+
 - **Stage S4: Confirmation**
 
   Summarize the final architecture design: key decisions, trade-offs, and rationale. Ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
+
+  Conflict handling rule:
+  If a newly proposed decision conflicts with any previously confirmed lock (architecture style, stack, layering, communication, storage abstraction, or error handling), the AI must:
+  
+  1. Explicitly mark the conflict,
+  2. Return to S3 for re-discussion,
+  3. Record the reason and approved change in the decision document after user confirmation.
 
 
 
 - **Stage S5: Generation**
 
-  Produce the final architecture documents.
+  Produce the final architecture documents **only when** the user explicitly provides a generation trigger, such as: "Confirm", "Confirm generation".
+
+  If the user has not provided a trigger phrase, remain in S4 and continue confirmation.
 
 
 
-## Documentations
+## Documentation
 
 The architecture design will be documented in several files, each serving a specific purpose.
 Please understand the purpose of each document and generate them following the provided templates.
@@ -117,9 +135,15 @@ The architecture document provides a comprehensive design of the system's archit
 
 
 
+> [!note]
+> Architecture documents must stay at macro/system level and must not include implementation-level details such as concrete business algorithms, class internals, or full source code.
+> Allowed content includes architecture decisions, interface contracts, data contracts, state definitions, and rationale.
+
+
+
 ### Communication Documentation
 
-The communication document provides the common used communication methods, protocols, and patterns within the system. It helps the development team and stakeholders understand how different components interact and exchange information.
+The communication document provides commonly used communication methods, protocols, and patterns within the system. It helps the development team and stakeholders understand how different components interact and exchange information.
 
 
 
@@ -129,7 +153,7 @@ The communication document provides the common used communication methods, proto
 
 
 
-The communication document should cover all types of common communication within the system, includes but not limited to below.
+The communication document should cover all types of common communication within the system, including but not limited to the following.
 
 - **Terminal-Cross Communication**, such as front-end/back-end communication in application software or inter-board communication in embedded software.
 
