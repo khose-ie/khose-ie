@@ -178,7 +178,7 @@ The architecture design documentation may be modified during function design to 
 
 Within function design, it should not alter overall architecture style, architecture hierarchy, system logic, or architecture locks without an explicit return to the architecture-design stage.
 
-Must back to the architecture-design stage if any of the following conditions are met:
+Return to the architecture-design stage if any of the following conditions are met:
 - A newly introduced module is a reusable common component (for example shared driver, global logging module, or common middleware service).
 - New global enums, error codes, message/event types, or shared contracts are introduced.
 - Linker scripts, interrupt vector tables, RTOS global configuration, or equivalent system-level runtime configuration are changed.

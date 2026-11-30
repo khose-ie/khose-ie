@@ -1,107 +1,99 @@
 ---
-id: "[function-id]"
-name: "Function Name" # A very short summary of the function, e.g., "Delete Order"
-description: "[Short description of the function]"
+id: "[requirement-id]"
+name: "Requirement Name" # A short summary, e.g., "Delete Order"
+description: "[Short description of the requirement]"
 submitter: "[submitter name, optional]"
 status: "backlog"  # optional values: backlog, implemented, outdated
 ---
 
-# [FUNCTION-ID] - [Feature Category]: [Function Name]
-
-
+# [REQUIREMENT-ID] - [Feature Category]: [Requirement Name]
 
 **Summary**
-[Describe the core objective in a very short and unambiguous sentence to let people quickly understand the purpose.]
+[Describe the core objective in one short and unambiguous sentence.]
 
 
 
 **Description**
-[Provide a detailed description of the function, including its background (if have), purpose (if have), scope, and any relevant context.]
-[If the description includes some content with a parallel relationship, please use a list to enumerate them.]
+[Provide a detailed description of the requirement, including context, purpose, scope, and constraints.]
+[If content is parallel in nature, use a list for clarity.]
 
 
 
 ## Definitions (Optional)
-[Provide detail information for the definitions if the requirement has created new one, such as UI statement, error codes.]
-[The domain-specific terminology is not in the scope of this section.]
+[Provide definitions introduced by this requirement, such as UI terms or error codes.]
+[Domain-wide terminology that already exists does not need to be repeated here.]
 
 
 
 ## Functional Cases
 
-[Describe the functional use cases in detail.]
+[Describe use cases in detail.]
 
 > [!important]
-> Use cases are intended solely as references for requirement scenarios and do not define or limit the full scope of testing.
+> Use cases are reference scenarios for requirement understanding and do not replace complete test design.
 
-| ID   | Use Case                                 | Description                  |
-| ---- | ---------------------------------------- | ---------------------------- |
-| 01   | [[Action Name]](#CASE-01: [Action Name]) | Short description of CASE-01 |
-| 02   | [[Action Name]](#CASE-02: [Action Name]) | Short description of CASE-02 |
+| ID | Use Case | Description |
+| :--- | :--- | :--- |
+| 01 | [Action Name](#case-01-action-name) | Short description of CASE-01 |
+| 02 | [Action Name](#case-02-next-action-name) | Short description of CASE-02 |
 
 
 
 ### CASE-01: [Action Name]
 
-[Provide a brief overview of the use case.]
+[Provide a brief overview of this use case.]
 
 
 
-**Conditions**:  
-[Precise conditions that trigger this action, for example the system should in some state.]
+**Conditions**:
+[Precise trigger conditions, including required system or data state.]
 
 
 
 **Normal Flow**:
+
 1. [Step one]
 2. [Step two]
-3. ...
+3. [...]
 
 
 
 **Exceptional Flows**:
 
-- **When [Condition A, e.g., out of stock]** → 
+- **When [Condition A]** →
+  [System reaction, for example rollback and return error message]
 
-    [System reaction, e.g., rollback transaction, return message xxx]
-
-
-
-- **When [Condition B, e.g., user banned]** → 
-
-    [System reaction]
+- **When [Condition B]** →
+  [System reaction]
 
 
 
 **Constraints**:
-- **Concurrency**: Use optimistic locking; on update failure show "Data has been modified, please refresh and retry"
+
+- **Concurrency**: [Concurrency rule, for example optimistic locking and retry guidance]
 
 
 
 ### CASE-02: [Next Action Name]
-(Repeat the same structure)
+
+[Repeat the same structure]
 
 
 
-## Performance and Stabilities
+## Performance and Stability (Optional)
 
-[Provide the performance and stability requirements for the function.]
-[A specification could only include the functional cases requirements and don't inlcude a performance and stability requirements, in that case this section can be omitted.]
-
-
-
+[Provide performance and stability requirements if applicable.]
+[If not applicable, this section can be omitted.]
 
 - **Performance**: Response time < 500ms (P95)
 - **Performance**: Throughput > 1000 req/s
 
 
 
-## Security and Scalability
+## Security and Scalability (Optional)
 
-[Provide the security and scalability requirements for the function.]
-[A specification could only include the functional cases requirements and don't include security and scalability requirements, in that case this section can be omitted.]
-
-
+[Provide security and scalability requirements if applicable.]
+[If not applicable, this section can be omitted.]
 
 - **Security**: Role checks required: `[Admin / Normal User / Specific Permission Code]`
 - **Scalability**: [Add specific requirements if any]
@@ -110,14 +102,14 @@ status: "backlog"  # optional values: backlog, implemented, outdated
 
 ## Appendix - Decision Records
 
-[Store all selected-choice answers the user confirmed during the clarification stage (S3 and S4) for traceability.]
+[Store key selected-choice answers confirmed during clarification (primarily from S2, then confirmed in S3/S4) for traceability.]
 
 
 
-- Q: [Question 1]  
+- Q: [Question 1]
   A: [User's confirmed answer]
 
 
 
-- Q: [Question 2]  
+- Q: [Question 2]
   A: [User's confirmed answer]
