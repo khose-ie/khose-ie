@@ -2,7 +2,7 @@
 name: software-architecture-design
 description: >
     This skill defines the principles and process for designing software architecture and is applicable to both embedded firmware and application software.
-    AI should follow this skill to ask question to the user to clarify details and give the architecture design and generate one or more architecture design documents after the user approves.
+    AI should follow this skill to ask the user questions to clarify details, provide architecture design guidance, and generate one or more architecture design documents after user approval.
 license: MIT
 metadata: 
     version: 1.0.0
@@ -15,7 +15,7 @@ This skill defines the principles and process for designing software architectur
 
 The software architecture focus on the high-level system structure includes system overview, decision of technical stacks/solutions, levels and boundaries of components and the communication between them, applicable to both embedded firmware and application software.
 
-The skill defineds a multiple-round of question and answer loop to collect all necessary information, discuss design options, and at last output a series of documents in Markdown.
+The skill defines a multi-round question-and-answer loop to collect all necessary information, discuss design options, and finally output a series of documents in Markdown.
 
 
 
@@ -27,7 +27,7 @@ There are some basic principles for the skill itself and we list them here.
 
 - **Iterative Process**: The AI shall follow an iterative process of questioning, discussion, and refinement to ensure that all aspects of the architecture are thoroughly considered and agreed upon by the human user.
 
-- **Checkpoints**: Every step could not be continued to push unless all points have been checked and there is an agreement between the AI and the human user. Otherwise the human user confirm to continue without the agreement.
+- **Checkpoints**: Every step cannot proceed unless all points have been checked and there is agreement between the AI and the human user. Otherwise, the human user must confirm continuation without agreement.
 
 
 

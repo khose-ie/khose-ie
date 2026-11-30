@@ -1,6 +1,6 @@
 ## Embedded Firmware Function Design Questions
 
-This document lists the question dimensions used to gather information for a vertical firmware feature that may cross HAL, driver, service, application, communication, storage, and diagnostic modules.
+This document lists question dimensions used to gather information for a vertical firmware feature that may span HAL, driver, service, application, communication, storage, and diagnostic modules.
 
 
 

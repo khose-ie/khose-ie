@@ -1,8 +1,8 @@
 ## Application Software Function Design Questions
 
-This document lists the question dimensions that should be used to gather the information required for application-software function design.
+This document lists the question dimensions used to gather the information required for application software function design.
 
-The checking points are organized by category to ensure comprehensive coverage of vertical feature flows across modules.
+The checkpoints are organized by category to ensure comprehensive coverage of vertical feature flows across modules.
 
 
 

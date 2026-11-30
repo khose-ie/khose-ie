@@ -7,13 +7,13 @@ version: "1.0"
 # [Feature-Name] Function Design
 
 [This document defines the end-to-end design of one software feature.]
-[Describe the complete vertical flow across the modules involved, while module-design documents remain responsible for horizontal module structure.]
+[Describe the complete vertical flow across the involved modules, while module design documents remain responsible for horizontal module structure.]
 
 
 
 | Module | Description |
 | :--- | :--- |
-| Module | Describe how does this module join in this function. |
+| Module | Describe how this module participates in this function. |
 
 
 

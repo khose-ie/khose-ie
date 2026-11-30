@@ -102,7 +102,7 @@ For the technology stack, consider the following questions.
 
 - **CLI Frameworks**
 
-  What command-line interface frameworks, libraries are expected or preferred for the system?
+  Which command-line interface frameworks and libraries are expected or preferred for the system?
 
   Examples include CLI parsing libraries (e.g., Cobra for Go, argparse for Python, clap for Rust), command dispatch frameworks, and terminal UI libraries.
 
@@ -110,7 +110,7 @@ For the technology stack, consider the following questions.
 
 - **Frontend Frameworks**
 
-  What frontend frameworks, libraries are expected or preferred for the system?
+  Which frontend frameworks and libraries are expected or preferred for the system?
 
   Examples include desktop frontend frameworks (e.g., Electron, Tauri, Flutter), and UI component libraries.
 
@@ -118,7 +118,7 @@ For the technology stack, consider the following questions.
 
 - **Backend Frameworks**
 
-  What backend frameworks, libraries are expected or preferred for the system?
+  Which backend frameworks and libraries are expected or preferred for the system?
 
   Examples include desktop backend frameworks.
 
@@ -126,7 +126,7 @@ For the technology stack, consider the following questions.
 
 - **Communication Frameworks**
 
-  What communication frameworks, libraries are expected or preferred for the system?
+  Which communication frameworks and libraries are expected or preferred for the system?
 
   Examples include HTTP clients and servers, gRPC libraries, message queue clients, and event bus libraries.
 
@@ -167,11 +167,11 @@ For the technology stack, consider the following questions.
 
   How should the system's layered structure be organized? 
 
-  Recommended to use 4 layers. View Layer -> Depiction Layer -> App Layer -> Core Layer -> Platform Layer.
+  It is recommended to use five layers: View Layer -> Depiction Layer -> App Layer -> Core Layer -> Platform Layer.
 
   - **View Layer**: Handles the presentation and user interface.
-  - **Depiction Layer**: Provide the depiction logic and data for view layer.
-  - **App Layer**: Contains the application logic and orchestrates interactions between layers, includes plugins and extensions.
+  - **Depiction Layer**: Provides the depiction logic and data for the view layer.
+  - **App Layer**: Contains application logic and orchestrates interactions between layers, including plugins and extensions.
   - **Core Layer**: Encapsulates the core business logic and domain models.
   - **Platform Layer**: Deals with platform-specific implementations and integrations.
 
@@ -201,7 +201,7 @@ For the technology stack, consider the following questions.
 - **Frontend-to-Backend Communication**
 
   What communication method should be used between the frontend and backend?
-  If the choiced framework has includes the communication methods (like Tauri), you may follow the framework's recommended approach.
+  If the chosen framework includes communication methods (such as Tauri), you may follow the framework's recommended approach.
 
   Recommended List.
   A. Web-based Technology: RESTful APIs (HTTP/HTTPS), GraphQL, WebSockets

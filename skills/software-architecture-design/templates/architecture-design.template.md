@@ -16,7 +16,7 @@ This document outlines the architecture design for the [Product-Name] applicatio
 ## Product Overview
 
 [This section provides an overview of the [Product-Name], including its purpose, target users, usage scenarios, scope and some basic system running strategies.]
-[Desribe the basic information of the [Product-Name] in this block.]
+[Describe the basic information of the [Product-Name] in this block.]
 
 
 
@@ -51,7 +51,7 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 [Make a table to list all hardware device here and describe the most important things of them one by one in the sub chapters below.]
 
-[All devices could be divided to `PCB`, `Digital Device`, `Network Device`, `Sensor`, `Actuator`, and `External Device`. `PCB` means the softwares we described are running on it. `Digital Device` refers to devices like displays or input peripherals. `Network Device` includes routers, switches, and other networking hardware. `Sensor` and `Actuator` are self-explanatory, while `External Device` covers any other hardware interacting with the system externally.]
+[All devices can be divided into `PCB`, `Digital Device`, `Network Device`, `Sensor`, `Actuator`, and `External Device`. `PCB` means the software we describe runs on it. `Digital Device` refers to devices such as displays or input peripherals. `Network Device` includes routers, switches, and other networking hardware. `Sensor` and `Actuator` are self-explanatory, while `External Device` covers any other hardware interacting with the system externally.]
 
 
 
@@ -73,10 +73,10 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 [The horizontal view focuses on the interactions and dependencies between different modules at the same layer, while the vertical view illustrates the layering and how modules in different layers interact with each other.]
 
-[If the system has multiple softwares, the horizontal view should be started to be described in the interactions between these softwares and each software should be described in terms of its internal modules and their interactions.]
-[The vertical view should describe all these softwares also. ]
+[If the system has multiple software systems, the horizontal view should start by describing interactions among these software systems, and each software system should then be described in terms of its internal modules and their interactions.]
+[The vertical view should also describe all of these software systems.]
 
-[If the system has multiple softwares, below chapters could be wrote for each software individually in a independent Markdown file and name with `architecture-modules-<software-name>.md`]
+[If the system has multiple software systems, the chapters below can be written for each software system individually in an independent Markdown file named `architecture-modules-<software-name>.md`.]
 
 
 
@@ -105,7 +105,7 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 
 
-[Then list all softwares or modules in a table format to provide an overview and also draw the corresponding diagrams to illustrate their interactions.]
+[Then list all software systems or modules in table format to provide an overview and draw corresponding diagrams to illustrate their interactions.]
 
 
 | Software/Module | Description | Layer |
