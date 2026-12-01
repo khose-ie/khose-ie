@@ -15,6 +15,8 @@ This skill provides guidance for effective software requirement analysis, ensuri
 
 The skill defines a multi-round question-and-answer loop to collect all required information, resolve ambiguities and conflicts, and finally output requirement documents in Markdown.
 
+
+
 There are several core principles for this skill:
 
 - **Human Decision**: The AI must not make requirement decisions on behalf of the user. The user makes all decisions; the AI provides recommendations and alternatives.
@@ -29,59 +31,112 @@ This skill aims to analyze user-provided requirements and produce clear, unambig
 
 
 
+## Inputs and Basis
+
+This skill requires user-provided project context and the target requirement's raw ideas, assumptions, intent, constraints, and open questions.
+
+
+
+Before entering Stage S1, collect project baseline information, including:
+
+- Background: why the work is needed.
+- Product objective: what is being built.
+- Target use cases, with examples.
+- Key operational logic.
+- High-level architecture context.
+
+
+
+If this baseline is already documented in known project documents, summarize it and explicitly confirm with the user that it is sufficient.
+If the information is missing or incomplete, continue collecting baseline information until it is sufficient to proceed.
+
+
+
+
+## Core Constraints
+
+When using this skill, AI must follow the constraints below.
+
+
+
+### Decision and Scope
+
+- Do not make requirement decisions on behalf of the user. Provide recommendations and alternatives, but leave decisions to the user.
+- Keep the requirement within the confirmed scope. Do not add assumptions or features that are not supported by user input or project context.
+- If missing information would materially affect behavior, boundaries, or acceptance criteria, ask for clarification before specification.
+
+
+
+### Traceability and Consistency
+
+- Trace each requirement to its source use case, action, reaction, or boundary condition.
+- Keep functional requirements, non-functional requirements, use cases, and decision records consistent.
+- Record key decision questions and approved answers in the generated document for traceability.
+
+
+
+### Output Boundaries
+
+- Do not generate the specification until the user provides an explicit generation trigger.
+- If the baseline or requirement is incomplete, remain in the clarification and confirmation stages rather than filling gaps by invention.
+- Use the provided template and output path conventions for the final specification.
+
+
+
 ## Mandatory Stages
 
-You must operate in a loop across the following states and must not skip states:
+The skill works in a structured loop across multiple stages to ensure complete and reviewable requirement specifications.
+
+AI must operate in a loop across the following stages and must not skip stages.
+
+| No.  | Stage                                         |
+| ---- | --------------------------------------------- |
+| 1    | [S1 - Idea Collection](#s1---idea-collection) |
+| 2    | [S2 - Question](#s2---question)               |
+| 3    | [S3 - Discussion](#s3---discussion)           |
+| 4    | [S4 - Confirmation](#s4---confirmation)       |
+| 5    | [S5 - Generation](#s5---generation)           |
 
 
 
-- **Stage S0: Background**
+### S1 - Idea Collection
 
-  Ask the user for project baseline information, including background (why this is being done), product objective (what is being built), target use cases (with examples), key operational logic, and high-level architecture context.
-
-  If this baseline is already documented in known project documents, summarize it and explicitly confirm with the user that S0 can be skipped.
-  If the information is missing or incomplete, continue S0 until it is sufficient to proceed.
+Collect the user's raw ideas, assumptions, and intent for the target requirement. Extract core actions, objects, goals, constraints, and open questions. Ask clarifying questions until scope and intent are clear enough to proceed.
 
 
 
-- **Stage S1: Idea Collection**
+### S2 - Question
 
-  Collect the user's raw ideas, assumptions, and intent for the target requirement. Extract core actions, objects, goals, constraints, and open questions. Ask clarifying questions until scope and intent are clear enough to proceed.
+Ask detailed questions to resolve S1 ambiguities and gaps. Confirm that three dimensions (Action / Reaction / Boundary) are complete and accurate before writing the specification.
 
+Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
+Proceed only after all key questions are resolved and the user confirms the information is sufficient.
 
+Question reference:
 
-- **Stage S2: Question**
-
-  Ask detailed questions to resolve S1 ambiguities and gaps. Confirm that three dimensions (Action / Reaction / Boundary) are complete and accurate before writing the specification.
-
-  Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
-  Proceed only after all key questions are resolved and the user confirms the information is sufficient.
-
-  Question reference:
-
-  - [`common-requirement-questions.md`](./appendix/common-requirement-questions.md)
+- [`common-requirement-questions.md`](./appendix/common-requirement-questions.md)
 
 
 
-- **Stage S3: Discussion**
+### S3 - Discussion
 
-  Based on information from S1 and S2, plus any additional user-provided context, provide suggestions to improve requirement quality (clarity, consistency, testability, and scope boundaries). List suggestions and wait for user feedback.
-
-
-
-- **Stage S4: Confirmation**
-
-  Summarize the final specification and ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
+Based on information from S1 and S2, plus any additional user-provided context, provide suggestions to improve requirement quality (clarity, consistency, testability, and scope boundaries). List suggestions and wait for user feedback.
 
 
 
-- **Stage S5: Generation**
+### S4 - Confirmation
 
-  Produce the final requirement specification document(s) **only when** the user explicitly provides a generation trigger, such as "I confirm" or "confirm generation".
+Summarize the final specification and ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
 
-  If no explicit generation trigger is provided, remain in S4 and continue confirmation.
 
-  Record all key decision questions asked in S2 at the end of each generated document for traceability, typically under an "Appendix - Decision Records" section.
+
+### S5 - Generation
+
+Produce the final requirement specification document(s) **only when** the user explicitly provides a generation trigger, such as "I confirm" or "confirm generation".
+
+If no explicit generation trigger is provided, remain in S4 and continue confirmation.
+
+Record all key decision questions asked in S2 at the end of each generated document for traceability, typically under an "Appendix - Decision Records" section.
 
 
 
@@ -111,5 +166,4 @@ If the user does not provide an output path, you must ask for it before generati
 > [!note] 
 >
 > For example, if the feature category is `order-management` and the requirement is `delete-order`, place it under `./docs/specifications/order-management` with a file name such as `req-001-delete-order.md`. `req-001` can be a local repository identifier or an external identifier (for example, from Jira).
-
 

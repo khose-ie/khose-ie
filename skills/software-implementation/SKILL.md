@@ -1,7 +1,8 @@
 ---
 name: software-implementation
 description: >
-  This skill involves the implementation of software projects, including setting up the development environment, organizing the repository structure, writing idiomatic and high-quality Rust code, building the project, linting with Clippy, and running tests to ensure functionality and code quality.
+  This skill involves the implementation of software projects, including setting up the development environment, organizing the repository structure, writing idiomatic and high-quality code, building, static analysis, and running tests to ensure functionality and code quality.
+  This skill is a general code implementation skill applicable to various programming languages and project types.
 license: MIT
 metadata:
   version: 1.0.0

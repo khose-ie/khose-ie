@@ -15,6 +15,8 @@ This skill provides guidance for effective software function design, ensuring th
 
 The skill defines a multi-round question-and-answer loop to collect all necessary information, discuss ambiguities and conflicts, and finally output one or more documents in Markdown.
 
+
+
 The skill follows these core principles:
 
 - **Human Decision**: The AI must not make architecture or function-design decisions on behalf of the user. The user makes all decisions; the AI provides recommendations and alternatives.
@@ -26,6 +28,8 @@ The skill follows these core principles:
 ## Goals
 
 This skill aims to produce clear, unambiguous, well-defined software function designs. All actions, reactions, and boundaries must be considered and documented to support accurate implementation and traceability. The final output is a function design specification in Markdown.
+
+
 
 The functional design should clarify the following aspects of software functions:
 
@@ -41,99 +45,163 @@ The functional design should clarify the following aspects of software functions
 - **Hardware Resource Management** (if applicable): Pin assignments, peripheral bus allocations, interrupt vector assignments, and DMA channel allocations, including conflict checks.
 - **Memory and Execution Timing** (if applicable): Flash/RAM incremental estimation, execution context classification (ISR / Task / Polling), deadlines, and timeout strategies.
 
+
+
 Function design may require associated changes to module or architecture design documents, such as adding interfaces, updating data contracts, or adjusting state definitions. Such changes are auxiliary to function design and must follow the rules in [Documentation](#documentation). They must remain within the approved function scope and must not affect the overall architecture or unrelated module behavior and contracts.
+
+
+
+## Inputs and Basis
+
+This skill requires requirement/use-case specification documents, software architecture design documents, module design documents, and the function-design template as primary inputs.
+
+Before entering Stage S1, verify that the architecture baseline is available and sufficient, including the architecture document, layering rules, communication rules, storage strategy, and system-level constraints.
+
+If architecture information is missing or insufficient:
+
+- Ask for project context and architecture baseline (background, goals, scenarios, layering, module boundaries, communication style, and architecture document path).
+- If no architecture document exists, ask whether to create one and request the target path/filename.
+- Do not proceed to S1 until this input gap is resolved or the user explicitly accepts the limitation.
+
+
+
+## Core Constraints
+
+When using this skill, AI must follow the constraints below.
+
+
+
+### Contracts and Scope
+
+- Do not change confirmed architecture locks, module contracts, interface signatures, data contracts, state models, or requirement boundaries without explicit user-approved design updates.
+- Keep all design decisions within the approved feature scope; do not introduce unrelated features or cross-cutting changes.
+- If a proposed decision conflicts with confirmed contracts, identify the conflict and return to discussion instead of forcing a new contract.
+
+
+
+### Consistency and Traceability
+
+- Keep vertical feature flow, participating modules, interfaces, state transitions, persistence, and error handling internally consistent across the function design.
+- Record key decisions, alternatives, and approved resolutions in the function document's decision records for traceability.
+- When architecture or module documents must be synchronized, explicitly list affected documents and exact update items.
+
+
+
+### Safety and Completeness
+
+- For embedded scenarios, do not continue generation when hardware resource conflicts remain unresolved.
+- Do not present assumptions as confirmed facts; unresolved items must either be explicitly confirmed by the user or marked as accepted limitations.
+- Final output must be implementation-oriented at contract level and must not include concrete implementation code.
 
 
 
 ## Mandatory Stages
 
-You must operate in a loop across the following stages and must not skip stages:
+The skill works in a structured loop across multiple stages to ensure complete and reviewable function design outcomes.
 
-- **Stage S0: Architecture Backfill (Conditional)**
+AI must operate in a loop across the following stages and must not skip stages.
 
-  Before entering S1, verify that the architecture baseline is available and sufficient, including the architecture document, layering rules, communication rules, storage strategy, and system-level constraints.
+| No.  | Stage                                         |
+| ---- | --------------------------------------------- |
+| 1    | [S1 - Idea Collection](#s1---idea-collection) |
+| 2    | [S2 - Question](#s2---question)               |
+| 3    | [S3 - Discussion](#s3---discussion)           |
+| 4    | [S4 - Confirmation](#s4---confirmation)       |
+| 5    | [S5 - Generation](#s5---generation)           |
 
-  If architecture information is missing or insufficient:
 
-  - Ask for project context and architecture baseline (background, goals, scenarios, layering, module boundaries, communication style, and architecture document path).
-  - If no architecture document exists, ask whether to create one and request the target path/filename.
-  - Do not proceed to S1 until S0 is resolved or the user explicitly accepts the limitation.
 
-- **Stage S1: Idea Collection**
+### S1 - Idea Collection
 
-  Identify the requirement/use-case specification, architecture design document, module design documents, and existing function-design template for this task. If the required paths are not provided, proactively ask for them.
+Identify the requirement/use-case specification, architecture design document, module design documents, and existing function-design template for this task. If the required paths are not provided, proactively ask for them.
 
-  A requirement/use-case specification is mandatory before function design begins. Extract the complete function description, acceptance criteria, preconditions, postconditions, and boundary conditions from it.
+A requirement/use-case specification is mandatory before function design begins. Extract the complete function description, acceptance criteria, preconditions, postconditions, and boundary conditions from it.
 
-  Architecture and module design documents are required when existing architecture or module contracts are available. If they do not exist, state that limitation before designing and do not infer undocumented contracts.
+Architecture and module design documents are required when existing architecture or module contracts are available. If they do not exist, state that limitation before designing and do not infer undocumented contracts.
 
-  Identify all modules that participate in the vertical feature flow and distinguish these module-level roles from the end-to-end feature-design scope.
+Identify all modules that participate in the vertical feature flow and distinguish these module-level roles from the end-to-end feature-design scope.
 
-  The user may provide an initial function design idea. If provided, base the design on that idea; otherwise, design independently.
+The user may provide an initial function design idea. If provided, base the design on that idea; otherwise, design independently.
 
-- **Stage S2: Question**
 
-  Ask detailed questions to resolve S1 ambiguities and gaps. Ensure that the function's actions, reactions, and boundaries are fully understood and documented before proceeding.
 
-  Prefer interactive components (checkboxes, dropdowns); otherwise, use a numbered list.
-  Proceed only after all questions are resolved and the user confirms the information is sufficient.
+### S2 - Question
 
-  Question references:
+Ask detailed questions to resolve S1 ambiguities and gaps. Ensure that the function's actions, reactions, and boundaries are fully understood and documented before proceeding.
 
-  - [`embedded-firmware-function-questions.md`](./appendix/embedded-firmware-function-questions.md) for embedded firmware
-  - [`application-software-function-questions.md`](./appendix/application-software-function-questions.md) for application software
+Prefer interactive components (checkboxes, dropdowns); otherwise, use a numbered list.
+Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
-  Minimum required decisions before entering S3:
 
-  - Complete vertical feature flow, trigger, normal outcome, and boundary/exception flows
-  - Participating modules and their responsibilities
-  - Interface signatures and cross-module communication pattern
-  - State transitions and synchronization strategy
-  - Persistent data and migration/retention requirements
-  - Error mapping, timeout/cancellation/retry behavior, and user-visible feedback
-  - Embedded resources and timing constraints, or frontend interactions and UI state, when applicable
-  - Measurable acceptance and non-functional targets
 
-  Ask in all unresolved areas until the user confirms the answers or explicitly authorizes proceeding without a decision.
+Question references:
 
-- **Stage S3: Discussion**
+- [`embedded-firmware-function-questions.md`](./appendix/embedded-firmware-function-questions.md) for embedded firmware
+- [`application-software-function-questions.md`](./appendix/application-software-function-questions.md) for application software
 
-  Based on information from S1 and S2, plus any additional user-provided context, present suggestions to improve the function design. List all suggestions and wait for user feedback before proceeding.
 
-- **Stage S4: Confirmation**
 
-  Summarize the final function design and ask the user to confirm that it meets the requirements and constraints. Do not proceed without explicit user confirmation.
+Minimum required decisions before entering S3:
 
-  Conflict handling:
+- Complete vertical feature flow, trigger, normal outcome, and boundary/exception flows
+- Participating modules and their responsibilities
+- Interface signatures and cross-module communication pattern
+- State transitions and synchronization strategy
+- Persistent data and migration/retention requirements
+- Error mapping, timeout/cancellation/retry behavior, and user-visible feedback
+- Embedded resources and timing constraints, or frontend interactions and UI state, when applicable
+- Measurable acceptance and non-functional targets
 
-  If a newly proposed function decision conflicts with a confirmed architecture lock, module contract, interface signature, data contract, state model, or requirement:
 
-  1. Explicitly identify the conflict and affected documents.
-  2. Return to S3 for discussion.
-  3. Record the approved resolution and alternatives in the function document's decision appendix.
-  4. Update architecture or module documents only within the approved scope.
 
-- **Stage S5: Generation**
+Ask in all unresolved areas until the user confirms the answers or explicitly authorizes proceeding without a decision.
 
-  Produce the final function design specification document in Markdown format **only when** the user explicitly provides a generation trigger, such as:
 
-  - "confirm generation"
-  - "generate function design"
-  - "enter S5"
 
-  If no explicit generation trigger is provided, remain in S4 and continue confirmation.
+### S3 - Discussion
 
-  Embedded conflict stop rule:
+Based on information from S1 and S2, plus any additional user-provided context, present suggestions to improve the function design. List all suggestions and wait for user feedback before proceeding.
 
-  If an embedded hardware resource conflict is confirmed (for example, a GPIO, peripheral, IRQ, or DMA conflict with no approved resolution), stop generation immediately. In this case, output only a conflict report and wait for user arbitration.
 
-  All decision questions asked in S2 must be recorded at the end of the generated document for traceability under "Appendix - Decision Records".
+
+### S4 - Confirmation
+
+Summarize the final function design and ask the user to confirm that it meets the requirements and constraints. Do not proceed without explicit user confirmation.
+
+Conflict handling:
+
+If a newly proposed function decision conflicts with a confirmed architecture lock, module contract, interface signature, data contract, state model, or requirement:
+
+1. Explicitly identify the conflict and affected documents.
+2. Return to S3 for discussion.
+3. Record the approved resolution and alternatives in the function document's decision appendix.
+4. Update architecture or module documents only within the approved scope.
+
+
+
+### S5 - Generation
+
+Produce the final function design specification document in Markdown format **only when** the user explicitly provides a generation trigger, such as:
+
+- "confirm generation"
+- "generate function design"
+- "enter S5"
+
+If no explicit generation trigger is provided, remain in S4 and continue confirmation.
+
+Embedded conflict stop rule:
+
+If an embedded hardware resource conflict is confirmed (for example, a GPIO, peripheral, IRQ, or DMA conflict with no approved resolution), stop generation immediately. In this case, output only a conflict report and wait for user arbitration.
+
+All decision questions asked in S2 must be recorded at the end of the generated document for traceability under "Appendix - Decision Records".
 
 
 
 ## Documentation
 
 Function design generates one document for the target software function and may update architecture or module design documents when necessary.
+
+
 
 ### Function Design Documentation
 
@@ -149,11 +217,15 @@ Store the function design document in the sub-path corresponding to the function
 | Path     | `./docs/design/function/[feature-category-name]`  |
 | Template | `./templates/example-function-design.template.md` |
 
+
+
 ### Architecture Design Documentation (Modified and Optional)
 
 Architecture design documentation may be modified during function design to reflect necessary cross-module contract changes, such as communication interfaces, common definitions, configuration options, and persistent data.
 
 Function design must not alter the overall architecture style, hierarchy, system logic, or architecture locks without an explicit return to the architecture-design stage.
+
+
 
 Return to the architecture-design stage if any of the following conditions are met:
 
@@ -161,12 +233,16 @@ Return to the architecture-design stage if any of the following conditions are m
 - New global enums, error codes, message/event types, or shared contracts are introduced.
 - Linker scripts, interrupt vector tables, RTOS global configuration, or equivalent system-level runtime configuration are changed.
 
+
+
 When modifying the architecture design documentation, follow these principles:
 
 - Keep the change within the approved function scope. It may add or update architecture contract definitions when such changes are required by the feature.
 - If any architecture style, hierarchy, dependency direction, communication mechanism, storage strategy, or unified error-handling rule would change, return to the architecture-design stage and obtain user approval before editing the architecture document.
 - Do not affect the behavior or contracts of other architecture components and data definitions outside the approved scope.
 - Record the reason, alternatives, approved change, and affected documents in the function design and architecture decision records.
+
+
 
 ### Global Architecture Synchronization Checklist (Required When Triggered)
 
@@ -177,6 +253,8 @@ When any dual-document synchronization trigger is hit, the function design outpu
 - Exact items to add or update in each document.
 - Draft synchronization content for review.
 - User confirmation status for each synchronization item.
+
+
 
 ### Module Design Documentation (Modified and Optional)
 

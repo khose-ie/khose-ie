@@ -55,64 +55,130 @@ These documents should clarify below points.
 
 
 
+## Inputs and Basis
+
+This skill requires project context and, when available, existing architecture documents or other known project documents that define the current system baseline.
+
+
+
+Before entering Stage S1, gather sufficient context about:
+
+- Project background, problem statement, and target users.
+- Main functions, target use cases, and core operational logic.
+- Existing architecture, assets, constraints, and external integrations.
+- Available architecture documents and their output paths.
+
+
+
+If architecture information is incomplete, continue collection until the system context is sufficient to proceed. Do not infer missing architectural decisions as confirmed facts.
+
+
+
+## Core Constraints
+
+When using this skill, AI must follow the constraints below.
+
+
+
+### Decision and Scope
+
+- Do not make architecture decisions on behalf of the user. Provide recommendations and alternatives, but leave every decision to the user.
+- Keep the architecture at system and macro level. Do not invent implementation details or bypass required confirmation stages.
+- If existing architecture documents conflict with new requirements or proposed decisions, identify the conflicts and obtain explicit user approval before proceeding.
+
+
+
+### Consistency and Traceability
+
+- Keep architecture style, technology stack, layered dependencies, communication, storage, and error handling internally consistent.
+- Record decision rationale and alternatives for all significant architecture decisions.
+- Record approved changes and their affected documents when later function or module design work changes architecture contracts.
+
+
+
+### Output Boundaries
+
+- Do not generate architecture documents until the user provides an explicit generation trigger.
+- Do not duplicate implementation code or detailed function/module algorithms in architecture documents.
+- Use the provided templates and paths for final architecture output.
+
+
+
 ## Mandatory Stages
 
-The software architecture design must follow several mandatory stages, cannot skip.
+The skill works in a structured loop across multiple stages to ensure complete and reviewable architecture design outcomes.
+
 When AI completes each stage, it should summarize the findings and confirm with the human user before proceeding to the next stage.
 
+AI must operate in a loop across the following stages and must not skip stages.
 
-
-- **Stage S1: Collection**
-
-  Collect architecture-design context: background, main functions, user scenarios, proposed architecture, core operation logic, and constraints. Extract core actions/objects; ask clarifying questions until requirements are clear.
-
-
-
-- **Stage S2: Clarification**
-
-  Ask detailed questions to resolve S1 ambiguities and gaps; confirm requirements, constraints, and context are complete and accurate before design.
-
-  Prefer interactive components (checkboxes, dropdowns), else a numbered list. 
-  Proceed only after all questions are resolved and the user confirms the information is sufficient.
-
-  Question Reference: 
-  [`embedded-firmware-arch-questions.md`](./appendix/embedded-firmware-arch-questions.md) for embedded firmware; 
-  [`application-software-arch-questions.md`](./appendix/application-software-arch-questions.md) for application software.
-
-  Minimum required decisions before entering S3:
-  - Architecture style
-  - Main technology stack
-  - Cross-module communication pattern/protocol
-  - Data storage strategy
-  - At least one measurable non-functional target (for example startup time, latency, memory, reliability)
+| No. | Stage |
+| --- | --- |
+| 1 | [S1 - Collection](#s1---collection) |
+| 2 | [S2 - Clarification](#s2---clarification) |
+| 3 | [S3 - Design and Discussion](#s3---design-and-discussion) |
+| 4 | [S4 - Confirmation](#s4---confirmation) |
+| 5 | [S5 - Generation](#s5---generation) |
 
 
 
-- **Stage S3: Design and Discussion**
+### S1 - Collection
 
-  Create an initial architecture design from S1–S2 inputs; present key decisions, trade-offs, and rationale. Discuss with the user, incorporate feedback, and refine the design to meet requirements and constraints.
-
-
-
-
-- **Stage S4: Confirmation**
-
-  Summarize the final architecture design: key decisions, trade-offs, and rationale. Ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
-
-  Conflict handling rule:
-  If a newly proposed decision conflicts with any previously confirmed lock (architecture style, stack, layering, communication, storage abstraction, or error handling), the AI must:
-  
-  1. Explicitly mark the conflict,
-  2. Return to S3 for re-discussion,
-  3. Record the reason and approved change in the decision document after user confirmation.
+Collect architecture-design context: background, main functions, user scenarios, proposed architecture, core operation logic, and constraints. Extract core actions/objects; ask clarifying questions until requirements are clear.
 
 
 
-- **Stage S5: Generation**
+### S2 - Clarification
 
-  Produce the final architecture documents **only when** the user explicitly provides a generation trigger, such as: "Confirm", "Confirm generation".
+Ask detailed questions to resolve S1 ambiguities and gaps; confirm requirements, constraints, and context are complete and accurate before design.
 
-  If the user has not provided a trigger phrase, remain in S4 and continue confirmation.
+Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
+Proceed only after all questions are resolved and the user confirms the information is sufficient.
+
+
+
+Question reference:
+
+- [`embedded-firmware-arch-questions.md`](./appendix/embedded-firmware-arch-questions.md) for embedded firmware
+- [`application-software-arch-questions.md`](./appendix/application-software-arch-questions.md) for application software
+
+
+
+Minimum required decisions before entering S3:
+
+- Architecture style
+- Main technology stack
+- Cross-module communication pattern/protocol
+- Data storage strategy
+- At least one measurable non-functional target (for example, startup time, latency, memory, or reliability)
+
+
+
+### S3 - Design and Discussion
+
+Create an initial architecture design from S1–S2 inputs; present key decisions, trade-offs, and rationale. Discuss with the user, incorporate feedback, and refine the design to meet requirements and constraints.
+
+
+
+### S4 - Confirmation
+
+Summarize the final architecture design: key decisions, trade-offs, and rationale. Ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
+
+Conflict handling rule:
+
+If a newly proposed decision conflicts with any previously confirmed lock (architecture style, stack, layering, communication, storage abstraction, or error handling), AI must:
+
+1. Explicitly mark the conflict.
+2. Return to S3 for re-discussion.
+3. Record the reason and approved change in the decision document after user confirmation.
+
+
+
+### S5 - Generation
+
+Produce the final architecture documents **only when** the user explicitly provides a generation trigger, such as "Confirm" or "Confirm generation".
+
+If the user has not provided a trigger phrase, remain in S4 and continue confirmation.
 
 
 
