@@ -23,8 +23,6 @@ Some rules are common, some rules are only for std, some rules are only for no-s
 
 The skill mainly includes the following parts:
 
-- Environment Setup, includes the check and installation guide of compiler toolchains, package management toolkit, static analysis tools and unit testing tools. Please refer to `env-setup.md`.
-- Configuration, includes Git repository initialization, attribute configuration, and version control best practices. Please refer to `configuration.md`.
-- Project Structure, includes file and directory organization methods. Please refer to `project-structure.md`.
-- Code Rules, includes the coding rules and best practices of idiomatic Rust, error handling, async programming, and performance optimization. Please refer to `code-rules.md`.
-- Testing, includes unit tests, integration tests, and best practices for testing Rust code. Please refer to `test.md`.
+- Setup, includes the check and installation guide of compiler toolchains, package management toolkit, static analysis tools and unit testing tools. Please refer to `setup.md`.
+
+- Rules, includes the rules in Rust programming, including code best practices (ownership and borrowing, memory optimization, concurrency and async), API design and error handling, documentation, project organization, static analysis and testing. Please refer to `rules.md`.

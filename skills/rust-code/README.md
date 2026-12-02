@@ -5,12 +5,7 @@ This skill helps developers write idiomatic, production-ready Rust code. It prov
 The main references include:
 
 - `SKILL.md` - Skill overview and usage scope
-- `env-setup.md` - Rust development environment setup
-- `configuration.md` - Repository and project configuration
-- `project-structure.md` - Recommended Rust project layout
-- `code-rules.md` - Categorized Rust coding best practices
-- `test.md` - Testing guidance
-- `rules/` - Detailed rule documents with examples
+- `setup.md` - Rust development environment setup
+- `rules.md` - Categorized Rust coding best practices
 
 **This skill is based on [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills). Special thanks to [Leonardo Montini](https://github.com/leonardomso) for the original work.**
-ß
