@@ -1,5 +1,5 @@
 ---
-name: code-rust
+name: rust-code
 description: >
   Implements software features, modules, and refactors in idiomatic, production-ready Rust.
   Use when writing or modifying Rust code, resolving ownership or borrow-checker errors, designing APIs with traits and generics, handling errors with Result/thiserror/anyhow, writing async Rust with Tokio, improving performance, or running cargo, clippy, fmt, and test workflows.
@@ -10,14 +10,16 @@ metadata:
   author: Khose-ie<khose-ie@outlook.com>
 ---
 
-# Software Implementation in Rust
+# Rust Code Skill
 
 The skill provides a comprehensive guide to write idiomatic, high-quality and production-ready Rust code.
-It covers topics such as ownership and borrowing, lifetimes, error handling, async programming, performance optimization, and best practices for using Cargo, Clippy, and Rustfmt.
+It covers topics such as ownership and borrowing, lifetimes, error handling, async programming, performance optimization, and best practices for using `Cargo`, `Clippy`, and `Rustfmt`.
 
 Rust could be divided into two parts: general Rust (with std) and embedded-specific Rust (no-std).
 Always use no-std for embedded mcu development and use std for embedded Linux development or general-purpose applications.
 Some rules are common, some rules are only for std, some rules are only for no-std. Rules only for std are marked as `#only-for-std`, and rules only for no-std are marked as `#only-for-no-std`, rules for common without any marks.
+
+
 
 The skill mainly includes the following parts:
 

@@ -1,9 +1,11 @@
 ---
-name: code-c
+name: c-code
 description: "Use when implementing, refactoring, debugging, or reviewing C/C++ code: enforce consistent coding style, module organization, deterministic behavior, and explicit error handling."
 ---
 
-# embedded-mcu-code-c
+# C Code Skill
+
+
 
 ## Objective
 Provide a reusable, project-agnostic workflow for embedded MCU development so generated code stays consistent in:
@@ -13,14 +15,20 @@ Provide a reusable, project-agnostic workflow for embedded MCU development so ge
 
 This skill is **style-driven**: generated code must follow this kit's author-defined style first.
 
+
+
 ## When to Use
+
 Use this skill when working on:
 - bare-metal or RTOS-based MCU firmware
 - hardware abstraction and middleware modules
 - driver/service/module integration changes
 - bug fixes and feature additions in embedded C/C++
 
+
+
 ## Required Workflow
+
 1. **Clarify scope and ownership**
    - Confirm which folders/modules are in scope.
    - Identify external/vendor/BSP/generated code and treat them as read-only unless explicitly requested.
@@ -55,14 +63,20 @@ Use this skill when working on:
    - State compatibility considerations and any intentional deviations.
    - Provide executed validation commands and results.
 
+
+
 ## Non-Negotiable Rules
+
 - Determinism first for timing-sensitive and ISR-adjacent code paths.
 - Avoid dynamic allocation in constrained or timing-critical paths unless project conventions explicitly allow it.
 - Prefer fixed-width integer types and explicit units in interfaces.
 - Keep APIs minimal, cohesive, and ownership-clear (who initializes, who owns buffers, who releases resources).
 - No speculative refactors unrelated to the requested change.
 
+
+
 ## Style Baseline
+
 Use this style as the default target style:
 - short, single-purpose functions
 - explicit naming over clever abbreviations
@@ -71,13 +85,19 @@ Use this style as the default target style:
 - predictable control flow with explicit error/cleanup paths
 - and the module skeleton in [C Module Template](./templates/c-module-template.c)
 
+
+
 ## Project Organization Baseline
+
 - Keep public interface in headers and implementation in source files.
 - Keep module-local helpers private/static where possible.
 - Co-locate module config, adapter, and tests with the module when repository conventions allow.
 - Do not move files or rename modules unless the task explicitly requires it.
 
+
+
 ## Output Contract
+
 Each completion should include:
 1. What changed (files and key symbols).
 2. Why the code matches the required style and module conventions.
@@ -87,7 +107,10 @@ Each completion should include:
    - matched local style signature items
    - any unavoidable deviations and why
 
+
+
 ## Optional Assets
+
 - [Style Rules](./assets/style-rules.md)
 - [Style Anti-Patterns](./assets/style-anti-patterns.md)
 - [Change Summary Template](./assets/change-summary-template.md)
