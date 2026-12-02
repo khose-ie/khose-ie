@@ -26,3 +26,43 @@ The skill mainly includes the following parts:
 - Setup, includes the check and installation guide of compiler toolchains, package management toolkit, static analysis tools and unit testing tools. Please refer to `setup.md`.
 
 - Rules, includes the rules in Rust programming, including code best practices (ownership and borrowing, memory optimization, concurrency and async), API design and error handling, documentation, project organization, static analysis and testing. Please refer to `rules.md`.
+
+
+
+## Rule Retrieval
+
+This skill provides Rust language reference knowledge. It does not control the implementation workflow. When another skill, such as `software-implementation`, controls the implementation process, follow that skill's stages and use this skill only to obtain Rust-specific knowledge.
+
+When retrieving rules:
+
+1. Determine the task category and target environment (common, std, no_std, or a specific package/target).
+2. Consult `rules.md` to identify the directly related rule files.
+3. Read only the directly related rule files and their `See Also` references that are necessary for the task.
+4. Do not load the entire rule collection unless the task requires a broad review.
+5. Prefer project conventions and higher-priority repository instructions when they conflict with a general Rust rule.
+6. Apply environment-specific rules only to their applicable target:
+   - Rules marked `#only-for-std` apply to std and embedded Linux contexts.
+   - Rules marked `#only-for-no-std` apply to bare-metal or embedded MCU contexts.
+   - Rules without an environment mark apply to both contexts unless their implementation is unavailable.
+
+
+
+## Task to Rule Mapping
+
+Use this mapping to locate the most relevant rules before reading detailed rule files:
+
+| Task | Primary Rule Categories |
+| --- | --- |
+| Diagnose ownership, borrowing, lifetime, move, copy, clone, or reference issues | Code: Ownership, Memory Management, Lifetime |
+| Add or refactor collections, iterators, pattern matching, closures, macros, or control flow | Code: Collections, Memory Management, Pattern Match, Closure, Macros, Control Flow |
+| Design public APIs, traits, generics, builders, newtypes, conversions, or operator behavior | Design: API Design, Name Rules, Trait, Type |
+| Handle `Result`, `Option`, custom errors, `?`, error context, panics, or error documentation | Design: Error Handling; Code: Pattern Match; Documentation |
+| Implement or debug async or concurrent operations | Code: Async Rust, Concurrency, Closure, Memory Management |
+| Change Cargo packages, features, workspaces, MSRV, dependencies, or build scripts | Setup; Project; Static Analysis |
+| Organize modules, binaries, library entry points, visibility, or prelude modules | Project |
+| Improve Rust documentation, comments, examples, links, or public API docs | Documentation |
+| Add unit, integration, property, mock, async, snapshot, or benchmark tests | Test |
+| Address Clippy, rustfmt, metadata, lint configuration, or CI static-analysis failures | Static Analysis |
+| Work with unsafe code, FFI, `Send`/`Sync`, `MaybeUninit`, or Miri | Code: Unsafe Rust; Static Analysis; Documentation |
+| Optimize CPU, memory, allocation, collections, or hot paths | Code: Memory Management, Number Safety, Concurrency; Static Analysis: Performance |
+| Add secure handling for secrets, personal data, permissions, or sensitive information | Code: Security; Design: API Design |
