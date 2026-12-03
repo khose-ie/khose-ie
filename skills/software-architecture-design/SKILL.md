@@ -150,7 +150,6 @@ Minimum required decisions before entering S3:
 - Main technology stack
 - Cross-module communication pattern/protocol
 - Data storage strategy
-- At least one measurable non-functional target (for example, startup time, latency, memory, or reliability)
 
 
 
