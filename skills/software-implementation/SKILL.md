@@ -133,6 +133,10 @@ Ask questions only for issues that cannot be reliably determined from requiremen
 Prefer clear options and provide brief recommendation rationale.
 If the request scope is clear and information is sufficient, you may skip the questioning step; do not repeat known questions merely to follow process formality.
 
+Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
+If new questions arise from the synthesized answers, ask them in a follow-up round before deciding next steps. 
+Avoid asking questions one at a round, e.g., asking one question, waiting for the answer, thinking, then asking another.
+
 
 
 ### S3 - Confirm Implementation Outcome

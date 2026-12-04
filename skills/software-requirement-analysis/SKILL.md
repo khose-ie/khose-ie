@@ -112,6 +112,12 @@ Ask detailed questions to resolve S1 ambiguities and gaps. Confirm that three di
 Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
 Proceed only after all key questions are resolved and the user confirms the information is sufficient.
 
+Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
+If new questions arise from the synthesized answers, ask them in a follow-up round before deciding next steps. 
+Avoid asking questions one at a round, e.g., asking one question, waiting for the answer, thinking, then asking another.
+
+
+
 Question reference:
 
 - [`common-requirement-questions.md`](./appendix/common-requirement-questions.md)
