@@ -52,7 +52,19 @@ updated: "2024-06-05"
 
 | Interface        | Type                         | Input         | Output        | Error Contract    | Notes   |
 | :--------------- | :--------------------------- | :------------ | :------------ | :---------------- | :------ |
-| [Interface-Name] | [Function/API/Command/Event] | [Schema/Type] | [Schema/Type] | [Error code/type] | [Notes] |
+| [[Interface-Name](#interface-name)] | [Function/API/Command/Event] | [Schema/Type] | [Schema/Type] | [Error code/type] | [Notes] |
+
+
+
+## Internal Sub-Module Structure
+
+[Describe the internal structure of the module, including sub-modules, components, and their relationships.]
+
+| Module | Description |
+| :----- | :---------- |
+| [Sub-Module-1] | [Description] |
+| [Sub-Module-2] | [Description] |
+
 
 
 
@@ -80,6 +92,25 @@ stateDiagram-v2
     [InitialState] --> [RunningState]: [Trigger]
     [RunningState] --> [ErrorState]: [Trigger]
     [ErrorState] --> [RunningState]: [Recovery Trigger]
+```
+
+
+## Functional Processes
+
+[Describe the functional processes supported by this module, highlighting the sequence of main interfaces to show how it works with internal sub-modules.]
+
+
+
+### [Interface-Name]
+
+[Describe the main purpose, behavior, usage and process logic of this interface.]
+
+```mermaid
+sequenceDiagram
+    participant Interface
+    participant [Sub-Module-Name]
+    Interface->>[Sub-Module-Name]: [Interface Function]
+    [Sub-Module-Name]-->>Interface: [Response]
 ```
 
 

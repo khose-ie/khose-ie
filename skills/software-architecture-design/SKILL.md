@@ -294,6 +294,18 @@ It serves as a reference for the development team to understand how each module 
 
 
 
+If there are not only one package/crate within the project, the module design **must not** only describe in the layer of package/crate.
+It should also provide insights into the internal sub-module structure and interactions within each module.
+
+At this scenario, the package/crate should have a folder and each sub-module should have its own design documentation within that folder.
+The common design of this package/crate could be in a file who has the same name with the folder, for example `[package/crate-name]/[package/crate-name]-design.md`.
+
+
+
+- **Path:** `./docs/design/module/[package/crate-name]`
+
+
+
 ### Decision Documentation
 
 The decision record document records all architecture decisions reached during the communication phase, including the reasons for the decisions and alternative options. It also captures any changes in the architecture design during subsequent feature design.
