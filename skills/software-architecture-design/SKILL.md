@@ -194,9 +194,9 @@ The architecture document provides a comprehensive design of the system's archit
 
 
 
-- **File:** `architecture-design.md`
+- **File:** `architecture.md`
 - **Path:** `./docs/design/arch`
-- **Template:** `./templates/architecture-design.template.md`
+- **Template:** `./templates/arch/architecture.template.md`
 
 
 
@@ -212,9 +212,9 @@ The communication document provides commonly used communication methods, protoco
 
 
 
-- **File:** `communication-design.md`
+- **File:** `communication.md`
 - **Path:** `./docs/design/arch`
-- **Template:** `./templates/communication-design.template.md`
+- **Template:** `./templates/arch/communication.template.md`
 
 
 
@@ -242,18 +242,6 @@ The document must clearly describe below points of each communication method, pr
 
 
 
-### Definition Documentation
-
-The definition document provides detailed definitions of the system's components, interfaces, and data structures. It serves as a reference for the development team to understand the precise specifications and constraints of each element within the architecture.
-
-
-
-- **File:** `common-definition.md`
-- **Path:** `./docs/design/arch`
-- **Template:** `./templates/common-definition.template.md`
-
-
-
 ### Configuration Documentation
 
 The configuration document provides detailed information about the system's configuration settings, including environment variables, compiling options, and system parameters. It serves as a reference for the development team to understand how the system is configured and how different components interact through configuration.
@@ -262,7 +250,19 @@ The configuration document provides detailed information about the system's conf
 
 - **File:** `configuration.md`
 - **Path:** `./docs/design/arch`
-- **Template:** `./templates/configuration.template.md`
+- **Template:** `./templates/arch/configuration.template.md`
+
+
+
+### Definition Documentation
+
+The definition document provides detailed definitions of the system's components, interfaces, and data structures. It serves as a reference for the development team to understand the precise specifications and constraints of each element within the architecture.
+
+
+
+- **File:** `definition.md`
+- **Path:** `./docs/design/arch`
+- **Template:** `./templates/arch/definition.template.md`
 
 
 
@@ -274,9 +274,9 @@ The persistent data document includes the application configuration files and da
 
 
 
-- **File:** `persistent-data-design.md`
+- **File:** `persistent-data.md`
 - **Path:** `./docs/design/arch`
-- **Template:** `./templates/persistent-data-design.template.md`
+- **Template:** `./templates/arch/persistent-data.template.md`
 
 
 
@@ -290,7 +290,7 @@ It serves as a reference for the development team to understand how each module 
 
 - **File:** `[module-name]-design.md`
 - **Path:** `./docs/design/module`
-- **Template:** `./templates/example-module-design.template.md`
+- **Template:** `./templates/module/example-module-design.template.md`
 
 
 
@@ -312,9 +312,9 @@ The decision record document records all architecture decisions reached during t
 
 
 
-- **File:** `architecture-design-decision.md`
+- **File:** `decision.md`
 - **Path:** `./docs/design/arch`
-- **Template:** `./templates/architecture-design-decision.template.md`
+- **Template:** `./templates/arch/decision.template.md`
 
 
 

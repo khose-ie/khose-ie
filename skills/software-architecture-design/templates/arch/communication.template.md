@@ -1,12 +1,12 @@
 ---
-name: "communication-design"
+name: "communication"
 description: "Communication design documentation for the [Product-Name] application."
 version: "1.0"
 created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Communication Design Documentation
+# [Product-Name] Communication Design
 
 [This document describes architecture-level communication strategies, protocols, and contracts used across the system.]
 [It should include cross-terminal communication, in-system communication, and third-party integration communication.]

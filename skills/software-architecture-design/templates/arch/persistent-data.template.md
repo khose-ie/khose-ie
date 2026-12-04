@@ -1,12 +1,12 @@
 ---
-name: "persistent-data-design"
+name: "persistent-data"
 description: "Persistent data design documentation for the [Product-Name] application."
 version: "1.0"
 created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Persistent Data Design Documentation
+# [Product-Name] Persistent Data Design
 
 [This document describes architecture-level persistent data design, including databases, schemas, files, and data lifecycle.]
 [It should be language-neutral and implementation-agnostic as much as possible.]

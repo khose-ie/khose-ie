@@ -6,7 +6,7 @@ created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Configuration Documentation
+# [Product-Name] Configuration Design
 
 [This document describes architecture-level configuration design, including configuration domains, sources, precedence, and governance.]
 [It should clarify what can be configured, where values come from, and how changes are controlled.]

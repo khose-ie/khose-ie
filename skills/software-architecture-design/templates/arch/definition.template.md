@@ -1,12 +1,12 @@
 ---
-name: "common-definition"
+name: "definition"
 description: "Common definition documentation for the [Product-Name] application."
 version: "1.0"
 created: "2024-06-05"
 updated: "2024-06-05"
 ---
 
-# Common Definition Documentation
+# [Product-Name] Common Definition
 
 [Provide detailed definitions of the system-level definitions like the ERROR types, interfaces, and data structures. This document serves as a reference for the development team to understand the precise specifications and constraints of each element within the architecture.]
 
