@@ -252,6 +252,14 @@ If this table contains unresolved conflicts, stop generation and output only the
 
 
 
+## To be Discussed
+
+[List of items or topics that are still to be determined or need further discussion. If everything has been decided, don't keep this section.]
+
+- [Specific the item or topic that has been mentationed but still requires discussion or confirmation, or marked by the user with TBD.]
+
+
+
 ## Acceptance Checklist
 
 - [ ] Normal and exceptional flows are documented.

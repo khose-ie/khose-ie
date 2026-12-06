@@ -37,7 +37,7 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 ## Hardware Architecture
 
-[This section describes the hardware architecture of the system, including the types of devices it runs on, hardware requirements, and any relevant constraints. If the product is a total-software thing such as a desktop application, or web application, this section can be brief or omitted.]
+[This section describes the hardware architecture of the system, including the types of devices it runs on, hardware requirements, and any relevant constraints. If the product is a total-software thing such as a desktop application, or web application, this section can be ignored and please don't keep the title and fill in with something like "This product does not have specific hardware requirements."]
 
 [The hardware here mainly points the PCB board and related components required for the system to function correctly. The description is around the PCB.]
 
@@ -57,7 +57,7 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 ## Network Architecture
 
-[This section describes the network architecture of the system, including the network topology, communication protocols, and any relevant constraints. It should cover how different hardware devices and software components communicate over the network. If the product does not involve complex networking, this section can be brief or omitted.]
+[This section describes the network architecture of the system, including the network topology, communication protocols, and any relevant constraints. It should cover how different hardware devices and software components communicate over the network. If the product is a single-network thing such a desktop application, or a mobile application or does not involve complex networking, this section can be ignored and please don't keep the title and fill in with something like "This product does not have specific network requirements."]
 
 [Include diagrams if necessary to illustrate the network connections and interactions between devices and components.]
 
@@ -202,3 +202,8 @@ This document outlines the architecture design for the [Product-Name] applicatio
 
 
 
+## To be Discussed
+
+[List of items or topics that are still to be determined or need further discussion. If everything has been decided, don't keep this section.]
+
+- [Specific the item or topic that has been mentationed but still requires discussion or confirmation, or marked by the user with TBD.]

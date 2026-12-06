@@ -211,6 +211,30 @@ Function design generates one document for the target software function and may 
 
 
 
+The documentation generation must follow the rules outlined below:
+
+- Structure lock:
+  - If want to create new top-level or second-level sections that are not in the template, it must be explicitly discussed and confirmed with the user.
+  - Section names MUST NOT be renamed.
+
+- Confirmed-only content:
+  - MUST write only user-confirmed decisions as final statements.
+  - For any unconfirmed item, write `TBD` (or `待确认`) in the corresponding template section.
+  - MUST NOT invent defaults, sample values, thresholds, schemas, table fields, or implementation details.
+
+- No inferred completion:
+  - If template sections require details not yet confirmed, keep the section but mark each missing field as `TBD` unless this section has been marked that it could be ignored in template file.
+  - MUST NOT create substitute sections such as “Confirmed Decisions”, “Assumptions”, or similar unless the template already contains them.
+
+- Traceability gate before output:
+  - Before generating files, list all to-be-written statements and map each one to a confirmed decision from the discussion.
+  - Any statement without confirmation must be replaced by `TBD`.
+
+- Violation handling:
+  - If confirmation is insufficient, stop generation and ask for confirmation instead of filling gaps.
+
+
+
 ### Function Design Documentation
 
 The function design document describes the target function's responsibilities, interfaces, state management, data persistence, error handling, asynchronous tasks, frontend design (if applicable), and observability. It also includes the vertical process path of the feature and any approved architecture-level or module-level changes, providing a comprehensive view of the feature's evolution and impact.

@@ -195,6 +195,30 @@ Please understand the purpose of each document and generate them following the p
 
 
 
+The documentation generation must follow the rules outlined below:
+
+- Structure lock:
+  - If want to create new top-level or second-level sections that are not in the template, it must be explicitly discussed and confirmed with the user.
+  - Section names MUST NOT be renamed.
+
+- Confirmed-only content:
+  - MUST write only user-confirmed decisions as final statements.
+  - For any unconfirmed item, write `TBD` (or `待确认`) in the corresponding template section.
+  - MUST NOT invent defaults, sample values, thresholds, schemas, table fields, or implementation details.
+
+- No inferred completion:
+  - If template sections require details not yet confirmed, keep the section but mark each missing field as `TBD` unless this section has been marked that it could be ignored in template file.
+  - MUST NOT create substitute sections such as “Confirmed Decisions”, “Assumptions”, or similar unless the template already contains them.
+
+- Traceability gate before output:
+  - Before generating files, list all to-be-written statements and map each one to a confirmed decision from the discussion.
+  - Any statement without confirmation must be replaced by `TBD`.
+
+- Violation handling:
+  - If confirmation is insufficient, stop generation and ask for confirmation instead of filling gaps.
+
+
+
 ### Architecture Documentation
 
 The architecture document provides a comprehensive design of the system's architecture, including its structure, components, interactions, and design rationale. It serves as a reference for both the development team and stakeholders to understand the architectural decisions and their implications.

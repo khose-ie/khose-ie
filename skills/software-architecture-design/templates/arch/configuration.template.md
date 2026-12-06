@@ -78,3 +78,11 @@ updated: "2024-06-05"
 | Key          | Type                            | Value   | Description   |
 | :----------- | :------------------------------ | :------ | :------------ |
 | [config.key] | [string/int/bool/duration/etc.] | [Value] | [Description] |
+
+
+
+## To be Discussed
+
+[List of items or topics that are still to be determined or need further discussion. If everything has been decided, don't keep this section.]
+
+- [Specific the item or topic that has been mentationed but still requires discussion or confirmation, or marked by the user with TBD.]
