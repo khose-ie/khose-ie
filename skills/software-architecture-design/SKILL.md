@@ -132,7 +132,7 @@ Collect architecture-design context: background, main functions, user scenarios,
 
 Ask detailed questions to resolve S1 ambiguities and gaps; confirm requirements, constraints, and context are complete and accurate before design.
 
-Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
+Prefer interactive components (checkboxes, dropdowns) for questions in this stage, otherwise use a numbered list.
 Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
 Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
@@ -160,11 +160,15 @@ Minimum required decisions before entering S3:
 
 Create an initial architecture design from S1–S2 inputs; present key decisions, trade-offs, and rationale. Discuss with the user, incorporate feedback, and refine the design to meet requirements and constraints.
 
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
+
 
 
 ### S4 - Confirmation
 
 Summarize the final architecture design: key decisions, trade-offs, and rationale. Ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
+
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
 
 Conflict handling rule:
 

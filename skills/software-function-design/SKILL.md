@@ -129,7 +129,7 @@ The user may provide an initial function design idea. If provided, base the desi
 
 Ask detailed questions to resolve S1 ambiguities and gaps. Ensure that the function's actions, reactions, and boundaries are fully understood and documented before proceeding.
 
-Prefer interactive components (checkboxes, dropdowns); otherwise, use a numbered list.
+Prefer interactive components (checkboxes, dropdowns) for questions in this stage, otherwise use a numbered list.
 Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
 Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
@@ -166,11 +166,15 @@ Ask in all unresolved areas until the user confirms the answers or explicitly au
 
 Based on information from S1 and S2, plus any additional user-provided context, present suggestions to improve the function design. List all suggestions and wait for user feedback before proceeding.
 
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
+
 
 
 ### S4 - Confirmation
 
 Summarize the final function design and ask the user to confirm that it meets the requirements and constraints. Do not proceed without explicit user confirmation.
+
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
 
 Conflict handling:
 

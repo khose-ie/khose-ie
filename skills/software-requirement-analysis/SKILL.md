@@ -109,7 +109,7 @@ Collect the user's raw ideas, assumptions, and intent for the target requirement
 
 Ask detailed questions to resolve S1 ambiguities and gaps. Confirm that three dimensions (Action / Reaction / Boundary) are complete and accurate before writing the specification.
 
-Prefer interactive components (checkboxes, dropdowns), otherwise use a numbered list.
+Prefer interactive components (checkboxes, dropdowns) for questions in this stage, otherwise use a numbered list.
 Proceed only after all key questions are resolved and the user confirms the information is sufficient.
 
 Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
@@ -128,11 +128,15 @@ Question reference:
 
 Based on information from S1 and S2, plus any additional user-provided context, provide suggestions to improve requirement quality (clarity, consistency, testability, and scope boundaries). List suggestions and wait for user feedback.
 
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
+
 
 
 ### S4 - Confirmation
 
 Summarize the final specification and ask the user to review and confirm it meets requirements and constraints. Do not proceed without explicit user confirmation.
+
+Prefer asking questions or discussing in the chat with a numbered list in this stage.
 
 
 
