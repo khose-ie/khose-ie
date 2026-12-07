@@ -307,6 +307,14 @@ The definition document provides detailed definitions of the system's components
 
 
 
+> [!important]
+>
+> The definition documentation must not record any strategy and priciple related design content, and must only record the static and type definitions.
+>
+> strategy and priciple related design content should be recorded in other architecture documents.
+
+
+
 ### Persistent Data Documentation
 
 The persistent data document provides detailed information about the system's persistent data storage, including databases, schemas, tables, and data models. It serves as a reference for the development team to understand how data is structured, stored, and accessed within the system.
