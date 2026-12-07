@@ -99,6 +99,12 @@ AI must operate in a loop across the following stages and must not skip stages.
 
 
 
+AI must follow the mandatory principles when operating across all stages of the requirement specification loop.
+
+- When migrating from one stage to another, output the action in the chat, for example, "Now moving from S1 to S2."
+
+
+
 ### S1 - Idea Collection
 
 Collect the user's raw ideas, assumptions, and intent for the target requirement. Extract core actions, objects, goals, constraints, and open questions. Ask clarifying questions until scope and intent are clear enough to proceed.
@@ -110,11 +116,14 @@ Collect the user's raw ideas, assumptions, and intent for the target requirement
 Ask detailed questions to resolve S1 ambiguities and gaps. Confirm that three dimensions (Action / Reaction / Boundary) are complete and accurate before writing the specification.
 
 Prefer interactive components (checkboxes, dropdowns) for questions in this stage, otherwise use a numbered list.
-Proceed only after all key questions are resolved and the user confirms the information is sufficient.
 
-Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
+Prepare all questions AI want to ask, and ask them in a single round rather than piecemeal.
+Avoid asking only one question at one round, for example, asking one question, thinking, asking one question, thinking, and so on.
+One round doesn't mean one popup window showing (if asking with interactive components); one window showing should ask only one question, but multiple windows can be used to complete a single round of questioning.
+For each question, AI should provide the advice option list and leave an empty option to let the user provide their own input if none of the options are suitable.
+
 If new questions arise from the synthesized answers, ask them in a follow-up round before deciding next steps. 
-Avoid asking questions one at a round, e.g., asking one question, waiting for the answer, thinking, then asking another.
+Proceed only after all key questions are resolved and the user confirms the information is sufficient.
 
 
 

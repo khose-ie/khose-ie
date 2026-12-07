@@ -111,6 +111,12 @@ AI must operate in a loop across the following stages and must not skip stages.
 
 
 
+AI must follow the mandatory principles when operating across all stages of the function design loop.
+
+- When migrating from one stage to another, output the action in the chat, for example, "Now moving from S1 to S2."
+
+
+
 ### S1 - Idea Collection
 
 Identify the requirement/use-case specification, architecture design document, module design documents, and existing function-design template for this task. If the required paths are not provided, proactively ask for them.
@@ -130,11 +136,14 @@ The user may provide an initial function design idea. If provided, base the desi
 Ask detailed questions to resolve S1 ambiguities and gaps. Ensure that the function's actions, reactions, and boundaries are fully understood and documented before proceeding.
 
 Prefer interactive components (checkboxes, dropdowns) for questions in this stage, otherwise use a numbered list.
-Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
-Ask all necessary questions in one round, and AI should synthesize the answers and reason holistically.
+Prepare all questions AI want to ask, and ask them in a single round rather than piecemeal.
+Avoid asking only one question at one round, for example, asking one question, thinking, asking one question, thinking, and so on.
+One round doesn't mean one popup window showing (if asking with interactive components); one window showing should ask only one question, but multiple windows can be used to complete a single round of questioning.
+For each question, AI should provide the advice option list and leave an empty option to let the user provide their own input if none of the options are suitable.
+
 If new questions arise from the synthesized answers, ask them in a follow-up round before deciding next steps. 
-Avoid asking questions one at a round, e.g., asking one question, waiting for the answer, thinking, then asking another.
+Proceed only after all questions are resolved and the user confirms the information is sufficient.
 
 
 
