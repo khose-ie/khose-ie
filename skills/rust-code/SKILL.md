@@ -29,6 +29,40 @@ The skill mainly includes the following parts:
 
 
 
+## Mandatory Rust Project Bootstrap Gate
+
+Before writing any Rust source code, the AI MUST inspect and complete the following checklist.
+
+| Check | Requirement |
+| --- | --- |
+| Toolchain | `rust-toolchain.toml` exists and defines required rustfmt/clippy components |
+| Formatting | Root `rustfmt.toml` exists; if provided by this skill, copy it unchanged unless documented otherwise |
+| Git attributes | Root `.gitattributes` exists and is copied from skill assets when absent |
+| Workspace | Root `Cargo.toml` and members are valid |
+| Ignore | `target/` is ignored |
+| Tools | `cargo`, `rustfmt`, and `clippy` are available |
+
+Rules:
+
+1. This checklist is blocking. MUST NOT start source-code implementation until every applicable item is present or explicitly waived by the user.
+2. Before editing source code, report the checklist result as:
+   - `PASS`: all required items exist
+   - `FIXED`: missing items were added
+   - `BLOCKED`: a required item cannot be completed
+3. After bootstrap, use the project-defined toolchain:
+   - `cargo fmt --all`
+   - `cargo test --workspace`
+   - `cargo clippy --workspace --all-targets -- -D warnings`
+4. Never interpret “run rustfmt” as satisfying the project configuration requirement.
+5. Before final delivery, verify:
+   - `rust-toolchain.toml`
+   - `rustfmt.toml`
+   - `.gitattributes`
+   - `.gitignore`
+   still exist and the formatting check passes.
+
+
+
 ## Rule Retrieval
 
 This skill provides Rust language reference knowledge. It does not control the implementation workflow. When another skill, such as `software-implementation`, controls the implementation process, follow that skill's stages and use this skill only to obtain Rust-specific knowledge.

@@ -16,17 +16,47 @@ updated: "2024-06-05"
 
 [Define all error types used within the system, including their names, descriptions, and any associated error codes or categories. This section should provide a comprehensive reference for understanding how errors are represented and handled across the architecture.]
 
+[Mandatory placement rule]
+This is the ONLY canonical section for all error semantics, including:
+- error model and hierarchy
+- error fields
+- error code/category conventions
+- error trait method semantics (e.g., code/message/description)
+
+If the same content appears in other sections, this section is authoritative.- If other sections mention errors, they MUST reference this section and MUST NOT redefine.
+
+
+
+[Example of defining a custom result type and error enumeration in Rust]
+```rust
+type AppResult<T> = std::result::Result<T, AppError>;
+
+enum AppError {
+    Common(CommonAppError),
+    Os(OsAppError),
+    /// Represents an error originating from the core application logic.
+}
+```
 
 
 ## Interfaces
 
 [Define all interfaces used within the system, including their names, parameters, return values, and any constraints or requirements. This section should provide a comprehensive reference for understanding how different components interact through defined interfaces.]
 
+[Mandatory placement rule]
+This section is ONLY for cross-module/service API contracts.
+Do NOT define error semantics here.
+Error traits may be referenced, but their semantics MUST remain in `## Errors`.
+
 
 
 ## Data Structures
 
 [Define all data structures used within the system, including their names, fields, types, and any constraints or requirements. This section should provide a comprehensive reference for understanding how data is organized and represented across the architecture.]
+
+[Mandatory placement rule]
+Define data structures only.
+Do NOT define or reinterpret error model/fields/codes/categories/trait semantics.
 
 
 
