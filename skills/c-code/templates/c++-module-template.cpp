@@ -3,6 +3,7 @@
  * @author Copilot
  * @date 2026-10-27
  * @brief Strict template implementation for a deterministic MCU C++ module.
+ * @details Hardware operations are placeholders and must be implemented for the target.
  */
 #include "c++-module-template.hpp"
 
@@ -13,16 +14,16 @@ static RetCode module_validate_config(const Config& config)
 {
     if (config.timeout_ms == 0U)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
-    return RetCode::ok;
+    return RetCode::Ok;
 }
 
 RetCode Driver::initialize(const Config& config)
 {
     const RetCode validation_result = module_validate_config(config);
-    if (validation_result != RetCode::ok)
+    if (validation_result != RetCode::Ok)
     {
         return validation_result;
     }
@@ -30,20 +31,20 @@ RetCode Driver::initialize(const Config& config)
     initialized = config.enabled;
     timeout_ms = config.timeout_ms;
 
-    return RetCode::ok;
+    return RetCode::Ok;
 }
 
 RetCode Driver::deinitialize()
 {
     if (!initialized)
     {
-        return RetCode::error_not_initialized;
+        return RetCode::ErrorNotInitialized;
     }
 
     initialized = false;
     timeout_ms = module_default_timeout_ms;
 
-    return RetCode::ok;
+    return RetCode::Ok;
 }
 
 RetCode Driver::read(std::uint8_t* buffer,
@@ -52,53 +53,47 @@ RetCode Driver::read(std::uint8_t* buffer,
 {
     if (buffer == nullptr)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
     if (length == 0U)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
     if (!initialized)
     {
-        return RetCode::error_not_initialized;
+        return RetCode::ErrorNotInitialized;
     }
 
     if (bytes_read == nullptr)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
     *bytes_read = 0U;
 
-    if (length > 0U)
-    {
-        buffer[0] = 0U;
-        *bytes_read = 1U;
-    }
-
-    return RetCode::ok;
+    return RetCode::ErrorNotImplemented;
 }
 
 RetCode Driver::write(const std::uint8_t* buffer, std::size_t length)
 {
     if (buffer == nullptr)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
     if (length == 0U)
     {
-        return RetCode::error_invalid_argument;
+        return RetCode::ErrorInvalidArgument;
     }
 
     if (!initialized)
     {
-        return RetCode::error_not_initialized;
+        return RetCode::ErrorNotInitialized;
     }
 
-    return RetCode::ok;
+    return RetCode::ErrorNotImplemented;
 }
 
 bool Driver::is_initialized() const noexcept

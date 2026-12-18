@@ -4,8 +4,8 @@
  * @date 2026-10-27
  * @brief Strict template header for a deterministic MCU C++ module interface.
  */
-#ifndef _MODULE_NAME_HPP_
-#define _MODULE_NAME_HPP_
+#ifndef MODULE_NAME_HPP
+#define MODULE_NAME_HPP
 
 #include <cstddef>
 #include <cstdint>
@@ -18,12 +18,13 @@ namespace module
  */
 enum class RetCode : std::uint8_t
 {
-    ok = 0U,
-    error_invalid_argument,
-    error_timeout,
-    error_io,
-    error_busy,
-    error_not_initialized
+    Ok = 0U,
+    ErrorInvalidArgument,
+    ErrorTimeout,
+    ErrorIo,
+    ErrorBusy,
+    ErrorNotInitialized,
+    ErrorNotImplemented
 };
 
 /**
@@ -77,8 +78,8 @@ public:
      * @return RetCode Operation status.
      */
     RetCode read(std::uint8_t* buffer,
-                              std::size_t length,
-                              std::size_t* bytes_read);
+                 std::size_t length,
+                 std::size_t* bytes_read);
 
     /**
      * @brief Write data to the module from a caller-provided buffer.
@@ -108,4 +109,4 @@ private:
 
 } // namespace module
 
-#endif // _MODULE_NAME_HPP_
+#endif // MODULE_NAME_HPP

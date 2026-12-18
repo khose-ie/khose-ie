@@ -4,11 +4,12 @@
  * @date 2026-10-22
  * @brief Template header for an MCU C module interface.
  */
-#ifndef _MODULE_NAME_H_
-#define _MODULE_NAME_H_
+#ifndef MODULE_NAME_H
+#define MODULE_NAME_H
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include <stddef.h>
@@ -17,7 +18,7 @@ extern "C" {
 /**
  * @brief Default timeout value in milliseconds.
  */
-#define MODULE_TIMEOUT_DEFAULT_MS 100U
+#define MODULE_TIMEOUT_DEFAULT_MS (100U)
 
 /**
  * @brief Check whether a pointer is valid.
@@ -41,7 +42,8 @@ typedef enum
     MODULE_RET_OK = 0,
     MODULE_RET_ERR_INVALID_ARG,
     MODULE_RET_ERR_TIMEOUT,
-    MODULE_RET_ERR_IO
+    MODULE_RET_ERR_IO,
+    MODULE_RET_ERR_NOT_IMPLEMENTED
 } moduleRet_t;
 
 /**
@@ -86,4 +88,4 @@ moduleRet_t module_write(const uint8_t* buf, size_t len);
 }
 #endif
 
-#endif /* _MODULE_NAME_H_ */
+#endif /* MODULE_NAME_H */

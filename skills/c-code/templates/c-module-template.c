@@ -3,6 +3,7 @@
  * @author Copilot
  * @date 2026-10-22
  * @brief Template source for an MCU C module implementation.
+ * @details Hardware operations are placeholders and must be implemented for the target.
  */
 #include "c-module-template.h"
 
@@ -90,7 +91,7 @@ moduleRet_t module_read(uint8_t* buf, size_t len, size_t* out_len)
     }
 
     *out_len = 0;
-    return MODULE_RET_OK;
+    return MODULE_RET_ERR_NOT_IMPLEMENTED;
 }
 
 /**
@@ -111,5 +112,5 @@ moduleRet_t module_write(const uint8_t* buf, size_t len)
         return MODULE_RET_ERR_IO;
     }
 
-    return MODULE_RET_OK;
+    return MODULE_RET_ERR_NOT_IMPLEMENTED;
 }
