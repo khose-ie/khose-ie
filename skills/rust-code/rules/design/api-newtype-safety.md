@@ -9,13 +9,17 @@ Raw primitives like `u64` or `String` carry no semantic meaning. A function taki
 ## Bad
 
 ```rust
-struct User {
+struct User
+{
     id: u64,
     group_id: u64,
     created_at: u64,  // Unix timestamp
 }
 
-fn add_user_to_group(user_id: u64, group_id: u64) { ... }
+fn add_user_to_group(user_id: u64, group_id: u64)
+{
+    ...
+}
 
 // Bug: arguments swapped - compiles fine, fails at runtime
 let user = User { id: 100, group_id: 5, created_at: 1234567890 };
@@ -37,13 +41,17 @@ struct GroupId(u64);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Timestamp(u64);
 
-struct User {
+struct User
+{
     id: UserId,
     group_id: GroupId,
     created_at: Timestamp,
 }
 
-fn add_user_to_group(user_id: UserId, group_id: GroupId) { ... }
+fn add_user_to_group(user_id: UserId, group_id: GroupId)
+{
+    ...
+}
 
 // Compile error: expected UserId, found GroupId
 let user = User { ... };
@@ -64,8 +72,10 @@ struct MeterId(u32);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 struct OrderId(u64);
 
-impl std::fmt::Display for OrderId {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl std::fmt::Display for OrderId
+{
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
+    {
         write!(f, "ORD-{:08}", self.0)
     }
 }
@@ -82,18 +92,23 @@ struct ProductId(u64);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 struct Email(String);
 
-impl Email {
+impl Email
+{
     /// Creates a new Email, validating the format.
-    pub fn new(s: &str) -> Result<Self, EmailError> {
-        if is_valid_email(s) {
+    pub fn new(s: &str) -> Result<Self, EmailError>
+    {
+        if is_valid_email(s)
+        {
             Ok(Email(s.to_string()))
-        } else {
+        } else
+        {
             Err(EmailError::InvalidFormat)
         }
     }
     
     /// Returns the email as a string slice.
-    pub fn as_str(&self) -> &str {
+    pub fn as_str(&self) -> &str
+    {
         &self.0
     }
 }
@@ -118,14 +133,19 @@ assert_eq!(size_of::<Miles>(), size_of::<f64>());
 assert_eq!(size_of::<Kilometers>(), size_of::<f64>());
 
 // But can't accidentally mix them
-fn drive(distance: Miles) { ... }
+fn drive(distance: Miles)
+{
+    ...
+}
 
 let km = Kilometers(100.0);
 drive(km);  // Error: expected Miles, found Kilometers
 
 // Explicit conversion
-impl From<Kilometers> for Miles {
-    fn from(km: Kilometers) -> Self {
+impl From<Kilometers> for Miles
+{
+    fn from(km: Kilometers) -> Self
+    {
         Miles(km.0 * 0.621371)
     }
 }
@@ -137,7 +157,10 @@ drive(km.into());  // Explicit, visible conversion
 
 ```rust
 // ✅ IDs that could be confused
-fn transfer(from: AccountId, to: AccountId, amount: Money) { ... }
+fn transfer(from: AccountId, to: AccountId, amount: Money)
+{
+    ...
+}
 
 // ✅ Units that shouldn't mix
 struct Celsius(f64);

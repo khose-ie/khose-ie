@@ -20,18 +20,21 @@ mockall = "0.12"
 use mockall::automock;
 
 #[automock]
-trait Database {
+trait Database
+{
     fn get_user(&self, id: u64) -> Option<User>;
     fn save_user(&self, user: &User) -> Result<(), Error>;
 }
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     use mockall::predicate::*;
     
     #[test]
-    fn test_get_user() {
+    fn test_get_user()
+    {
         let mut mock = MockDatabase::new();
         
         mock.expect_get_user()
@@ -50,11 +53,13 @@ mod tests {
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     #[test]
-    fn test_save_calls() {
+    fn test_save_calls()
+    {
         let mut mock = MockDatabase::new();
         
         // Expect exactly one call
@@ -103,7 +108,8 @@ mock.expect_search()
 use mockall::Sequence;
 
 #[test]
-fn test_ordered_calls() {
+fn test_ordered_calls()
+{
     let mut seq = Sequence::new();
     let mut mock = MockDatabase::new();
     
@@ -150,19 +156,22 @@ mock.expect_get_name()
 ```rust
 // For traits you don't own
 #[cfg_attr(test, mockall::automock)]
-trait HttpClient {
+trait HttpClient
+{
     fn get(&self, url: &str) -> Result<Response, Error>;
 }
 
 // In production
 struct RealHttpClient;
-impl HttpClient for RealHttpClient {
+impl HttpClient for RealHttpClient
+{
     fn get(&self, url: &str) -> Result<Response, Error> { /* ... */ }
 }
 
 // In tests
 #[cfg(test)]
-fn mock_client() -> MockHttpClient {
+fn mock_client() -> MockHttpClient
+{
     let mut mock = MockHttpClient::new();
     mock.expect_get()
         .returning(|_| Ok(Response::new(200, "OK")));
@@ -175,12 +184,14 @@ fn mock_client() -> MockHttpClient {
 ```rust
 #[automock]
 #[async_trait]
-trait AsyncDatabase {
+trait AsyncDatabase
+{
     async fn fetch(&self, id: u64) -> Option<Data>;
 }
 
 #[tokio::test]
-async fn test_async() {
+async fn test_async()
+{
     let mut mock = MockAsyncDatabase::new();
     
     mock.expect_fetch()
@@ -195,25 +206,30 @@ async fn test_async() {
 
 ```rust
 // Accept trait, not concrete type
-struct Service<D: Database> {
+struct Service<D: Database>
+{
     db: D,
 }
 
-impl<D: Database> Service<D> {
-    fn new(db: D) -> Self {
+impl<D: Database> Service<D>
+{
+    fn new(db: D) -> Self
+    {
         Self { db }
     }
 }
 
 // Tests use mock
 #[test]
-fn test_service() {
+fn test_service()
+{
     let mock = MockDatabase::new();
     let service = Service::new(mock);
 }
 
 // Production uses real implementation
-fn main() {
+fn main()
+{
     let db = PostgresDatabase::connect();
     let service = Service::new(db);
 }

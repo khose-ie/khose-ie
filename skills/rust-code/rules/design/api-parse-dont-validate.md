@@ -10,24 +10,29 @@ Instead of validating data and hoping you remember to check everywhere, parse it
 
 ```rust
 // Validation scattered throughout codebase
-fn send_email(email: &str) -> Result<(), Error> {
+fn send_email(email: &str) -> Result<(), Error>
+{
     // Did someone validate this already? Who knows!
-    if !is_valid_email(email) {
+    if !is_valid_email(email)
+    {
         return Err(Error::InvalidEmail);
     }
     // Send email...
 }
 
-fn add_to_mailing_list(email: &str) -> Result<(), Error> {
+fn add_to_mailing_list(email: &str) -> Result<(), Error>
+{
     // Duplicate validation, or did we forget?
-    if !is_valid_email(email) {
+    if !is_valid_email(email)
+    {
         return Err(Error::InvalidEmail);
     }
     // Add to list...
 }
 
 // Easy to forget validation
-fn process_user_email(email: &str) {
+fn process_user_email(email: &str)
+{
     // Oops, no validation!
     database.store_email(email);
 }
@@ -41,9 +46,11 @@ fn process_user_email(email: &str) {
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Email(String);
 
-impl Email {
+impl Email
+{
     /// Parses and validates an email address.
-    pub fn parse(s: impl Into<String>) -> Result<Self, EmailError> {
+    pub fn parse(s: impl Into<String>) -> Result<Self, EmailError>
+    {
         let s = s.into();
         if Self::is_valid(&s) {
             Ok(Email(s))
@@ -52,22 +59,26 @@ impl Email {
         }
     }
     
-    fn is_valid(s: &str) -> bool {
+    fn is_valid(s: &str) -> bool
+    {
         s.contains('@') && s.len() > 3  // Simplified
     }
     
-    pub fn as_str(&self) -> &str {
+    pub fn as_str(&self) -> &str
+    {
         &self.0
     }
 }
 
 // Now functions can accept Email - guaranteed valid!
-fn send_email(email: &Email) -> Result<(), Error> {
+fn send_email(email: &Email) -> Result<(), Error>
+{
     // No validation needed - Email is always valid
     smtp_send(email.as_str())
 }
 
-fn add_to_mailing_list(email: Email) {
+fn add_to_mailing_list(email: Email)
+{
     // No validation needed
     list.push(email);
 }
@@ -79,12 +90,15 @@ fn add_to_mailing_list(email: Email) {
 // Port number (1-65535)
 pub struct Port(u16);
 
-impl Port {
-    pub fn new(n: u16) -> Option<Self> {
+impl Port
+{
+    pub fn new(n: u16) -> Option<Self>
+    {
         if n > 0 { Some(Port(n)) } else { None }
     }
     
-    pub fn get(&self) -> u16 {
+    pub fn get(&self) -> u16
+    {
         self.0
     }
 }
@@ -92,8 +106,10 @@ impl Port {
 // Non-empty string
 pub struct NonEmptyString(String);
 
-impl NonEmptyString {
-    pub fn new(s: impl Into<String>) -> Option<Self> {
+impl NonEmptyString
+{
+    pub fn new(s: impl Into<String>) -> Option<Self>
+    {
         let s = s.into();
         if s.is_empty() { None } else { Some(Self(s)) }
     }
@@ -102,8 +118,10 @@ impl NonEmptyString {
 // Positive integer
 pub struct PositiveI32(i32);
 
-impl PositiveI32 {
-    pub fn new(n: i32) -> Option<Self> {
+impl PositiveI32
+{
+    pub fn new(n: i32) -> Option<Self>
+    {
         if n > 0 { Some(Self(n)) } else { None }
     }
 }
@@ -111,8 +129,10 @@ impl PositiveI32 {
 // Bounded value
 pub struct Percentage(u8);
 
-impl Percentage {
-    pub fn new(n: u8) -> Option<Self> {
+impl Percentage
+{
+    pub fn new(n: u8) -> Option<Self>
+    {
         if n <= 100 { Some(Self(n)) } else { None }
     }
 }
@@ -122,7 +142,8 @@ impl Percentage {
 
 ```rust
 // Parse at the system boundary (API, CLI, config file)
-fn handle_request(raw: RawRequest) -> Result<Response, Error> {
+fn handle_request(raw: RawRequest) -> Result<Response, Error>
+{
     // Parse ALL inputs upfront
     let email = Email::parse(&raw.email)?;
     let age = Age::parse(raw.age)?;
@@ -132,7 +153,8 @@ fn handle_request(raw: RawRequest) -> Result<Response, Error> {
     process_user(email, age, username)
 }
 
-fn process_user(email: Email, age: Age, username: Username) {
+fn process_user(email: Email, age: Age, username: Username)
+{
     // All inputs guaranteed valid - no checks needed
 }
 ```
@@ -158,20 +180,28 @@ use std::fmt;
 
 pub struct Email(String);
 
-impl Email {
-    pub fn parse(s: &str) -> Result<Self, EmailError> { ... }
+impl Email
+{
+    pub fn parse(s: &str) -> Result<Self, EmailError>
+    {
+        ...
+    }
 }
 
 // Implement Display for easy printing
-impl fmt::Display for Email {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl fmt::Display for Email
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         write!(f, "{}", self.0)
     }
 }
 
 // Implement AsRef for easy borrowing
-impl AsRef<str> for Email {
-    fn as_ref(&self) -> &str {
+impl AsRef<str> for Email
+{
+    fn as_ref(&self) -> &str
+    {
         &self.0
     }
 }

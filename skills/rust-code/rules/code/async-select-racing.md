@@ -10,18 +10,23 @@ Sometimes you need the first result from multiple futures—timeout vs operation
 
 ```rust
 // Can't express "whichever finishes first"
-async fn fetch_with_fallback() -> Data {
-    match fetch_primary().await {
+async fn fetch_with_fallback() -> Data
+{
+    match fetch_primary().await
+    {
         Ok(data) => data,
         Err(_) => fetch_fallback().await.unwrap(),  // Sequential, not racing
     }
 }
 
 // Manual timeout is error-prone
-async fn fetch_with_timeout() -> Option<Data> {
+async fn fetch_with_timeout() -> Option<Data>
+{
     let start = Instant::now();
-    loop {
-        if start.elapsed() > Duration::from_secs(5) {
+    loop
+    {
+        if start.elapsed() > Duration::from_secs(5)
+        {
             return None;
         }
         // How do we check timeout while awaiting?
@@ -34,7 +39,8 @@ async fn fetch_with_timeout() -> Option<Data> {
 ```rust
 use tokio::select;
 
-async fn fetch_with_timeout() -> Result<Data, Error> {
+async fn fetch_with_timeout() -> Result<Data, Error>
+{
     select! {
         result = fetch_data() => result,
         _ = tokio::time::sleep(Duration::from_secs(5)) => {
@@ -43,7 +49,8 @@ async fn fetch_with_timeout() -> Result<Data, Error> {
     }
 }
 
-async fn fetch_with_fallback() -> Data {
+async fn fetch_with_fallback() -> Data
+{
     select! {
         result = fetch_primary() => {
             match result {
@@ -89,7 +96,8 @@ select! {
 ## Cancellation Behavior
 
 ```rust
-async fn select_example() {
+async fn select_example()
+{
     select! {
         _ = operation_a() => {
             println!("A completed first");
@@ -128,8 +136,10 @@ select! {
 async fn event_loop(
     mut commands: mpsc::Receiver<Command>,
     shutdown: CancellationToken,
-) {
-    loop {
+)
+{
+    loop
+    {
         select! {
             _ = shutdown.cancelled() => {
                 println!("Shutting down");
@@ -151,7 +161,8 @@ async fn event_loop(
 
 ```rust
 // Race multiple servers for fastest response
-async fn fastest_response(servers: &[String]) -> Result<Response> {
+async fn fastest_response(servers: &[String]) -> Result<Response>
+{
     let futures = servers.iter()
         .map(|s| fetch_from(s))
         .collect::<Vec<_>>();
@@ -181,7 +192,8 @@ select! {
 
 // Interval with cancellation
 let mut interval = tokio::time::interval(Duration::from_secs(1));
-loop {
+loop
+{
     select! {
         _ = shutdown.cancelled() => break,
         _ = interval.tick() => {

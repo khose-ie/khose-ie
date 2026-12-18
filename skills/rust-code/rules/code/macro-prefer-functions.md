@@ -18,7 +18,8 @@ macro_rules! double {
     };
 }
 
-fn main() {
+fn main()
+{
     let n = double!(21);
     println!("{n}");
 }
@@ -36,7 +37,8 @@ where
     x * x  // or x + x for integer-like types
 }
 
-fn main() {
+fn main()
+{
     let n = double(21_i32);
     println!("{n}");
 }

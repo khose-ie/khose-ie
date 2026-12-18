@@ -10,13 +10,15 @@ Sometimes your type needs to be parameterized by a type that doesn't appear in a
 
 ```rust
 // Type parameter unused - compiler error
-struct Handle<T> {
+struct Handle<T>
+{
     id: u64,
     // Error: parameter `T` is never used
 }
 
 // Workaround with unnecessary storage
-struct Handle<T> {
+struct Handle<T>
+{
     id: u64,
     _type: Option<T>,  // Wastes memory, requires T: Default
 }
@@ -27,13 +29,16 @@ struct Handle<T> {
 ```rust
 use std::marker::PhantomData;
 
-struct Handle<T> {
+struct Handle<T>
+{
     id: u64,
     _marker: PhantomData<T>,  // Zero-size, tells compiler about T
 }
 
-impl<T> Handle<T> {
-    fn new(id: u64) -> Self {
+impl<T> Handle<T>
+{
+    fn new(id: u64) -> Self
+    {
         Handle {
             id,
             _marker: PhantomData,
@@ -45,7 +50,10 @@ impl<T> Handle<T> {
 struct User;
 struct Order;
 
-fn process_user(h: Handle<User>) { ... }
+fn process_user(h: Handle<User>)
+{
+    ...
+}
 
 let user_handle = Handle::<User>::new(1);
 let order_handle = Handle::<Order>::new(2);
@@ -60,14 +68,17 @@ process_user(order_handle);  // Error: expected Handle<User>, found Handle<Order
 use std::marker::PhantomData;
 
 // Owns T conceptually (like Box<T>)
-struct Container<T> {
+struct Container<T>
+{
     ptr: *mut T,
     _marker: PhantomData<T>,  // Acts like we own a T
 }
 
 // Drop will be called on T when Container drops
-impl<T> Drop for Container<T> {
-    fn drop(&mut self) {
+impl<T> Drop for Container<T>
+{
+    fn drop(&mut self)
+    {
         unsafe {
             std::ptr::drop_in_place(self.ptr);
         }
@@ -81,14 +92,17 @@ impl<T> Drop for Container<T> {
 use std::marker::PhantomData;
 
 // Borrows T for lifetime 'a
-struct Ref<'a, T> {
+struct Ref<'a, T>
+{
     ptr: *const T,
     _marker: PhantomData<&'a T>,  // Acts like &'a T
 }
 
 // Compiler tracks lifetime correctly
-impl<'a, T> Ref<'a, T> {
-    fn get(&self) -> &'a T {
+impl<'a, T> Ref<'a, T>
+{
+    fn get(&self) -> &'a T
+    {
         unsafe { &*self.ptr }
     }
 }
@@ -103,23 +117,29 @@ use std::marker::PhantomData;
 struct Unlocked;
 struct Locked;
 
-struct Door<State> {
+struct Door<State>
+{
     _state: PhantomData<State>,
 }
 
-impl Door<Unlocked> {
-    fn lock(self) -> Door<Locked> {
+impl Door<Unlocked>
+{
+    fn lock(self) -> Door<Locked>
+    {
         println!("Locking...");
         Door { _state: PhantomData }
     }
     
-    fn open(&self) {
+    fn open(&self)
+    {
         println!("Opening...");
     }
 }
 
-impl Door<Locked> {
-    fn unlock(self) -> Door<Unlocked> {
+impl Door<Locked>
+{
+    fn unlock(self) -> Door<Unlocked>
+    {
         println!("Unlocking...");
         Door { _state: PhantomData }
     }
@@ -127,7 +147,8 @@ impl Door<Locked> {
     // Can't call open() on Locked door - method doesn't exist
 }
 
-fn example() {
+fn example()
+{
     let door: Door<Unlocked> = Door { _state: PhantomData };
     door.open();           // OK
     let locked = door.lock();
@@ -143,17 +164,20 @@ fn example() {
 use std::marker::PhantomData;
 
 // Covariant in T (PhantomData<T>)
-struct Producer<T> {
+struct Producer<T>
+{
     _marker: PhantomData<T>,  // Covariant
 }
 
 // Contravariant in T (PhantomData<fn(T)>)
-struct Consumer<T> {
+struct Consumer<T>
+{
     _marker: PhantomData<fn(T)>,  // Contravariant
 }
 
 // Invariant in T (PhantomData<fn(T) -> T>)
-struct Both<T> {
+struct Both<T>
+{
     _marker: PhantomData<fn(T) -> T>,  // Invariant
 }
 ```
@@ -162,20 +186,23 @@ struct Both<T> {
 
 ```rust
 // 1. FFI handles with type safety
-struct FileHandle<T: FileType> {
+struct FileHandle<T: FileType>
+{
     fd: i32,
     _marker: PhantomData<T>,
 }
 
 // 2. Generic iterators
-struct Iter<'a, T> {
+struct Iter<'a, T>
+{
     ptr: *const T,
     end: *const T,
     _marker: PhantomData<&'a T>,
 }
 
 // 3. Allocator-aware types
-struct Vec<T, A: Allocator = Global> {
+struct Vec<T, A: Allocator = Global>
+{
     buf: RawVec<T, A>,
     len: usize,
 }

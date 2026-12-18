@@ -21,7 +21,9 @@ correctness = "deny"
 
 ```rust
 // Infinite loop (iter::repeat without take)
-for x in std::iter::repeat(1) {  // ERROR: infinite iterator
+for x in std::iter::repeat(1)
+{
+    // ERROR: infinite iterator
     println!("{}", x);
 }
 
@@ -60,7 +62,8 @@ let re = Regex::new("[");  // Invalid regex
 for x in iter.next() {  // Should be: for x in iter
 
 // never_loop - loop that never actually loops
-loop {
+loop
+{
     break;  // Always breaks immediately
 }
 
@@ -68,7 +71,9 @@ loop {
 File::options().read(false).write(false).open("f");
 
 // unit_cmp - comparing unit type ()
-if foo() == bar() { }  // Both return (), always true
+if foo() == bar()
+{
+}  // Both return (), always true
 ```
 
 ## Full Recommended Lints

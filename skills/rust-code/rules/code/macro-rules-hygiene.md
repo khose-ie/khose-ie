@@ -12,7 +12,8 @@ Item paths, however, are not automatically resolved. If your macro calls `crate:
 
 ```rust
 // lib.rs
-pub fn log_value(v: &str) {
+pub fn log_value(v: &str)
+{
     println!("[log] {v}");
 }
 
@@ -30,7 +31,8 @@ macro_rules! log {
 // consumer/src/main.rs
 use mylib::log;
 
-fn main() {
+fn main()
+{
     log!(42); // compile error: `crate::log_value` not found in consumer
 }
 ```
@@ -39,7 +41,8 @@ fn main() {
 
 ```rust
 // lib.rs
-pub fn log_value(v: &str) {
+pub fn log_value(v: &str)
+{
     println!("[log] {v}");
 }
 
@@ -56,7 +59,8 @@ macro_rules! log {
 // consumer/src/main.rs
 use mylib::log;
 
-fn main() {
+fn main()
+{
     log!(42); // correctly calls mylib::log_value
 }
 ```
@@ -75,7 +79,8 @@ macro_rules! swap {
     }};
 }
 
-fn main() {
+fn main()
+{
     let tmp = "outer";        // unrelated to the macro's `tmp`
     let (mut x, mut y) = (1, 2);
     swap!(x, y);

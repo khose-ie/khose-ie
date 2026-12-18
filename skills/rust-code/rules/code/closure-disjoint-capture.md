@@ -9,12 +9,14 @@ Before the 2021 edition, a closure captured entire variables — using `config.t
 ## Bad
 
 ```rust
-struct Config {
+struct Config
+{
     threshold: i32,
     label: String,
 }
 
-fn demo_bad() {
+fn demo_bad()
+{
     let config = Config { threshold: 10, label: String::from("demo") };
 
     // In pre-2021 editions the whole `config` is captured, blocking access
@@ -37,12 +39,14 @@ fn demo_bad() {
 ## Good
 
 ```rust
-struct Config {
+struct Config
+{
     threshold: i32,
     label: String,
 }
 
-fn demo_good() {
+fn demo_good()
+{
     let config = Config { threshold: 10, label: String::from("active") };
 
     // Edition 2021: the closure captures only `config.threshold` (a Copy field).
@@ -55,7 +59,8 @@ fn demo_good() {
 }
 
 // When you need `move` for one field, bind it first.
-fn make_checker(config: Config) -> (impl Fn() -> bool, String) {
+fn make_checker(config: Config) -> (impl Fn() -> bool, String)
+{
     // Bind the field to a local, then move only that local into the closure.
     let threshold = config.threshold;
     let checker = move || threshold > 0; // moves `threshold` (i32, Copy), not `config`
@@ -64,7 +69,8 @@ fn make_checker(config: Config) -> (impl Fn() -> bool, String) {
     (checker, config.label)
 }
 
-fn demo_bind_first() {
+fn demo_bind_first()
+{
     let cfg = Config { threshold: 5, label: String::from("info") };
     let (check, label) = make_checker(cfg);
     println!("label returned: {label}");

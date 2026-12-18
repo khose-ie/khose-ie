@@ -11,7 +11,8 @@
 ```rust
 let mut buffer = String::with_capacity(1024);
 
-for source in sources {
+for source in sources
+{
     buffer = source.clone();  // Drops old allocation, allocates new
     process(&buffer);
 }
@@ -27,7 +28,8 @@ for source in sources {
 ```rust
 let mut buffer = String::with_capacity(1024);
 
-for source in sources {
+for source in sources
+{
     buffer.clone_from(source);  // Reuses allocation if capacity sufficient
     process(&buffer);
 }
@@ -39,13 +41,16 @@ for source in sources {
 ## How clone_from Works
 
 ```rust
-impl Clone for String {
-    fn clone(&self) -> Self {
+impl Clone for String
+{
+    fn clone(&self) -> Self
+    {
         // Always allocates new memory
         String::from(self.as_str())
     }
     
-    fn clone_from(&mut self, source: &Self) {
+    fn clone_from(&mut self, source: &Self)
+    {
         // Reuse existing capacity if possible
         self.clear();
         self.push_str(source);  // Only reallocates if capacity insufficient
@@ -78,7 +83,8 @@ path.clone_from(&other_path);
 ```rust
 use criterion::{black_box, criterion_group, Criterion};
 
-fn bench_clone_patterns(c: &mut Criterion) {
+fn bench_clone_patterns(c: &mut Criterion)
+{
     let source = "x".repeat(1000);
     
     c.bench_function("clone assignment", |b| {
@@ -104,13 +110,16 @@ When implementing Clone for your types:
 
 ```rust
 #[derive(Debug)]
-struct Buffer {
+struct Buffer
+{
     data: Vec<u8>,
     metadata: Metadata,
 }
 
-impl Clone for Buffer {
-    fn clone(&self) -> Self {
+impl Clone for Buffer
+{
+    fn clone(&self) -> Self
+    {
         Buffer {
             data: self.data.clone(),
             metadata: self.metadata.clone(),
@@ -118,7 +127,8 @@ impl Clone for Buffer {
     }
     
     // Optimize clone_from to reuse vec capacity
-    fn clone_from(&mut self, source: &Self) {
+    fn clone_from(&mut self, source: &Self)
+    {
         self.data.clone_from(&source.data);  // Reuses allocation
         self.metadata = source.metadata.clone();
     }
@@ -135,7 +145,8 @@ let copy = original.clone();  // Can't reuse, no prior allocation
 let x: i32 = y;  // Not even Clone, just Copy
 
 // Immutable context
-fn process(data: &String) {
+fn process(data: &String)
+{
     // Can't use clone_from - would need &mut self
 }
 ```

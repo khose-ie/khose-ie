@@ -13,7 +13,8 @@ Since Rust 1.75, you can write `async fn` directly inside trait definitions (AFI
 use async_trait::async_trait;
 
 #[async_trait]
-trait Repo {
+trait Repo
+{
     async fn get(&self, id: u64) -> anyhow::Result<String>;
     async fn save(&self, value: String) -> anyhow::Result<()>;
 }
@@ -21,12 +22,15 @@ trait Repo {
 struct PgRepo;
 
 #[async_trait]
-impl Repo for PgRepo {
-    async fn get(&self, id: u64) -> anyhow::Result<String> {
+impl Repo for PgRepo
+{
+    async fn get(&self, id: u64) -> anyhow::Result<String>
+    {
         Ok(format!("row-{id}"))
     }
 
-    async fn save(&self, value: String) -> anyhow::Result<()> {
+    async fn save(&self, value: String) -> anyhow::Result<()>
+    {
         let _ = value;
         Ok(())
     }
@@ -37,19 +41,23 @@ impl Repo for PgRepo {
 
 ```rust
 // native async fn in traits — no macro, no boxing
-trait Repo {
+trait Repo
+{
     async fn get(&self, id: u64) -> anyhow::Result<String>;
     async fn save(&self, value: String) -> anyhow::Result<()>;
 }
 
 struct PgRepo;
 
-impl Repo for PgRepo {
-    async fn get(&self, id: u64) -> anyhow::Result<String> {
+impl Repo for PgRepo
+{
+    async fn get(&self, id: u64) -> anyhow::Result<String>
+    {
         Ok(format!("row-{id}"))
     }
 
-    async fn save(&self, value: String) -> anyhow::Result<()> {
+    async fn save(&self, value: String) -> anyhow::Result<()>
+    {
         let _ = value;
         Ok(())
     }
@@ -66,12 +74,14 @@ impl Repo for PgRepo {
 ```rust
 // using trait-variant to get both a static and a dyn-compatible variant
 #[trait_variant::make(RepoSend: Send)]
-trait Repo {
+trait Repo
+{
     async fn get(&self, id: u64) -> anyhow::Result<String>;
 }
 
 // `RepoSend` is the Send-bounded version; it IS dyn-compatible via boxing
-fn make_repo() -> Box<dyn RepoSend> {
+fn make_repo() -> Box<dyn RepoSend>
+{
     // ...
     # unimplemented!()
 }
@@ -84,7 +94,8 @@ fn make_repo() -> Box<dyn RepoSend> {
 
 ```rust
 // explicit Send bound on the return future
-trait Repo {
+trait Repo
+{
     fn get(&self, id: u64) -> impl Future<Output = anyhow::Result<String>> + Send;
 }
 ```

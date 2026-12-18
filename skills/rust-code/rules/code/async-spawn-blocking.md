@@ -10,7 +10,8 @@ Async runtimes like Tokio use a small number of threads to handle many tasks. CP
 
 ```rust
 // BAD: Blocks the async runtime thread
-async fn process_image(data: &[u8]) -> ProcessedImage {
+async fn process_image(data: &[u8]) -> ProcessedImage
+{
     // CPU-intensive work on async thread!
     let resized = resize_image(data);      // Blocks!
     let compressed = compress(resized);     // Blocks!
@@ -18,7 +19,8 @@ async fn process_image(data: &[u8]) -> ProcessedImage {
 }
 
 // BAD: Synchronous file I/O in async context
-async fn read_large_file(path: &Path) -> Vec<u8> {
+async fn read_large_file(path: &Path) -> Vec<u8>
+{
     std::fs::read(path).unwrap()  // Blocks the runtime!
 }
 ```
@@ -29,7 +31,8 @@ async fn read_large_file(path: &Path) -> Vec<u8> {
 use tokio::task;
 
 // GOOD: Offload CPU work to blocking pool
-async fn process_image(data: Vec<u8>) -> ProcessedImage {
+async fn process_image(data: Vec<u8>) -> ProcessedImage
+{
     task::spawn_blocking(move || {
         let resized = resize_image(&data);
         compress(resized)
@@ -39,12 +42,14 @@ async fn process_image(data: Vec<u8>) -> ProcessedImage {
 }
 
 // GOOD: Use async file I/O
-async fn read_large_file(path: &Path) -> tokio::io::Result<Vec<u8>> {
+async fn read_large_file(path: &Path) -> tokio::io::Result<Vec<u8>>
+{
     tokio::fs::read(path).await
 }
 
 // GOOD: Or spawn_blocking for unavoidable sync I/O
-async fn read_with_sync_lib(path: PathBuf) -> Vec<u8> {
+async fn read_with_sync_lib(path: PathBuf) -> Vec<u8>
+{
     task::spawn_blocking(move || {
         sync_library::read_file(&path)
     })
@@ -79,7 +84,8 @@ async fn read_with_sync_lib(path: PathBuf) -> Vec<u8> {
 
 ```rust
 // Password hashing (CPU-intensive)
-async fn hash_password(password: String) -> String {
+async fn hash_password(password: String) -> String
+{
     task::spawn_blocking(move || {
         bcrypt::hash(password, bcrypt::DEFAULT_COST).unwrap()
     })
@@ -88,7 +94,8 @@ async fn hash_password(password: String) -> String {
 }
 
 // JSON parsing of large documents
-async fn parse_large_json(data: String) -> serde_json::Value {
+async fn parse_large_json(data: String) -> serde_json::Value
+{
     task::spawn_blocking(move || {
         serde_json::from_str(&data).unwrap()
     })
@@ -97,7 +104,8 @@ async fn parse_large_json(data: String) -> serde_json::Value {
 }
 
 // Compression
-async fn compress_data(data: Vec<u8>) -> Vec<u8> {
+async fn compress_data(data: Vec<u8>) -> Vec<u8>
+{
     task::spawn_blocking(move || {
         let mut encoder = flate2::write::GzEncoder::new(
             Vec::new(),
@@ -136,7 +144,8 @@ let result = tokio::task::spawn_blocking(|| {
 
 ```rust
 // For parallel CPU work, consider Rayon inside spawn_blocking
-async fn parallel_process(items: Vec<Item>) -> Vec<Output> {
+async fn parallel_process(items: Vec<Item>) -> Vec<Output>
+{
     task::spawn_blocking(move || {
         use rayon::prelude::*;
         items.par_iter()

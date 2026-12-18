@@ -9,19 +9,23 @@ Cloning allocates new memory and copies data, while borrowing is free. Unnecessa
 ## Bad
 
 ```rust
-fn process(data: &String) {
+fn process(data: &String)
+{
     let local = data.clone();  // Unnecessary allocation!
     println!("{}", local);
 }
 
-fn count_words(text: &String) -> usize {
+fn count_words(text: &String) -> usize
+{
     let owned = text.clone();  // Why clone just to read?
     owned.split_whitespace().count()
 }
 
 // Clone in a loop - multiplied cost
-fn process_all(items: &[String]) {
-    for item in items {
+fn process_all(items: &[String])
+{
+    for item in items
+    {
         let copy = item.clone();  // N allocations!
         handle(&copy);
     }
@@ -31,17 +35,22 @@ fn process_all(items: &[String]) {
 ## Good
 
 ```rust
-fn process(data: &str) {  // Accept &str, more flexible
+fn process(data: &str)
+{
+    // Accept &str, more flexible
     println!("{}", data);  // No allocation needed
 }
 
-fn count_words(text: &str) -> usize {
+fn count_words(text: &str) -> usize
+{
     text.split_whitespace().count()  // Just borrow
 }
 
 // Borrow in a loop - zero allocations
-fn process_all(items: &[String]) {
-    for item in items {
+fn process_all(items: &[String])
+{
+    for item in items
+    {
         handle(item);  // Pass reference
     }
 }
@@ -51,19 +60,23 @@ fn process_all(items: &[String]) {
 
 ```rust
 // 1. Need owned data for storage
-struct Cache {
+struct Cache
+{
     data: HashMap<String, String>,
 }
 
-impl Cache {
-    fn insert(&mut self, key: &str, value: &str) {
+impl Cache
+{
+    fn insert(&mut self, key: &str, value: &str)
+    {
         // Clone needed - we're storing owned data
         self.data.insert(key.to_string(), value.to_string());
     }
 }
 
 // 2. Need to send across threads
-fn spawn_worker(data: &Config) {
+fn spawn_worker(data: &Config)
+{
     let owned = data.clone();  // Clone needed for 'static
     std::thread::spawn(move || {
         use_config(owned);
@@ -80,8 +93,10 @@ let y = x;  // Copy, not clone - this is fine
 From ripgrep's codebase - uses `Cow` to avoid clones:
 ```rust
 // https://github.com/BurntSushi/ripgrep/blob/master/crates/globset/src/pathutil.rs
-pub(crate) fn file_name<'a>(path: &Cow<'a, [u8]>) -> Option<Cow<'a, [u8]>> {
-    match *path {
+pub(crate) fn file_name<'a>(path: &Cow<'a, [u8]>) -> Option<Cow<'a, [u8]>>
+{
+    match *path
+    {
         Cow::Borrowed(path) => Cow::Borrowed(&path[last_slash..]),
         Cow::Owned(ref path) => Cow::Owned(path.clone()),
     }

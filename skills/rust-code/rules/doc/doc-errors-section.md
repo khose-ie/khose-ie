@@ -12,12 +12,14 @@ This is especially critical for library code where users cannot easily inspect i
 
 ```rust
 /// Opens a file and reads its contents.
-pub fn read_file(path: &Path) -> Result<String, Error> {
+pub fn read_file(path: &Path) -> Result<String, Error>
+{
     // Users have no idea what errors to expect
 }
 
 /// Connects to the database.
-pub async fn connect(url: &str) -> Result<Connection, DbError> {
+pub async fn connect(url: &str) -> Result<Connection, DbError>
+{
     // Multiple failure modes, none documented
 }
 ```
@@ -33,7 +35,8 @@ pub async fn connect(url: &str) -> Result<Connection, DbError> {
 /// - The file does not exist ([`Error::NotFound`])
 /// - The process lacks permission to read the file ([`Error::PermissionDenied`])
 /// - The file contains invalid UTF-8 ([`Error::InvalidUtf8`])
-pub fn read_file(path: &Path) -> Result<String, Error> {
+pub fn read_file(path: &Path) -> Result<String, Error>
+{
     // ...
 }
 
@@ -46,7 +49,8 @@ pub fn read_file(path: &Path) -> Result<String, Error> {
 /// - The database server is unreachable ([`DbError::ConnectionFailed`])
 /// - Authentication fails ([`DbError::AuthenticationFailed`])
 /// - The connection pool is exhausted ([`DbError::PoolExhausted`])
-pub async fn connect(url: &str) -> Result<Connection, DbError> {
+pub async fn connect(url: &str) -> Result<Connection, DbError>
+{
     // ...
 }
 ```
@@ -61,7 +65,8 @@ pub async fn connect(url: &str) -> Result<Connection, DbError> {
 /// # Errors
 ///
 /// Returns [`ParseIntError`] if the string is not a valid integer.
-pub fn parse_int(s: &str) -> Result<i64, ParseIntError> {
+pub fn parse_int(s: &str) -> Result<i64, ParseIntError>
+{
     s.parse()
 }
 ```
@@ -79,7 +84,8 @@ pub fn parse_int(s: &str) -> Result<i64, ParseIntError> {
 /// | [`HttpError::InvalidUrl`] | URL could not be parsed |
 /// | [`HttpError::ConnectionRefused`] | Server refused connection |
 /// | [`HttpError::TlsError`] | TLS handshake failed |
-pub fn send(request: Request) -> Result<Response, HttpError> {
+pub fn send(request: Request) -> Result<Response, HttpError>
+{
     // ...
 }
 ```
@@ -98,7 +104,8 @@ pub fn send(request: Request) -> Result<Response, HttpError> {
 ///
 /// The underlying error is wrapped with context about which
 /// configuration file failed to load.
-pub fn load_config(path: &Path) -> Result<Config, anyhow::Error> {
+pub fn load_config(path: &Path) -> Result<Config, anyhow::Error>
+{
     // ...
 }
 ```

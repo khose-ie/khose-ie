@@ -10,11 +10,13 @@ Errors often have underlying causes. Preserving the error chain (via `source()` 
 
 ```rust
 #[derive(Debug)]
-enum ConfigError {
+enum ConfigError
+{
     ParseFailed(String),  // Lost the original serde_json::Error
 }
 
-fn load_config(path: &str) -> Result<Config, ConfigError> {
+fn load_config(path: &str) -> Result<Config, ConfigError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(|e| ConfigError::ParseFailed(e.to_string()))?;  // Chain lost!
     
@@ -32,23 +34,27 @@ fn load_config(path: &str) -> Result<Config, ConfigError> {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum ConfigError {
+enum ConfigError
+{
     #[error("Failed to read config file '{path}'")]
-    ReadFailed {
+    ReadFailed
+    {
         path: String,
         #[source]  // Preserves the error chain
         source: std::io::Error,
     },
     
     #[error("Failed to parse config file '{path}'")]
-    ParseFailed {
+    ParseFailed
+    {
         path: String,
         #[source]  // Original parse error preserved
         source: serde_json::Error,
     },
 }
 
-fn load_config(path: &str) -> Result<Config, ConfigError> {
+fn load_config(path: &str) -> Result<Config, ConfigError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(|source| ConfigError::ReadFailed {
             path: path.to_string(),
@@ -69,19 +75,24 @@ fn load_config(path: &str) -> Result<Config, ConfigError> {
 use std::error::Error;
 
 #[derive(Debug)]
-struct MyError {
+struct MyError
+{
     message: String,
     source: Option<Box<dyn Error + Send + Sync>>,
 }
 
-impl std::fmt::Display for MyError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl std::fmt::Display for MyError
+{
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result
+    {
         write!(f, "{}", self.message)
     }
 }
 
-impl Error for MyError {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
+impl Error for MyError
+{
+    fn source(&self) -> Option<&(dyn Error + 'static)>
+    {
         self.source.as_ref().map(|e| e.as_ref() as &(dyn Error + 'static))
     }
 }
@@ -90,11 +101,13 @@ impl Error for MyError {
 ## Walking the Error Chain
 
 ```rust
-fn print_error_chain(error: &dyn std::error::Error) {
+fn print_error_chain(error: &dyn std::error::Error)
+{
     eprintln!("Error: {}", error);
     
     let mut source = error.source();
-    while let Some(err) = source {
+    while let Some(err) = source
+    {
         eprintln!("Caused by: {}", err);
         source = err.source();
     }
@@ -102,7 +115,8 @@ fn print_error_chain(error: &dyn std::error::Error) {
 
 // With anyhow, use {:?} for full chain
 let result: anyhow::Result<()> = do_something();
-if let Err(e) = result {
+if let Err(e) = result
+{
     eprintln!("{:?}", e);  // Prints full chain with backtraces
 }
 ```
@@ -112,7 +126,8 @@ if let Err(e) = result {
 ```rust
 use anyhow::{Context, Result};
 
-fn load_config(path: &str) -> Result<Config> {
+fn load_config(path: &str) -> Result<Config>
+{
     let content = std::fs::read_to_string(path)
         .with_context(|| format!("Failed to read '{}'", path))?;
     
@@ -133,14 +148,16 @@ fn load_config(path: &str) -> Result<Config> {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum MyError {
+enum MyError
+{
     // #[from] = implements From + sets source
     #[error("IO error")]
     Io(#[from] std::io::Error),
     
     // #[source] = only sets source (no From impl)
     #[error("Parse error in file '{path}'")]
-    Parse {
+    Parse
+    {
         path: String,
         #[source]
         source: serde_json::Error,

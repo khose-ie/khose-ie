@@ -9,13 +9,15 @@ Enum variants follow the same naming convention as types—`UpperCamelCase`. Thi
 ## Bad
 
 ```rust
-enum Status {
+enum Status
+{
     pending,       // warning: variant `pending` should have an upper camel case name
     in_progress,   // warning
     COMPLETED,     // Not idiomatic
 }
 
-enum Color {
+enum Color
+{
     RED,           // Screaming case - not Rust style
     GREEN,
     BLUE,
@@ -25,21 +27,24 @@ enum Color {
 ## Good
 
 ```rust
-enum Status {
+enum Status
+{
     Pending,
     InProgress,
     Completed,
     Failed,
 }
 
-enum Color {
+enum Color
+{
     Red,
     Green,
     Blue,
     Custom(u8, u8, u8),
 }
 
-enum HttpMethod {
+enum HttpMethod
+{
     Get,
     Post,
     Put,
@@ -51,7 +56,8 @@ enum HttpMethod {
 ## Variants with Data
 
 ```rust
-enum Message {
+enum Message
+{
     // Unit variant
     Quit,
     
@@ -59,10 +65,14 @@ enum Message {
     Move(i32, i32),
     
     // Struct variant
-    Write { text: String },
+    Write
+    {
+        text: String
+    },
     
     // Named fields
-    ChangeColor {
+    ChangeColor
+    {
         red: u8,
         green: u8,
         blue: u8,
@@ -74,21 +84,24 @@ enum Message {
 
 ```rust
 // Be specific
-enum Error {
+enum Error
+{
     NotFound,           // Good: specific
     PermissionDenied,   // Good: specific
     Error,              // Bad: vague
 }
 
 // Avoid redundant type name in variant
-enum ConnectionState {
+enum ConnectionState
+{
     Connected,          // Good
     Disconnected,       // Good
     ConnectionError,    // Bad: redundant "Connection"
 }
 
 // Use None/Some pattern for Option-like enums
-enum MaybeValue<T> {
+enum MaybeValue<T>
+{
     Some(T),
     None,
 }

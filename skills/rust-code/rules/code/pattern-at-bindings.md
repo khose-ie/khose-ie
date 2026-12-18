@@ -9,10 +9,13 @@ The `name @ pattern` syntax binds the matched value to `name` and simultaneously
 ## Bad
 
 ```rust
-fn classify(n: u32) -> String {
-    match n {
+fn classify(n: u32) -> String
+{
+    match n
+    {
         1..=9 => format!("single digit: {n}"), // fine here — n is Copy and in scope
-        10..=99 => {
+        10..=99 =>
+        {
             let tens = n; // no real benefit; contrived but shows the pattern
             format!("two digits: {tens}")
         }
@@ -22,13 +25,20 @@ fn classify(n: u32) -> String {
 
 // More revealing: nested struct field — must re-access after matching range
 #[derive(Debug)]
-enum Command {
-    Move { x: i32, y: i32 },
+enum Command
+{
+    Move
+    {
+        x: i32, y: i32
+    },
 }
 
-fn validate_move(cmd: &Command) {
-    match cmd {
-        Command::Move { x, y } if *x >= 0 && *x <= 100 => {
+fn validate_move(cmd: &Command)
+{
+    match cmd
+    {
+        Command::Move { x, y } if *x >= 0 && *x <= 100 =>
+        {
             // x is already bound, so this is fine, but the guard duplicates the range
             println!("valid move to x={x}, y={y}");
         }
@@ -40,8 +50,10 @@ fn validate_move(cmd: &Command) {
 ## Good
 
 ```rust
-fn classify(n: u32) -> String {
-    match n {
+fn classify(n: u32) -> String
+{
+    match n
+    {
         id @ 1..=9 => format!("single digit: {id}"),
         id @ 10..=99 => format!("two digits: {id}"),
         _ => String::from("large"),
@@ -50,13 +62,20 @@ fn classify(n: u32) -> String {
 
 // Nested struct field with @ binding
 #[derive(Debug)]
-enum Command {
-    Move { x: i32, y: i32 },
+enum Command
+{
+    Move
+    {
+        x: i32, y: i32
+    },
 }
 
-fn validate_move(cmd: &Command) {
-    match cmd {
-        Command::Move { x: x_pos @ 0..=100, y } => {
+fn validate_move(cmd: &Command)
+{
+    match cmd
+    {
+        Command::Move { x: x_pos @ 0..=100, y } =>
+        {
             println!("valid move to x={x_pos}, y={y}");
         }
         _ => println!("invalid command"),
@@ -70,14 +89,18 @@ fn validate_move(cmd: &Command) {
 
 ```rust
 #[derive(Debug, Clone)]
-enum Packet {
+enum Packet
+{
     Data(Vec<u8>),
     Control(u8),
 }
 
-fn log_data(packet: &Packet) {
-    match packet {
-        whole @ Packet::Data(bytes) if !bytes.is_empty() => {
+fn log_data(packet: &Packet)
+{
+    match packet
+    {
+        whole @ Packet::Data(bytes) if !bytes.is_empty() =>
+        {
             println!("non-empty packet: {whole:?}");
         }
         Packet::Data(_) => println!("empty data packet"),

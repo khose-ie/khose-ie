@@ -11,20 +11,24 @@ When you know (or can estimate) the final size of a collection, pre-allocating a
 ```rust
 // Vec starts at capacity 0, reallocates at 4, 8, 16, 32...
 let mut results = Vec::new();
-for i in 0..1000 {
+for i in 0..1000
+{
     results.push(process(i));  // ~10 reallocations!
 }
 
 // String grows similarly
 let mut output = String::new();
-for word in words {
+for word in words
+{
     output.push_str(word);
     output.push(' ');
 }
 
 // HashMap default capacity is small
 let mut map = HashMap::new();
-for (k, v) in pairs {  // Many reallocations
+for (k, v) in pairs
+{
+    // Many reallocations
     map.insert(k, v);
 }
 ```
@@ -34,7 +38,8 @@ for (k, v) in pairs {  // Many reallocations
 ```rust
 // Pre-allocate exact size
 let mut results = Vec::with_capacity(1000);
-for i in 0..1000 {
+for i in 0..1000
+{
     results.push(process(i));  // Zero reallocations!
 }
 
@@ -44,14 +49,16 @@ let results: Vec<_> = (0..1000).map(process).collect();
 // Pre-allocate string
 let estimated_len = words.iter().map(|w| w.len() + 1).sum();
 let mut output = String::with_capacity(estimated_len);
-for word in words {
+for word in words
+{
     output.push_str(word);
     output.push(' ');
 }
 
 // Pre-allocate HashMap
 let mut map = HashMap::with_capacity(pairs.len());
-for (k, v) in pairs {
+for (k, v) in pairs
+{
     map.insert(k, v);
 }
 ```
@@ -81,19 +88,24 @@ let mut d = VecDeque::with_capacity(100);
 
 ```rust
 // From iterator length
-fn collect_results(items: &[Item]) -> Vec<Output> {
+fn collect_results(items: &[Item]) -> Vec<Output>
+{
     let mut results = Vec::with_capacity(items.len());
-    for item in items {
+    for item in items
+    {
         results.push(process(item));
     }
     results
 }
 
 // From filter estimate (if ~10% pass filter)
-fn filter_valid(items: &[Item]) -> Vec<&Item> {
+fn filter_valid(items: &[Item]) -> Vec<&Item>
+{
     let mut valid = Vec::with_capacity(items.len() / 10);
-    for item in items {
-        if item.is_valid() {
+    for item in items
+    {
+        if item.is_valid()
+        {
             valid.push(item);
         }
     }
@@ -101,13 +113,16 @@ fn filter_valid(items: &[Item]) -> Vec<&Item> {
 }
 
 // String from parts
-fn join_with_sep(parts: &[&str], sep: &str) -> String {
+fn join_with_sep(parts: &[&str], sep: &str) -> String
+{
     let total_len: usize = parts.iter().map(|p| p.len()).sum();
     let sep_len = if parts.is_empty() { 0 } else { sep.len() * (parts.len() - 1) };
     
     let mut result = String::with_capacity(total_len + sep_len);
-    for (i, part) in parts.iter().enumerate() {
-        if i > 0 {
+    for (i, part) in parts.iter().enumerate()
+    {
+        if i > 0
+        {
             result.push_str(sep);
         }
         result.push_str(part);
@@ -121,13 +136,16 @@ fn join_with_sep(parts: &[&str], sep: &str) -> String {
 From fd (file finder):
 ```rust
 // https://github.com/sharkdp/fd/blob/master/src/walk.rs
-struct ReceiverBuffer<'a, W> {
+struct ReceiverBuffer<'a, W>
+{
     buffer: Vec<DirEntry>,
     // ...
 }
 
-impl<'a, W: Write> ReceiverBuffer<'a, W> {
-    fn new(...) -> Self {
+impl<'a, W: Write> ReceiverBuffer<'a, W>
+{
+    fn new(...) -> Self
+    {
         Self {
             buffer: Vec::with_capacity(MAX_BUFFER_LENGTH),
             // ...

@@ -13,7 +13,8 @@ The Rust API Guidelines (rust-lang.github.io/api-guidelines/future-proofing.html
 ```rust
 // Using a generic parameter for a trait that has exactly one output per type.
 // Callers must now write Parser<String, Output = Ast> or face ambiguity.
-trait Parser<Output> {
+trait Parser<Output>
+{
     fn parse(&self, input: &str) -> Option<Output>;
 }
 
@@ -21,13 +22,16 @@ struct JsonParser;
 
 // Only one sensible Output ever exists for JsonParser, but the signature
 // forces a type parameter that adds noise everywhere.
-impl Parser<String> for JsonParser {
-    fn parse(&self, input: &str) -> Option<String> {
+impl Parser<String> for JsonParser
+{
+    fn parse(&self, input: &str) -> Option<String>
+    {
         Some(input.to_owned())
     }
 }
 
-fn run<P: Parser<String>>(p: &P, s: &str) -> Option<String> {
+fn run<P: Parser<String>>(p: &P, s: &str) -> Option<String>
+{
     p.parse(s)
 }
 ```
@@ -38,7 +42,8 @@ fn run<P: Parser<String>>(p: &P, s: &str) -> Option<String> {
 // ----- Associated type: one output per implementor -----
 // Mirrors std::iter::Iterator { type Item; }
 
-trait Parser {
+trait Parser
+{
     type Output;
     fn parse(&self, input: &str) -> Option<Self::Output>;
 }
@@ -49,22 +54,27 @@ struct NumberParser;
 #[derive(Debug)]
 struct JsonValue(String);
 
-impl Parser for JsonParser {
+impl Parser for JsonParser
+{
     type Output = JsonValue;
-    fn parse(&self, input: &str) -> Option<JsonValue> {
+    fn parse(&self, input: &str) -> Option<JsonValue>
+    {
         Some(JsonValue(input.to_owned()))
     }
 }
 
-impl Parser for NumberParser {
+impl Parser for NumberParser
+{
     type Output = f64;
-    fn parse(&self, input: &str) -> Option<f64> {
+    fn parse(&self, input: &str) -> Option<f64>
+    {
         input.trim().parse().ok()
     }
 }
 
 // No turbofish needed — `P::Output` is unambiguous.
-fn run<P: Parser>(p: &P, s: &str) -> Option<P::Output> {
+fn run<P: Parser>(p: &P, s: &str) -> Option<P::Output>
+{
     p.parse(s)
 }
 
@@ -72,27 +82,40 @@ fn run<P: Parser>(p: &P, s: &str) -> Option<P::Output> {
 // Mirrors std::ops::Add<Rhs> and std::convert::From<T>.
 
 #[derive(Debug, Clone, Copy)]
-struct Vec2 { x: f64, y: f64 }
+struct Vec2
+{
+    x: f64, y: f64
+}
 
 // One type implementing the same "add" concept for two different Rhs types.
-impl std::ops::Add<Vec2> for Vec2 {
+impl std::ops::Add<Vec2> for Vec2
+{
     type Output = Vec2;
-    fn add(self, rhs: Vec2) -> Vec2 { Vec2 { x: self.x + rhs.x, y: self.y + rhs.y } }
+    fn add(self, rhs: Vec2) -> Vec2
+    {
+        Vec2 { x: self.x + rhs.x, y: self.y + rhs.y }
+    }
 }
 
-impl std::ops::Add<f64> for Vec2 {
+impl std::ops::Add<f64> for Vec2
+{
     type Output = Vec2;
-    fn add(self, rhs: f64) -> Vec2 { Vec2 { x: self.x + rhs, y: self.y + rhs } }
+    fn add(self, rhs: f64) -> Vec2
+    {
+        Vec2 { x: self.x + rhs, y: self.y + rhs }
+    }
 }
 
-fn demo() {
+fn demo()
+{
     let a = Vec2 { x: 1.0, y: 2.0 };
     let b = Vec2 { x: 3.0, y: 4.0 };
     let _ = a + b;       // Add<Vec2>
     let _ = a + 10.0;    // Add<f64>
 
     let p = NumberParser;
-    if let Some(n) = run(&p, " 3.14 ") {
+    if let Some(n) = run(&p, " 3.14 ")
+    {
         println!("{n}");
     }
 }

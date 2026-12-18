@@ -24,15 +24,18 @@ harness = false
 // benches/my_benchmark.rs
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
 
-fn fibonacci(n: u64) -> u64 {
-    match n {
+fn fibonacci(n: u64) -> u64
+{
+    match n
+    {
         0 => 0,
         1 => 1,
         n => fibonacci(n - 1) + fibonacci(n - 2),
     }
 }
 
-fn bench_fibonacci(c: &mut Criterion) {
+fn bench_fibonacci(c: &mut Criterion)
+{
     c.bench_function("fib 20", |b| {
         b.iter(|| fibonacci(black_box(20)))
     });
@@ -58,7 +61,8 @@ b.iter(|| black_box(fibonacci(black_box(20))));
 ## Comparing Implementations
 
 ```rust
-fn bench_comparison(c: &mut Criterion) {
+fn bench_comparison(c: &mut Criterion)
+{
     let mut group = c.benchmark_group("String concat");
     
     let data = "hello";
@@ -86,17 +90,20 @@ fn bench_comparison(c: &mut Criterion) {
 ## Parameterized Benchmarks
 
 ```rust
-fn bench_vec_push(c: &mut Criterion) {
+fn bench_vec_push(c: &mut Criterion)
+{
     let mut group = c.benchmark_group("Vec::push");
     
-    for size in [100, 1000, 10000].iter() {
+    for size in [100, 1000, 10000].iter()
+    {
         group.bench_with_input(
             BenchmarkId::from_parameter(size),
             size,
             |b, &size| {
                 b.iter(|| {
                     let mut v = Vec::new();
-                    for i in 0..size {
+                    for i in 0..size
+                      {
                         v.push(black_box(i));
                     }
                     v
@@ -114,7 +121,8 @@ fn bench_vec_push(c: &mut Criterion) {
 ```rust
 use criterion::Throughput;
 
-fn bench_parse(c: &mut Criterion) {
+fn bench_parse(c: &mut Criterion)
+{
     let input = "a]ong string to parse...";
     
     let mut group = c.benchmark_group("Parser");
@@ -153,7 +161,8 @@ use criterion::{criterion_group, criterion_main, Criterion};
 fn send_data<T: Default, const SIZE: usize>(
     g: &mut BenchmarkGroup<WallTime>, 
     prefix: &str
-) {
+)
+{
     let rt = rt();
     g.bench_function(format!("{prefix}_{SIZE}"), |b| {
         b.iter(|| {

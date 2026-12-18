@@ -11,14 +11,16 @@ A generic parameter `F: Fn(…) -> …` (or `impl Fn`) monomorphizes at each cal
 ```rust
 // Storing closures generically in a struct is impossible — the struct
 // would need a type parameter per handler, making it unusable.
-struct BadRegistry<F: Fn(&str)> {
+struct BadRegistry<F: Fn(&str)>
+{
     // Can only hold ONE concrete closure type — defeats the purpose.
     handler: F,
 }
 
 // Equally, using Box<dyn Fn> on a hot, single-call-site inner loop
 // pays a vtable cost for no benefit.
-fn transform_slow(xs: &[i32], f: &dyn Fn(i32) -> i32) -> Vec<i32> {
+fn transform_slow(xs: &[i32], f: &dyn Fn(i32) -> i32) -> Vec<i32>
+{
     xs.iter().map(|&x| f(x)).collect()
 }
 ```
@@ -27,32 +29,40 @@ fn transform_slow(xs: &[i32], f: &dyn Fn(i32) -> i32) -> Vec<i32> {
 
 ```rust
 // Generic / static dispatch: preferred for hot paths — inlinable, zero allocation.
-fn transform<F: Fn(i32) -> i32>(xs: &[i32], f: F) -> Vec<i32> {
+fn transform<F: Fn(i32) -> i32>(xs: &[i32], f: F) -> Vec<i32>
+{
     xs.iter().map(|&x| f(x)).collect()
 }
 
 // Dynamic dispatch: required when storing heterogeneous closures.
-struct Registry {
+struct Registry
+{
     handlers: Vec<Box<dyn Fn(&str)>>,
 }
 
-impl Registry {
-    fn new() -> Self {
+impl Registry
+{
+    fn new() -> Self
+    {
         Self { handlers: Vec::new() }
     }
 
-    fn register(&mut self, handler: impl Fn(&str) + 'static) {
+    fn register(&mut self, handler: impl Fn(&str) + 'static)
+    {
         self.handlers.push(Box::new(handler));
     }
 
-    fn dispatch(&self, event: &str) {
-        for handler in &self.handlers {
+    fn dispatch(&self, event: &str)
+    {
+        for handler in &self.handlers
+        {
             handler(event);
         }
     }
 }
 
-fn demo() {
+fn demo()
+{
     // Static dispatch — the compiler may inline the closure entirely.
     let doubled = transform(&[1, 2, 3], |x| x * 2);
     assert_eq!(doubled, vec![2, 4, 6]);
@@ -78,11 +88,13 @@ fn demo() {
 **Note:** `&dyn Fn` is useful to avoid an allocation when you only need to borrow the closure for one call and do not store it. Pass `&closure` (reference to a stack-allocated closure) rather than boxing.
 
 ```rust
-fn call_once_dyn(f: &dyn Fn() -> i32) -> i32 {
+fn call_once_dyn(f: &dyn Fn() -> i32) -> i32
+{
     f()
 }
 
-fn demo_ref() {
+fn demo_ref()
+{
     let x = 7;
     let result = call_once_dyn(&|| x + 1);
     assert_eq!(result, 8);

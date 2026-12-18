@@ -18,11 +18,16 @@ edition = "2024"
 ## Bad
 
 ```rust
-fn handle(input: Option<String>, limit: Option<u32>) -> Option<String> {
-    if let Some(s) = input {
-        if let Ok(n) = s.trim().parse::<u32>() {
-            if let Some(max) = limit {
-                if n <= max {
+fn handle(input: Option<String>, limit: Option<u32>) -> Option<String>
+{
+    if let Some(s) = input
+    {
+        if let Ok(n) = s.trim().parse::<u32>()
+        {
+            if let Some(max) = limit
+            {
+                if n <= max
+                {
                     return Some(format!("valid: {n}"));
                 }
             }
@@ -35,7 +40,8 @@ fn handle(input: Option<String>, limit: Option<u32>) -> Option<String> {
 ## Good
 
 ```rust
-fn handle(input: Option<String>, limit: Option<u32>) -> Option<String> {
+fn handle(input: Option<String>, limit: Option<u32>) -> Option<String>
+{
     if let Some(s) = input
         && let Ok(n) = s.trim().parse::<u32>()
         && let Some(max) = limit
@@ -54,18 +60,21 @@ Each `&&` clause is evaluated in order; short-circuit semantics still apply, so 
 Chains can freely interleave `let` bindings with plain boolean expressions:
 
 ```rust
-struct Config {
+struct Config
+{
     debug: bool,
     timeout: Option<u64>,
 }
 
-fn effective_timeout(cfg: &Config) -> Option<u64> {
+fn effective_timeout(cfg: &Config) -> Option<u64>
+{
     if cfg.debug
         && let Some(t) = cfg.timeout
         && t > 0
     {
         Some(t)
-    } else {
+    } else
+    {
         None
     }
 }

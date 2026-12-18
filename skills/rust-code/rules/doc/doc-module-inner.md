@@ -24,7 +24,10 @@ pub use auth::*;
 /// Authentication utilities  // Wrong: this documents nothing useful
 use std::collections::HashMap;
 
-pub struct Session { /* ... */ }
+pub struct Session
+{
+    /* ... */
+}
 ```
 
 ## Good
@@ -54,7 +57,10 @@ pub struct Session { /* ... */ }
 
 use std::collections::HashMap;
 
-pub struct Session { /* ... */ }
+pub struct Session
+{
+    /* ... */
+}
 ```
 
 ## Where to Use Inner Docs

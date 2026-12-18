@@ -24,7 +24,8 @@ macro_rules! greet {
 #[macro_use]
 extern crate mylib; // order-sensitive; pollutes namespace
 
-fn main() {
+fn main()
+{
     greet!("world");
 }
 ```
@@ -50,7 +51,8 @@ pub use greet;
 // consumer/src/main.rs — modern
 use mylib::greet;
 
-fn main() {
+fn main()
+{
     greet!("world");
 }
 ```
@@ -61,7 +63,8 @@ fn main() {
 
 ```rust
 // lib.rs
-pub mod macros {
+pub mod macros
+{
     // The macro is defined at crate root by #[macro_export], but we
     // also re-export it here so `use mycrate::macros::greet;` works.
     pub use crate::greet;

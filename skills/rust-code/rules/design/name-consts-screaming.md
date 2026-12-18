@@ -28,7 +28,8 @@ static GLOBAL_COUNTER: AtomicU64 = AtomicU64::new(0);
 static CONFIG: OnceLock<Config> = OnceLock::new();
 
 // Type-level constants in impl blocks
-impl Buffer {
+impl Buffer
+{
     const INITIAL_CAPACITY: usize = 1024;
     const MAX_CAPACITY: usize = 1024 * 1024;
 }
@@ -37,22 +38,26 @@ impl Buffer {
 ## Associated Constants
 
 ```rust
-trait Limit {
+trait Limit
+{
     const MAX: usize;
     const MIN: usize;
 }
 
-impl Limit for SmallBuffer {
+impl Limit for SmallBuffer
+{
     const MAX: usize = 256;
     const MIN: usize = 16;
 }
 
 // Generic associated constants
-struct Container<T> {
+struct Container<T>
+{
     data: Vec<T>,
 }
 
-impl<T> Container<T> {
+impl<T> Container<T>
+{
     const EMPTY: Self = Self { data: Vec::new() };
 }
 ```
@@ -80,7 +85,8 @@ static CONFIG: OnceLock<AppConfig> = OnceLock::new();
 // Compiled regex
 static EMAIL_REGEX: OnceLock<Regex> = OnceLock::new();
 
-fn get_email_regex() -> &'static Regex {
+fn get_email_regex() -> &'static Regex
+{
     EMAIL_REGEX.get_or_init(|| {
         Regex::new(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$").unwrap()
     })

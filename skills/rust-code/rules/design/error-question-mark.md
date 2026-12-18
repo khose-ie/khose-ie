@@ -10,13 +10,16 @@ The `?` operator is Rust's idiomatic way to propagate errors. It's concise, read
 
 ```rust
 // Verbose match-based error handling
-fn load_config() -> Result<Config, Error> {
-    let content = match std::fs::read_to_string("config.toml") {
+fn load_config() -> Result<Config, Error>
+{
+    let content = match std::fs::read_to_string("config.toml")
+    {
         Ok(c) => c,
         Err(e) => return Err(Error::Io(e)),
     };
     
-    let config = match toml::from_str(&content) {
+    let config = match toml::from_str(&content)
+    {
         Ok(c) => c,
         Err(e) => return Err(Error::Parse(e)),
     };
@@ -25,7 +28,8 @@ fn load_config() -> Result<Config, Error> {
 }
 
 // Or worse - using unwrap
-fn load_config_bad() -> Config {
+fn load_config_bad() -> Config
+{
     let content = std::fs::read_to_string("config.toml").unwrap();
     toml::from_str(&content).unwrap()
 }
@@ -34,14 +38,16 @@ fn load_config_bad() -> Config {
 ## Good
 
 ```rust
-fn load_config() -> Result<Config, Error> {
+fn load_config() -> Result<Config, Error>
+{
     let content = std::fs::read_to_string("config.toml")?;
     let config = toml::from_str(&content)?;
     Ok(config)
 }
 
 // Even more concise
-fn load_config() -> Result<Config, Error> {
+fn load_config() -> Result<Config, Error>
+{
     Ok(toml::from_str(&std::fs::read_to_string("config.toml")?)?)
 }
 ```
@@ -53,7 +59,8 @@ fn load_config() -> Result<Config, Error> {
 let x = expr?;
 
 // Expands roughly to:
-let x = match expr {
+let x = match expr
+{
     Ok(val) => val,
     Err(err) => return Err(From::from(err)),
 };
@@ -64,7 +71,8 @@ let x = match expr {
 ```rust
 use anyhow::{Context, Result};
 
-fn load_user(id: u64) -> Result<User> {
+fn load_user(id: u64) -> Result<User>
+{
     let path = format!("users/{}.json", id);
     
     let content = std::fs::read_to_string(&path)
@@ -80,14 +88,16 @@ fn load_user(id: u64) -> Result<User> {
 ## ? with Option
 
 ```rust
-fn get_first_word(text: &str) -> Option<&str> {
+fn get_first_word(text: &str) -> Option<&str>
+{
     let first_line = text.lines().next()?;
     let first_word = first_line.split_whitespace().next()?;
     Some(first_word)
 }
 
 // Convert Option to Result
-fn get_required_config(key: &str) -> Result<String, Error> {
+fn get_required_config(key: &str) -> Result<String, Error>
+{
     config.get(key)
         .cloned()
         .ok_or_else(|| Error::MissingConfig(key.to_string()))
@@ -100,7 +110,8 @@ fn get_required_config(key: &str) -> Result<String, Error> {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum MyError {
+enum MyError
+{
     #[error("io error")]
     Io(#[from] std::io::Error),  // Auto From impl
     
@@ -108,7 +119,8 @@ enum MyError {
     Parse(#[from] serde_json::Error),  // Auto From impl
 }
 
-fn process() -> Result<(), MyError> {
+fn process() -> Result<(), MyError>
+{
     // ? automatically converts io::Error to MyError via From
     let content = std::fs::read_to_string("file.txt")?;
     
@@ -123,21 +135,25 @@ fn process() -> Result<(), MyError> {
 
 ```rust
 // Option 1: Return Result from main
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn std::error::Error>>
+{
     let config = load_config()?;
     run_app(config)?;
     Ok(())
 }
 
 // Option 2: Handle in main, exit on error
-fn main() {
-    if let Err(e) = run() {
+fn main()
+{
+    if let Err(e) = run()
+    {
         eprintln!("Error: {:#}", e);
         std::process::exit(1);
     }
 }
 
-fn run() -> anyhow::Result<()> {
+fn run() -> anyhow::Result<()>
+{
     let config = load_config()?;
     run_app(config)?;
     Ok(())

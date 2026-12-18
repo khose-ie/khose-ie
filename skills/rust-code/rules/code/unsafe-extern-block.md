@@ -38,13 +38,15 @@ unsafe extern "C" {
 }
 
 // Call sites remain unchanged for `unsafe` items:
-fn copy_bytes(dst: *mut u8, src: *const u8, n: usize) {
+fn copy_bytes(dst: *mut u8, src: *const u8, n: usize)
+{
     // SAFETY: dst and src are non-overlapping, both valid for n bytes.
     unsafe { memcpy(dst, src, n) };
 }
 
 // Call sites for `safe` items need no unsafe block:
-fn show_version() {
+fn show_version()
+{
     println!("major: {}", rust_version_major());
 }
 ```

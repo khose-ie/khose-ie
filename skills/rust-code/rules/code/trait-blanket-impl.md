@@ -11,19 +11,32 @@ A blanket impl extends an entire class of types at once without touching each on
 ```rust
 use std::fmt;
 
-trait Describe {
+trait Describe
+{
     fn describe(&self) -> String;
 }
 
 // Manual impl for each type — tedious and doesn't scale.
-impl Describe for i32 {
-    fn describe(&self) -> String { format!("i32: {self}") }
+impl Describe for i32
+{
+    fn describe(&self) -> String
+    {
+        format!("i32: {self}")
+    }
 }
-impl Describe for f64 {
-    fn describe(&self) -> String { format!("f64: {self}") }
+impl Describe for f64
+{
+    fn describe(&self) -> String
+    {
+        format!("f64: {self}")
+    }
 }
-impl Describe for bool {
-    fn describe(&self) -> String { format!("bool: {self}") }
+impl Describe for bool
+{
+    fn describe(&self) -> String
+    {
+        format!("bool: {self}")
+    }
 }
 // ... repeated for every type that happens to implement Display
 ```
@@ -34,24 +47,29 @@ impl Describe for bool {
 use std::fmt;
 
 // Extension trait that any `Display` type receives automatically.
-trait Describe {
+trait Describe
+{
     fn describe(&self) -> String;
 }
 
 // One blanket impl covers every T: Display — mirrors how std blanket-impls ToString.
-impl<T: fmt::Display> Describe for T {
-    fn describe(&self) -> String {
+impl<T: fmt::Display> Describe for T
+{
+    fn describe(&self) -> String
+    {
         format!("{} ({})", self, std::any::type_name::<T>())
     }
 }
 
 // ----- Downstream usage: zero extra code required -----
 
-fn print_described(value: &impl Describe) {
+fn print_described(value: &impl Describe)
+{
     println!("{}", value.describe());
 }
 
-fn demo() {
+fn demo()
+{
     print_described(&42_i32);
     print_described(&3.14_f64);
     print_described(&true);

@@ -98,7 +98,9 @@ wildcard_imports = "warn"
 
 // Or for specific items
 #[allow(clippy::too_many_arguments)]
-fn complex_function(/* many args */) { }
+fn complex_function(/* many args */)
+{
+}
 ```
 
 ## Team Consensus

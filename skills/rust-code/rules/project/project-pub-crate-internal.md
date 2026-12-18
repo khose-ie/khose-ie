@@ -10,18 +10,22 @@
 
 ```rust
 // Everything public - users depend on internals
-pub mod internal {
-    pub struct InternalState {
+pub mod internal
+{
+    pub struct InternalState
+    {
         pub buffer: Vec<u8>,    // Implementation detail exposed
         pub dirty: bool,
     }
     
-    pub fn process_internal(state: &mut InternalState) {
+    pub fn process_internal(state: &mut InternalState)
+    {
         // Users can call this, creating coupling
     }
 }
 
-pub struct Widget {
+pub struct Widget
+{
     pub state: internal::InternalState,  // Exposed!
 }
 ```
@@ -30,23 +34,29 @@ pub struct Widget {
 
 ```rust
 // Internal module with crate visibility
-pub(crate) mod internal {
-    pub(crate) struct InternalState {
+pub(crate) mod internal
+{
+    pub(crate) struct InternalState
+    {
         pub(crate) buffer: Vec<u8>,
         pub(crate) dirty: bool,
     }
     
-    pub(crate) fn process_internal(state: &mut InternalState) {
+    pub(crate) fn process_internal(state: &mut InternalState)
+    {
         // Only callable within crate
     }
 }
 
-pub struct Widget {
+pub struct Widget
+{
     state: internal::InternalState,  // Private field
 }
 
-impl Widget {
-    pub fn new() -> Self {
+impl Widget
+{
+    pub fn new() -> Self
+    {
         Self {
             state: internal::InternalState {
                 buffer: Vec::new(),
@@ -55,7 +65,8 @@ impl Widget {
         }
     }
     
-    pub fn do_something(&mut self) {
+    pub fn do_something(&mut self)
+    {
         internal::process_internal(&mut self.state);
     }
 }
@@ -80,12 +91,16 @@ pub mod api;   // Public API
 
 // src/internal.rs
 pub(crate) struct Helper;
-pub(crate) fn helper_function() -> Helper { Helper }
+pub(crate) fn helper_function() -> Helper
+{
+    Helper
+}
 
 // src/api.rs
 use crate::internal::{Helper, helper_function};
 
-pub struct PublicType {
+pub struct PublicType
+{
     helper: Helper,  // Uses internal type, but field is private
 }
 ```
@@ -93,20 +108,23 @@ pub struct PublicType {
 ## Pattern: Test Visibility
 
 ```rust
-pub struct Parser {
+pub struct Parser
+{
     // Private implementation
     state: ParserState,
 }
 
 // Expose for testing but not public API
 #[cfg(test)]
-pub(crate) fn debug_state(&self) -> &ParserState {
+pub(crate) fn debug_state(&self) -> &ParserState
+{
     &self.state
 }
 
 // Or use a dedicated test helper
 #[doc(hidden)]
-pub mod __test_helpers {
+pub mod __test_helpers
+{
     pub use super::ParserState;
 }
 ```

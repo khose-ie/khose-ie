@@ -9,16 +9,19 @@
 ## Bad
 
 ```rust
-fn process_queue(items: Vec<String>) {
+fn process_queue(items: Vec<String>)
+{
     let mut queue = items;
-    while !queue.is_empty() {
+    while !queue.is_empty()
+    {
         // O(n): every element shifts left after removal.
         let item = queue.remove(0);
         println!("processing: {item}");
     }
 }
 
-fn main() {
+fn main()
+{
     process_queue(vec![
         "first".to_string(),
         "second".to_string(),
@@ -34,32 +37,39 @@ fn main() {
 ```rust
 use std::collections::VecDeque;
 
-fn process_queue(items: impl IntoIterator<Item = String>) {
+fn process_queue(items: impl IntoIterator<Item = String>)
+{
     // VecDeque: O(1) pop_front — the right tool for a FIFO queue.
     let mut queue: VecDeque<String> = items.into_iter().collect();
-    while let Some(item) = queue.pop_front() {
+    while let Some(item) = queue.pop_front()
+    {
         println!("processing: {item}");
     }
 }
 
-fn sliding_window_max(values: &[i32], k: usize) -> Vec<i32> {
+fn sliding_window_max(values: &[i32], k: usize) -> Vec<i32>
+{
     // VecDeque also shines as a fixed-size sliding window.
     let mut window: VecDeque<i32> = VecDeque::with_capacity(k);
     let mut result = Vec::with_capacity(values.len().saturating_sub(k) + 1);
 
-    for &v in values {
+    for &v in values
+    {
         window.push_back(v);
-        if window.len() > k {
+        if window.len() > k
+        {
             window.pop_front();
         }
-        if window.len() == k {
+        if window.len() == k
+        {
             result.push(*window.iter().max().unwrap());
         }
     }
     result
 }
 
-fn main() {
+fn main()
+{
     process_queue(["alpha".to_string(), "beta".to_string(), "gamma".to_string()]);
 
     let maxima = sliding_window_max(&[3, 1, 2, 5, 4], 3);

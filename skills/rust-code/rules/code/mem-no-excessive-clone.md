@@ -10,7 +10,9 @@
 
 ```rust
 // Cloning to pass to a function that only reads
-fn print_name(name: String) {  // Takes ownership
+fn print_name(name: String)
+{
+    // Takes ownership
     println!("{}", name);
 }
 let name = "Alice".to_string();
@@ -18,7 +20,9 @@ print_name(name.clone());  // Unnecessary clone
 print_name(name);          // Could have just done this
 
 // Cloning in a loop
-for item in items.clone() {  // Clones entire Vec
+for item in items.clone()
+{
+    // Clones entire Vec
     process(&item);
 }
 
@@ -28,7 +32,8 @@ if input.clone() == expected {  // Pointless clone
 }
 
 // Cloning struct fields
-fn get_name(&self) -> String {
+fn get_name(&self) -> String
+{
     self.name.clone()  // Caller might not need ownership
 }
 ```
@@ -37,24 +42,28 @@ fn get_name(&self) -> String {
 
 ```rust
 // Accept reference if only reading
-fn print_name(name: &str) {
+fn print_name(name: &str)
+{
     println!("{}", name);
 }
 let name = "Alice".to_string();
 print_name(&name);  // Borrow, no clone
 
 // Iterate by reference
-for item in &items {
+for item in &items
+{
     process(item);
 }
 
 // Compare by reference
-if input == expected {
+if input == expected
+{
     // ...
 }
 
 // Return reference when possible
-fn get_name(&self) -> &str {
+fn get_name(&self) -> &str
+{
     &self.name
 }
 ```
@@ -69,11 +78,14 @@ tokio::spawn(async move {
 });
 
 // Storing in a new struct
-struct Cache {
+struct Cache
+{
     data: String,
 }
-impl Cache {
-    fn store(&mut self, data: &str) {
+impl Cache
+{
+    fn store(&mut self, data: &str)
+    {
         self.data = data.to_string();  // Must own
     }
 }
@@ -98,10 +110,13 @@ thread::spawn(move || use_data(shared));
 ```rust
 use std::borrow::Cow;
 
-fn process(input: Cow<str>) -> Cow<str> {
-    if needs_modification(&input) {
+fn process(input: Cow<str>) -> Cow<str>
+{
+    if needs_modification(&input)
+    {
         Cow::Owned(modify(&input))  // Clone only if needed
-    } else {
+    } else
+    {
         input  // No clone
     }
 }

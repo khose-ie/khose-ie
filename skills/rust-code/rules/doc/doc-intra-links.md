@@ -13,13 +13,15 @@ Intra-doc links (`[TypeName]`, `[method](Self::method)`) create clickable refere
 /// 
 /// See also `capacity()` for the allocated size, and the
 /// `Buffer` struct for more details.
-pub fn len(&self) -> usize {
+pub fn len(&self) -> usize
+{
     self.data.len()
 }
 
 /// Parses the input using std::str::FromStr trait.
 /// Check the Error enum for possible failures.
-pub fn parse<T: FromStr>(input: &str) -> Result<T, Error> {
+pub fn parse<T: FromStr>(input: &str) -> Result<T, Error>
+{
     // ...
 }
 ```
@@ -31,7 +33,8 @@ pub fn parse<T: FromStr>(input: &str) -> Result<T, Error> {
 /// 
 /// See also [`capacity()`](Self::capacity) for the allocated size, and
 /// [`Buffer`] for more details.
-pub fn len(&self) -> usize {
+pub fn len(&self) -> usize
+{
     self.data.len()
 }
 
@@ -39,7 +42,8 @@ pub fn len(&self) -> usize {
 /// Check [`Error`] for possible failures.
 ///
 /// [`FromStr`]: std::str::FromStr
-pub fn parse<T: FromStr>(input: &str) -> Result<T, Error> {
+pub fn parse<T: FromStr>(input: &str) -> Result<T, Error>
+{
     // ...
 }
 ```
@@ -60,7 +64,8 @@ pub fn parse<T: FromStr>(input: &str) -> Result<T, Error> {
 ### Linking to Self Members
 
 ```rust
-impl Buffer {
+impl Buffer
+{
     /// Creates an empty buffer.
     ///
     /// Use [`with_capacity`](Self::with_capacity) if you know the size.
@@ -79,8 +84,10 @@ impl Buffer {
 /// Converts to a string representation.
 ///
 /// This is the implementation of [`Display::fmt`](std::fmt::Display::fmt).
-impl Display for MyType {
-    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+impl Display for MyType
+{
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result
+    {
         // ...
     }
 }

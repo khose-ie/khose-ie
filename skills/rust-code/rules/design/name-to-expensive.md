@@ -9,14 +9,17 @@ The `to_` prefix signals "this conversion has a cost"—typically allocation, cl
 ## Bad
 
 ```rust
-impl Name {
+impl Name
+{
     // Misleading: suggests expensive operation
-    fn as_uppercase(&self) -> String {
+    fn as_uppercase(&self) -> String
+    {
         self.0.to_uppercase()  // Allocates!
     }
     
     // Misleading: suggests cheap reference
-    fn get_string(&self) -> String {
+    fn get_string(&self) -> String
+    {
         self.0.clone()  // Allocates!
     }
 }
@@ -25,19 +28,23 @@ impl Name {
 ## Good
 
 ```rust
-impl Name {
+impl Name
+{
     // to_ = allocates/computes
-    fn to_uppercase(&self) -> String {
+    fn to_uppercase(&self) -> String
+    {
         self.0.to_uppercase()
     }
     
     // to_ = creates new value
-    fn to_string(&self) -> String {
+    fn to_string(&self) -> String
+    {
         self.0.clone()
     }
     
     // as_ = free reference (cheap)
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &str
+    {
         &self.0
     }
 }
@@ -71,24 +78,29 @@ let path: &Path = Path::new("foo");       // Just reference
 ```rust
 struct Email(String);
 
-impl Email {
+impl Email
+{
     // Cheap: just returns reference
-    fn as_str(&self) -> &str {
+    fn as_str(&self) -> &str
+    {
         &self.0
     }
     
     // Expensive: allocates
-    fn to_lowercase(&self) -> Email {
+    fn to_lowercase(&self) -> Email
+    {
         Email(self.0.to_lowercase())
     }
     
     // Expensive: allocates
-    fn to_display_format(&self) -> String {
+    fn to_display_format(&self) -> String
+    {
         format!("<{}>", self.0)
     }
     
     // Ownership transfer: usually cheap
-    fn into_string(self) -> String {
+    fn into_string(self) -> String
+    {
         self.0
     }
 }
@@ -105,7 +117,8 @@ let borrowed: &[i32] = &[1, 2, 3];
 let owned: Vec<i32> = borrowed.to_owned();  // Allocates
 
 // ToOwned trait
-trait ToOwned {
+trait ToOwned
+{
     type Owned;
     fn to_owned(&self) -> Self::Owned;
 }

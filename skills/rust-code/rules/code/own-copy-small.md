@@ -11,12 +11,14 @@ Types that implement `Copy` are implicitly duplicated on assignment instead of m
 ```rust
 // Small type without Copy - requires explicit clone
 #[derive(Clone, Debug)]
-struct Point {
+struct Point
+{
     x: f64,
     y: f64,
 }
 
-fn distance(p1: Point, p2: Point) -> f64 {
+fn distance(p1: Point, p2: Point) -> f64
+{
     ((p2.x - p1.x).powi(2) + (p2.y - p1.y).powi(2)).sqrt()
 }
 
@@ -33,12 +35,14 @@ let d2 = distance(origin.clone(), target.clone()); // Every use needs clone
 ```rust
 // Small type with Copy - implicit duplication
 #[derive(Clone, Copy, Debug)]
-struct Point {
+struct Point
+{
     x: f64,
     y: f64,
 }
 
-fn distance(p1: Point, p2: Point) -> f64 {
+fn distance(p1: Point, p2: Point) -> f64
+{
     ((p2.x - p1.x).powi(2) + (p2.y - p1.y).powi(2)).sqrt()
 }
 
@@ -60,7 +64,8 @@ A type can implement `Copy` only if:
 ```rust
 // ✅ Can be Copy
 #[derive(Clone, Copy)]
-struct Color {
+struct Color
+{
     r: u8,
     g: u8,
     b: u8,
@@ -69,16 +74,19 @@ struct Color {
 
 // ❌ Cannot be Copy - contains String
 #[derive(Clone)]
-struct Person {
+struct Person
+{
     name: String,  // String is not Copy
     age: u32,
 }
 
 // ❌ Cannot be Copy - has Drop
-struct FileHandle {
+struct FileHandle
+{
     fd: i32,
 }
-impl Drop for FileHandle {
+impl Drop for FileHandle
+{
     fn drop(&mut self) { /* close file */ }
 }
 ```
@@ -98,10 +106,14 @@ use std::mem::size_of;
 struct SmallId(u64); // 8 bytes ✅
 
 #[derive(Clone, Copy)]
-struct Rect { x: f32, y: f32, w: f32, h: f32 } // 16 bytes ✅
+struct Rect
+{
+    x: f32, y: f32, w: f32, h: f32
+} // 16 bytes ✅
 
 #[derive(Clone)] // No Copy - 72 bytes
-struct Transform {
+struct Transform
+{
     matrix: [[f64; 3]; 3], // 72 bytes, too large
 }
 ```

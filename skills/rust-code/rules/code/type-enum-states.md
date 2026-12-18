@@ -9,7 +9,8 @@ When a value can be in exactly one of several states, an enum makes invalid stat
 ## Bad
 
 ```rust
-struct Connection {
+struct Connection
+{
     is_connected: bool,
     is_authenticated: bool,
     is_disconnected: bool,  // Can all three be true? False?
@@ -26,15 +27,29 @@ struct Connection {
 ## Good
 
 ```rust
-enum ConnectionState {
+enum ConnectionState
+{
     Disconnected,
-    Connecting { address: SocketAddr },
-    Connected { socket: TcpStream },
-    Authenticated { socket: TcpStream, session: Session },
-    Failed { error: ConnectionError },
+    Connecting
+    {
+        address: SocketAddr
+    },
+    Connected
+    {
+        socket: TcpStream
+    },
+    Authenticated
+    {
+        socket: TcpStream, session: Session
+    },
+    Failed
+    {
+        error: ConnectionError
+    },
 }
 
-struct Connection {
+struct Connection
+{
     state: ConnectionState,
 }
 
@@ -45,21 +60,28 @@ struct Connection {
 ## Pattern Matching Ensures Completeness
 
 ```rust
-fn handle_connection(conn: &Connection) {
-    match &conn.state {
-        ConnectionState::Disconnected => {
+fn handle_connection(conn: &Connection)
+{
+    match &conn.state
+    {
+        ConnectionState::Disconnected =>
+        {
             println!("Not connected");
         }
-        ConnectionState::Connecting { address } => {
+        ConnectionState::Connecting { address } =>
+        {
             println!("Connecting to {}", address);
         }
-        ConnectionState::Connected { socket } => {
+        ConnectionState::Connected { socket } =>
+        {
             println!("Connected, not authenticated");
         }
-        ConnectionState::Authenticated { socket, session } => {
+        ConnectionState::Authenticated { socket, session } =>
+        {
             println!("Authenticated as {}", session.user);
         }
-        ConnectionState::Failed { error } => {
+        ConnectionState::Failed { error } =>
+        {
             println!("Failed: {}", error);
         }
     }
@@ -70,10 +92,14 @@ fn handle_connection(conn: &Connection) {
 ## State Transitions
 
 ```rust
-impl Connection {
-    fn connect(&mut self, addr: SocketAddr) -> Result<(), Error> {
-        match &self.state {
-            ConnectionState::Disconnected => {
+impl Connection
+{
+    fn connect(&mut self, addr: SocketAddr) -> Result<(), Error>
+    {
+        match &self.state
+        {
+            ConnectionState::Disconnected =>
+            {
                 self.state = ConnectionState::Connecting { address: addr };
                 Ok(())
             }
@@ -81,20 +107,26 @@ impl Connection {
         }
     }
     
-    fn on_connected(&mut self, socket: TcpStream) {
-        if let ConnectionState::Connecting { .. } = &self.state {
+    fn on_connected(&mut self, socket: TcpStream)
+    {
+        if let ConnectionState::Connecting { .. } = &self.state
+        {
             self.state = ConnectionState::Connected { socket };
         }
     }
     
-    fn authenticate(&mut self, creds: Credentials) -> Result<(), Error> {
-        match std::mem::replace(&mut self.state, ConnectionState::Disconnected) {
-            ConnectionState::Connected { socket } => {
+    fn authenticate(&mut self, creds: Credentials) -> Result<(), Error>
+    {
+        match std::mem::replace(&mut self.state, ConnectionState::Disconnected)
+        {
+            ConnectionState::Connected { socket } =>
+            {
                 let session = perform_auth(&socket, creds)?;
                 self.state = ConnectionState::Authenticated { socket, session };
                 Ok(())
             }
-            other => {
+            other =>
+            {
                 self.state = other;
                 Err(Error::NotConnected)
             }
@@ -107,27 +139,36 @@ impl Connection {
 
 ```rust
 // Option<T> is an enum for "might not exist"
-enum Option<T> {
+enum Option<T>
+{
     Some(T),
     None,
 }
 
 // Result<T, E> is an enum for "might have failed"
-enum Result<T, E> {
+enum Result<T, E>
+{
     Ok(T),
     Err(E),
 }
 
 // Use these instead of nullable/sentinel values
-fn find_user(id: u64) -> Option<User> { ... }
-fn parse_config(s: &str) -> Result<Config, ParseError> { ... }
+fn find_user(id: u64) -> Option<User>
+{
+    ...
+}
+fn parse_config(s: &str) -> Result<Config, ParseError>
+{
+    ...
+}
 ```
 
 ## Avoid Boolean Flags
 
 ```rust
 // Bad: boolean flags
-struct Task {
+struct Task
+{
     is_running: bool,
     is_completed: bool,
     is_failed: bool,
@@ -135,14 +176,25 @@ struct Task {
 }
 
 // Good: enum state
-enum TaskState {
+enum TaskState
+{
     Pending,
-    Running { started_at: Instant },
-    Completed { result: Output },
-    Failed { error: Error },
+    Running
+    {
+        started_at: Instant
+    },
+    Completed
+    {
+        result: Output
+    },
+    Failed
+    {
+        error: Error
+    },
 }
 
-struct Task {
+struct Task
+{
     state: TaskState,
 }
 ```

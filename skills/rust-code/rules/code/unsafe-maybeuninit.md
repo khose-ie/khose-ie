@@ -36,7 +36,8 @@ let value: u32 = unsafe { x.assume_init() };
 // ---- 2. Array initialization (manual, element-by-element) ----
 // `[const { MaybeUninit::uninit() }; N]` works for any `T` (no `Copy` bound).
 let mut buf: [MaybeUninit<u8>; 1024] = [const { MaybeUninit::uninit() }; 1024];
-for elem in &mut buf {
+for elem in &mut buf
+{
     elem.write(0u8);
 }
 // SAFETY: every element was written above.
@@ -46,10 +47,12 @@ let buf: [u8; 1024] = unsafe {
 };
 
 // ---- 3. Growing a Vec into spare capacity ----
-fn fill_vec(v: &mut Vec<u8>, extra: usize) {
+fn fill_vec(v: &mut Vec<u8>, extra: usize)
+{
     v.reserve(extra);
     let spare = v.spare_capacity_mut(); // &mut [MaybeUninit<u8>]
-    for slot in spare.iter_mut().take(extra) {
+    for slot in spare.iter_mut().take(extra)
+    {
         slot.write(0u8);
     }
     // SAFETY: we initialized `extra` elements in the spare capacity.

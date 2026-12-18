@@ -10,14 +10,17 @@ A `_ =>` wildcard arm silently absorbs any variant added to an enum you own, con
 
 ```rust
 #[derive(Debug)]
-enum Status {
+enum Status
+{
     Active,
     Pending,
     Closed,
 }
 
-fn describe(s: &Status) -> &'static str {
-    match s {
+fn describe(s: &Status) -> &'static str
+{
+    match s
+    {
         Status::Active => "active",
         _ => "inactive", // hides Status::Pending silently; adding a new variant goes unnoticed
     }
@@ -30,14 +33,17 @@ If `Status::Suspended` is later added, `describe` compiles and silently returns 
 
 ```rust
 #[derive(Debug)]
-enum Status {
+enum Status
+{
     Active,
     Pending,
     Closed,
 }
 
-fn describe(s: &Status) -> &'static str {
-    match s {
+fn describe(s: &Status) -> &'static str
+{
+    match s
+    {
         Status::Active => "active",
         Status::Pending => "pending",
         Status::Closed => "closed",
@@ -51,8 +57,10 @@ fn describe(s: &Status) -> &'static str {
 When several variants share the same handling, list them explicitly rather than falling back to `_`:
 
 ```rust
-fn is_terminal(s: &Status) -> bool {
-    match s {
+fn is_terminal(s: &Status) -> bool
+{
+    match s
+    {
         Status::Closed | Status::Pending => true,
         Status::Active => false,
     }
@@ -68,8 +76,10 @@ External crates may mark enums `#[non_exhaustive]`, which means the compiler *fo
 // #[non_exhaustive]
 // pub enum TheirEvent { Click, Hover, /* ... future variants */ }
 
-fn handle_event(event: &some_crate::TheirEvent) {
-    match event {
+fn handle_event(event: &some_crate::TheirEvent)
+{
+    match event
+    {
         some_crate::TheirEvent::Click => { /* ... */ }
         some_crate::TheirEvent::Hover => { /* ... */ }
         // required by #[non_exhaustive]; intentionally a no-op for unknown variants

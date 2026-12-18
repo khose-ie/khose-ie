@@ -10,8 +10,14 @@
 
 ```rust
 // Forces callers to provide exact types
-fn process_text(text: &str) { ... }
-fn read_file(path: &Path) { ... }
+fn process_text(text: &str)
+{
+    ...
+}
+fn read_file(path: &Path)
+{
+    ...
+}
 
 // Can't call directly with owned types
 let s = String::from("hello");
@@ -26,12 +32,14 @@ read_file("/file");  // Error! &str != &Path
 
 ```rust
 // Accept anything that can be viewed as the target type
-fn process_text(text: impl AsRef<str>) {
+fn process_text(text: impl AsRef<str>)
+{
     let s: &str = text.as_ref();
     println!("{}", s);
 }
 
-fn read_file(path: impl AsRef<Path>) -> io::Result<Vec<u8>> {
+fn read_file(path: impl AsRef<Path>) -> io::Result<Vec<u8>>
+{
     std::fs::read(path.as_ref())
 }
 
@@ -50,12 +58,14 @@ read_file(OsStr::new("/path")); // &OsStr
 
 ```rust
 // AsRef<T>: cheap borrow, no ownership transfer
-fn read(p: impl AsRef<Path>) {
+fn read(p: impl AsRef<Path>)
+{
     let path: &Path = p.as_ref();
 }
 
 // Into<T>: ownership transfer, may allocate
-fn store(p: impl Into<PathBuf>) {
+fn store(p: impl Into<PathBuf>)
+{
     let owned: PathBuf = p.into();
 }
 
@@ -75,20 +85,25 @@ where
 ```rust
 struct Name(String);
 
-impl AsRef<str> for Name {
-    fn as_ref(&self) -> &str {
+impl AsRef<str> for Name
+{
+    fn as_ref(&self) -> &str
+    {
         &self.0
     }
 }
 
-impl AsRef<[u8]> for Name {
-    fn as_ref(&self) -> &[u8] {
+impl AsRef<[u8]> for Name
+{
+    fn as_ref(&self) -> &[u8]
+    {
         self.0.as_bytes()
     }
 }
 
 // Now Name works with functions expecting AsRef<str>
-fn greet(name: impl AsRef<str>) {
+fn greet(name: impl AsRef<str>)
+{
     println!("Hello, {}!", name.as_ref());
 }
 
@@ -99,16 +114,46 @@ greet(Name("Alice".into()));
 
 ```rust
 // Standard library provides many
-impl AsRef<str> for String { ... }
-impl AsRef<str> for str { ... }
-impl AsRef<[u8]> for str { ... }
-impl AsRef<[u8]> for String { ... }
-impl AsRef<[u8]> for Vec<u8> { ... }
-impl AsRef<Path> for str { ... }
-impl AsRef<Path> for String { ... }
-impl AsRef<Path> for PathBuf { ... }
-impl AsRef<Path> for OsStr { ... }
-impl AsRef<OsStr> for str { ... }
+impl AsRef<str> for String
+{
+    ...
+}
+impl AsRef<str> for str
+{
+    ...
+}
+impl AsRef<[u8]> for str
+{
+    ...
+}
+impl AsRef<[u8]> for String
+{
+    ...
+}
+impl AsRef<[u8]> for Vec<u8>
+{
+    ...
+}
+impl AsRef<Path> for str
+{
+    ...
+}
+impl AsRef<Path> for String
+{
+    ...
+}
+impl AsRef<Path> for PathBuf
+{
+    ...
+}
+impl AsRef<Path> for OsStr
+{
+    ...
+}
+impl AsRef<OsStr> for str
+{
+    ...
+}
 ```
 
 ## When to Use Which
@@ -125,12 +170,14 @@ impl AsRef<OsStr> for str { ... }
 
 ```rust
 // When T itself might be passed
-fn process<T: AsRef<U>, U>(value: T) {
+fn process<T: AsRef<U>, U>(value: T)
+{
     let inner: &U = value.as_ref();
 }
 
 // More flexible: accept T or &T
-fn process<T: AsRef<U> + ?Sized, U: ?Sized>(value: &T) {
+fn process<T: AsRef<U> + ?Sized, U: ?Sized>(value: &T)
+{
     let inner: &U = value.as_ref();
 }
 ```

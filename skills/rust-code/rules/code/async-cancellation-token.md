@@ -11,7 +11,8 @@ Dropping a `JoinHandle` doesn't cancel the task—it just detaches it. For grace
 ```rust
 // Dropping handle doesn't stop the task
 let handle = tokio::spawn(async {
-    loop {
+    loop
+    {
         do_work().await;
     }
 });
@@ -24,7 +25,8 @@ let running = Arc::new(AtomicBool::new(true));
 tokio::spawn({
     let running = running.clone();
     async move {
-        while running.load(Ordering::Relaxed) {
+        while running.load(Ordering::Relaxed)
+        {
             do_work().await;  // Can't wake up if blocked here
         }
     }
@@ -44,7 +46,8 @@ let token = CancellationToken::new();
 let handle = tokio::spawn({
     let token = token.clone();
     async move {
-        loop {
+        loop
+        {
             tokio::select! {
                 _ = token.cancelled() => {
                     println!("Shutting down gracefully");
@@ -76,7 +79,8 @@ let token = CancellationToken::new();
 let token2 = token.clone();
 
 // Check if cancelled (non-blocking)
-if token.is_cancelled() {
+if token.is_cancelled()
+{
     return;
 }
 
@@ -93,10 +97,12 @@ let child = token.child_token();
 ## Hierarchical Cancellation
 
 ```rust
-async fn run_server(shutdown: CancellationToken) {
+async fn run_server(shutdown: CancellationToken)
+{
     let listener = TcpListener::bind("0.0.0.0:8080").await?;
     
-    loop {
+    loop
+    {
         tokio::select! {
             _ = shutdown.cancelled() => {
                 println!("Server shutting down");
@@ -114,8 +120,10 @@ async fn run_server(shutdown: CancellationToken) {
     // Child tokens auto-cancelled when we exit
 }
 
-async fn handle_connection(socket: TcpStream, token: CancellationToken) {
-    loop {
+async fn handle_connection(socket: TcpStream, token: CancellationToken)
+{
+    loop
+    {
         tokio::select! {
             _ = token.cancelled() => {
                 // Connection cleanup
@@ -134,7 +142,8 @@ async fn handle_connection(socket: TcpStream, token: CancellationToken) {
 ```rust
 use tokio::signal;
 
-async fn main() -> Result<()> {
+async fn main() -> Result<()>
+{
     let shutdown = CancellationToken::new();
     
     // Spawn signal handler
@@ -149,7 +158,8 @@ async fn main() -> Result<()> {
     run_app(shutdown).await
 }
 
-async fn run_app(shutdown: CancellationToken) -> Result<()> {
+async fn run_app(shutdown: CancellationToken) -> Result<()>
+{
     let mut tasks = JoinSet::new();
     
     tasks.spawn(worker_task(shutdown.child_token()));

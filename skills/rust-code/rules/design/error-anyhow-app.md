@@ -10,7 +10,8 @@ Applications often don't need typed errors - they just need to report what went 
 
 ```rust
 // Tedious type management
-fn load_config() -> Result<Config, Box<dyn std::error::Error>> {
+fn load_config() -> Result<Config, Box<dyn std::error::Error>>
+{
     let path = find_config()?;  // Returns FindError
     let content = std::fs::read_to_string(&path)?;  // Returns io::Error
     let config: Config = toml::from_str(&content)?;  // Returns toml::Error
@@ -19,7 +20,8 @@ fn load_config() -> Result<Config, Box<dyn std::error::Error>> {
 }
 
 // No context - hard to debug
-fn process() -> Result<(), Box<dyn std::error::Error>> {
+fn process() -> Result<(), Box<dyn std::error::Error>>
+{
     let data = fetch()?;  // Which fetch failed?
     transform(data)?;     // What was being transformed?
     save()?;              // Where was it saving to?
@@ -32,7 +34,8 @@ fn process() -> Result<(), Box<dyn std::error::Error>> {
 ```rust
 use anyhow::{Context, Result};
 
-fn load_config() -> Result<Config> {
+fn load_config() -> Result<Config>
+{
     let path = find_config()
         .context("failed to locate config file")?;
     
@@ -57,7 +60,8 @@ fn load_config() -> Result<Config> {
 ```rust
 use anyhow::{anyhow, bail, ensure, Context, Result};
 
-fn example() -> Result<()> {
+fn example() -> Result<()>
+{
     // Create ad-hoc errors
     let err = anyhow!("something went wrong");
     
@@ -84,21 +88,25 @@ fn example() -> Result<()> {
 ```rust
 use anyhow::Result;
 
-fn main() -> Result<()> {
+fn main() -> Result<()>
+{
     let config = load_config()?;
     run_app(config)?;
     Ok(())
 }
 
 // Or with custom exit handling
-fn main() {
-    if let Err(e) = run() {
+fn main()
+{
+    if let Err(e) = run()
+    {
         eprintln!("Error: {:#}", e);  // Pretty-print with causes
         std::process::exit(1);
     }
 }
 
-fn run() -> Result<()> {
+fn run() -> Result<()>
+{
     // Application logic
     Ok(())
 }
@@ -109,7 +117,8 @@ fn run() -> Result<()> {
 ```rust
 use anyhow::Result;
 
-fn show_error(err: anyhow::Error) {
+fn show_error(err: anyhow::Error)
+{
     // Just the top-level message
     println!("{}", err);
     // "config validation failed"
@@ -123,7 +132,8 @@ fn show_error(err: anyhow::Error) {
     // Full backtrace if RUST_BACKTRACE=1
     
     // Iterate through cause chain
-    for cause in err.chain() {
+    for cause in err.chain()
+    {
         println!("Caused by: {}", cause);
     }
 }
@@ -136,7 +146,8 @@ fn show_error(err: anyhow::Error) {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-pub enum ApiError {
+pub enum ApiError
+{
     #[error("rate limited")]
     RateLimited,
     #[error("not found: {0}")]
@@ -146,15 +157,19 @@ pub enum ApiError {
 // In your application - anyhow for handling
 use anyhow::{Context, Result};
 
-fn fetch_user(id: u64) -> Result<User> {
+fn fetch_user(id: u64) -> Result<User>
+{
     api::get_user(id)
         .with_context(|| format!("failed to fetch user {}", id))
 }
 
 // Can still downcast if needed
-fn handle_error(err: anyhow::Error) {
-    if let Some(api_err) = err.downcast_ref::<ApiError>() {
-        match api_err {
+fn handle_error(err: anyhow::Error)
+{
+    if let Some(api_err) = err.downcast_ref::<ApiError>()
+    {
+        match api_err
+        {
             ApiError::RateLimited => wait_and_retry(),
             ApiError::NotFound(id) => log_missing(id),
         }

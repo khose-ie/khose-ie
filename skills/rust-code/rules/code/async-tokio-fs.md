@@ -9,10 +9,12 @@
 ## Bad
 
 ```rust
-async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>> {
+async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>>
+{
     let mut contents = Vec::new();
     
-    for path in paths {
+    for path in paths
+    {
         // BLOCKS the entire executor thread!
         let data = std::fs::read_to_string(path)?;
         contents.push(data);
@@ -29,10 +31,12 @@ async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>> {
 ```rust
 use tokio::fs;
 
-async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>> {
+async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>>
+{
     let mut contents = Vec::new();
     
-    for path in paths {
+    for path in paths
+    {
         // Non-blocking: allows other tasks to run
         let data = fs::read_to_string(path).await?;
         contents.push(data);
@@ -42,7 +46,8 @@ async fn process_files(paths: &[PathBuf]) -> Result<Vec<String>> {
 }
 
 // Even better: concurrent reads
-async fn process_files_concurrent(paths: &[PathBuf]) -> Result<Vec<String>> {
+async fn process_files_concurrent(paths: &[PathBuf]) -> Result<Vec<String>>
+{
     let futures: Vec<_> = paths.iter()
         .map(|path| fs::read_to_string(path))
         .collect();
@@ -83,7 +88,8 @@ fs::remove_file("file.txt").await?;
 
 // Read directory
 let mut entries = fs::read_dir("some_dir").await?;
-while let Some(entry) = entries.next_entry().await? {
+while let Some(entry) = entries.next_entry().await?
+{
     println!("{}", entry.path().display());
 }
 ```
@@ -113,7 +119,8 @@ let file = File::open("lines.txt").await?;
 let reader = BufReader::new(file);
 let mut lines = reader.lines();
 
-while let Some(line) = lines.next_line().await? {
+while let Some(line) = lines.next_line().await?
+{
     println!("{}", line);
 }
 ```
@@ -122,7 +129,8 @@ while let Some(line) = lines.next_line().await? {
 
 ```rust
 // Startup/initialization (before async runtime)
-fn main() {
+fn main()
+{
     let config = std::fs::read_to_string("config.toml")
         .expect("config file required");
     
@@ -133,7 +141,8 @@ fn main() {
 
 // Single-threaded current_thread runtime (less impact)
 #[tokio::main(flavor = "current_thread")]
-async fn main() {
+async fn main()
+{
     // Still prefer tokio::fs, but impact is lower
 }
 

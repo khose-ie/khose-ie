@@ -19,7 +19,10 @@ The facade approach ensures:
 #[proc_macro_derive(Greet)]
 pub fn derive_greet(input: TokenStream) -> TokenStream { /* ... */ }
 
-pub trait Greet { fn greet(&self) -> String; } // error: a proc-macro crate
+pub trait Greet
+{
+    fn greet(&self) -> String;
+} // error: a proc-macro crate
 pub struct Config;                              // can only export proc-macros
 ```
 
@@ -99,14 +102,17 @@ mycrate-derive.workspace = true
 pub use mycrate_derive::Greet;
 
 /// The trait that `#[derive(Greet)]` implements.
-pub trait Greet {
+pub trait Greet
+{
     fn greet(&self) -> String;
 }
 
 #[doc(hidden)]
-pub mod __private {
+pub mod __private
+{
     // Helpers referenced by generated `impl` blocks.
-    pub fn format_greeting(name: &str) -> String {
+    pub fn format_greeting(name: &str) -> String
+    {
         format!("hello, {name}")
     }
 }
@@ -119,13 +125,15 @@ use quote::quote;
 use syn::{parse_macro_input, DeriveInput};
 
 #[proc_macro_derive(Greet)]
-pub fn derive_greet(input: TokenStream) -> TokenStream {
+pub fn derive_greet(input: TokenStream) -> TokenStream
+{
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let name_str = name.to_string();
 
     quote! {
-        impl ::mycrate::Greet for #name {
+        impl ::mycrate::Greet for #name
+        {
             fn greet(&self) -> String {
                 ::mycrate::__private::format_greeting(#name_str)
             }

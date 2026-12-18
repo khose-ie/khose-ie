@@ -13,7 +13,8 @@ Intra-doc links (`[`TypeName`]`) create clickable references in generated docume
 /// 
 /// See also: ParseError for error types.
 /// Uses the Tokenizer internally.
-pub fn parse(input: &str) -> ParseResult {
+pub fn parse(input: &str) -> ParseResult
+{
     // "ParseResult", "ParseError", "Tokenizer" are not clickable
     // No verification they exist
 }
@@ -34,7 +35,8 @@ pub fn parse(input: &str) -> ParseResult {
 /// - [`Tokenizer`] - The underlying tokenizer used by this parser
 /// - [`parse_file`] - Convenience function for parsing files
 /// - [`ParseOptions`] - Configuration options for parsing
-pub fn parse(input: &str) -> ParseResult {
+pub fn parse(input: &str) -> ParseResult
+{
     // All links are clickable and verified
 }
 ```
@@ -91,13 +93,20 @@ pub fn parse(input: &str) -> ParseResult {
 ///
 /// - [`ConfigBuilder`] - The builder returned by [`Config::builder`]
 /// - [`ConfigError`] - Errors that can occur when building
-pub struct Config { ... }
+pub struct Config
+{
+    ...
+}
 
-impl Config {
+impl Config
+{
     /// Creates a new [`ConfigBuilder`].
     ///
     /// This is equivalent to [`ConfigBuilder::new`].
-    pub fn builder() -> ConfigBuilder { ... }
+    pub fn builder() -> ConfigBuilder
+    {
+        ...
+    }
 }
 ```
 
@@ -109,13 +118,20 @@ impl Config {
 /// The [`Iterator::next`] method advances the cursor.
 /// 
 /// For parallel iteration, see [`rayon::ParallelIterator`].
-pub struct MyIterator { ... }
+pub struct MyIterator
+{
+    ...
+}
 
-impl Iterator for MyIterator {
+impl Iterator for MyIterator
+{
     /// Advances and returns the next value.
     ///
     /// See also [`Iterator::nth`] for skipping elements.
-    fn next(&mut self) -> Option<Self::Item> { ... }
+    fn next(&mut self) -> Option<Self::Item>
+    {
+        ...
+    }
 }
 ```
 
@@ -157,9 +173,18 @@ broken_intra_doc_links = "deny"
 //!
 //! All functions return [`ParseError`] on failure.
 
-pub struct Parser { ... }
-pub enum Token { ... }
-pub struct Ast { ... }
+pub struct Parser
+{
+    ...
+}
+pub enum Token
+{
+    ...
+}
+pub struct Ast
+{
+    ...
+}
 ```
 
 ## See Also

@@ -12,11 +12,15 @@ A typo in a cfg expression — `#[cfg(feature = "serde_")]` instead of `"serde"`
 // Typo: "serde_" will never match the "serde" feature.
 // Compiles with no warning — the block is silently dead.
 #[cfg(feature = "serde_")]
-impl serde::Serialize for MyType {}
+impl serde::Serialize for MyType
+{
+}
 
 // Custom cfg used without declaration — also silently ignored.
 #[cfg(tokio_unstable)]
-pub fn experimental() {}
+pub fn experimental()
+{
+}
 ```
 
 ## Good
@@ -34,10 +38,14 @@ unexpected_cfgs = { level = "warn", check-cfg = [
 // Now "serde_" typo → compiler warning: unexpected `cfg` condition value
 // and tokio_unstable is a known cfg, so it compiles cleanly.
 #[cfg(feature = "serde")]      // correct
-impl serde::Serialize for MyType {}
+impl serde::Serialize for MyType
+{
+}
 
 #[cfg(tokio_unstable)]         // declared above — no warning
-pub fn experimental() {}
+pub fn experimental()
+{
+}
 ```
 
 ## Workspace Projects

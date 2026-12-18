@@ -12,14 +12,16 @@
 // Rust 2024: referencing static mut is a hard error (static_mut_refs lint)
 static mut BUFFER: Vec<u8> = Vec::new();
 
-fn append_to_buffer(data: &[u8]) {
+fn append_to_buffer(data: &[u8])
+{
     // UB if called from multiple threads; hard error in 2024 edition
     unsafe {
         BUFFER.extend_from_slice(data);
     }
 }
 
-fn flush_buffer() -> Vec<u8> {
+fn flush_buffer() -> Vec<u8>
+{
     unsafe {
         std::mem::take(&mut BUFFER) // still requires unsafe
     }
@@ -35,11 +37,13 @@ thread_local! {
     static BUFFER: RefCell<Vec<u8>> = RefCell::new(Vec::with_capacity(4096));
 }
 
-fn append_to_buffer(data: &[u8]) {
+fn append_to_buffer(data: &[u8])
+{
     BUFFER.with_borrow_mut(|buf| buf.extend_from_slice(data));
 }
 
-fn flush_buffer() -> Vec<u8> {
+fn flush_buffer() -> Vec<u8>
+{
     BUFFER.with_borrow_mut(|buf| std::mem::take(buf))
 }
 ```
@@ -53,11 +57,13 @@ thread_local! {
     static CALL_COUNT: Cell<u32> = Cell::new(0);
 }
 
-fn record_call() {
+fn record_call()
+{
     CALL_COUNT.with(|c| c.set(c.get() + 1));
 }
 
-fn get_call_count() -> u32 {
+fn get_call_count() -> u32
+{
     CALL_COUNT.with(|c| c.get())
 }
 ```

@@ -9,15 +9,19 @@ Rust's borrow checker enforces rules at compile time, but sometimes you need to 
 ## Bad
 
 ```rust
-struct Cache {
+struct Cache
+{
     // Requires &mut self to update, breaking shared reference patterns
     data: HashMap<String, String>,
 }
 
-impl Cache {
-    fn get_or_compute(&mut self, key: &str) -> &str {
+impl Cache
+{
+    fn get_or_compute(&mut self, key: &str) -> &str
+    {
         // Caller needs &mut Cache, can't share cache reference
-        if !self.data.contains_key(key) {
+        if !self.data.contains_key(key)
+        {
             self.data.insert(key.to_string(), expensive_compute(key));
         }
         &self.data[key]
@@ -33,15 +37,19 @@ This forces exclusive access even for logically shared operations.
 use std::cell::RefCell;
 use std::collections::HashMap;
 
-struct Cache {
+struct Cache
+{
     data: RefCell<HashMap<String, String>>,
 }
 
-impl Cache {
-    fn get_or_compute(&self, key: &str) -> String {
+impl Cache
+{
+    fn get_or_compute(&self, key: &str) -> String
+    {
         // Can mutate through &self
         let mut data = self.data.borrow_mut();
-        if !data.contains_key(key) {
+        if !data.contains_key(key)
+        {
             data.insert(key.to_string(), expensive_compute(key));
         }
         data[key].clone()
@@ -65,7 +73,8 @@ use std::cell::RefCell;
 // Shared mutable state in single-threaded code
 type SharedState = Rc<RefCell<AppState>>;
 
-fn create_handlers(state: SharedState) -> Vec<Box<dyn Fn()>> {
+fn create_handlers(state: SharedState) -> Vec<Box<dyn Fn()>>
+{
     vec![
         Box::new({
             let state = state.clone();
@@ -98,12 +107,15 @@ For simple `Copy` values, `Cell<T>` is lighter than `RefCell<T>` — no runtime 
 ```rust
 use std::cell::Cell;
 
-struct Counter {
+struct Counter
+{
     count: Cell<u32>,
 }
 
-impl Counter {
-    fn bump(&self) {
+impl Counter
+{
+    fn bump(&self)
+    {
         self.count.set(self.count.get() + 1); // mutate through &self, never panics
     }
 }

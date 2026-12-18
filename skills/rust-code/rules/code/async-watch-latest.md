@@ -34,7 +34,8 @@ let rx2 = rx.clone();
 // Observer 1: waits for changes
 tokio::spawn(async move {
     let mut rx = rx1;
-    while rx.changed().await.is_ok() {
+    while rx.changed().await.is_ok()
+    {
         let config = rx.borrow();
         apply_config(&*config);
     }
@@ -43,7 +44,8 @@ tokio::spawn(async move {
 // Observer 2: also sees all changes
 tokio::spawn(async move {
     let mut rx = rx2;
-    while rx.changed().await.is_ok() {
+    while rx.changed().await.is_ok()
+    {
         let config = rx.borrow();
         log_config_change(&*config);
     }
@@ -82,22 +84,28 @@ assert_eq!(*rx.borrow(), "v3");  // Skipped v1, v2
 use tokio::sync::watch;
 use std::sync::Arc;
 
-struct AppConfig {
+struct AppConfig
+{
     log_level: Level,
     max_connections: usize,
 }
 
-async fn config_watcher(tx: watch::Sender<Arc<AppConfig>>) {
-    loop {
+async fn config_watcher(tx: watch::Sender<Arc<AppConfig>>)
+{
+    loop
+    {
         tokio::time::sleep(Duration::from_secs(60)).await;
         
-        if let Ok(new_config) = reload_config_from_disk() {
+        if let Ok(new_config) = reload_config_from_disk()
+        {
             // Only notifies if value actually changed
             tx.send_if_modified(|current| {
-                if *current != new_config {
+                if *current != new_config
+                  {
                     *current = Arc::new(new_config);
                     true
-                } else {
+                } else
+                  {
                     false
                 }
             });
@@ -105,8 +113,10 @@ async fn config_watcher(tx: watch::Sender<Arc<AppConfig>>) {
     }
 }
 
-async fn worker(mut config_rx: watch::Receiver<Arc<AppConfig>>) {
-    loop {
+async fn worker(mut config_rx: watch::Receiver<Arc<AppConfig>>)
+{
+    loop
+    {
         tokio::select! {
             _ = config_rx.changed() => {
                 let config = config_rx.borrow().clone();
@@ -122,26 +132,33 @@ async fn worker(mut config_rx: watch::Receiver<Arc<AppConfig>>) {
 
 ```rust
 #[derive(Clone, PartialEq)]
-enum ConnectionState {
+enum ConnectionState
+{
     Disconnected,
     Connecting,
     Connected,
     Error(String),
 }
 
-struct Connection {
+struct Connection
+{
     state_tx: watch::Sender<ConnectionState>,
     state_rx: watch::Receiver<ConnectionState>,
 }
 
-impl Connection {
-    async fn wait_connected(&mut self) -> Result<(), Error> {
-        loop {
+impl Connection
+{
+    async fn wait_connected(&mut self) -> Result<(), Error>
+    {
+        loop
+        {
             let state = self.state_rx.borrow().clone();
-            match state {
+            match state
+            {
                 ConnectionState::Connected => return Ok(()),
                 ConnectionState::Error(e) => return Err(Error::Connection(e)),
-                _ => {
+                _ =>
+                {
                     self.state_rx.changed().await?;
                 }
             }

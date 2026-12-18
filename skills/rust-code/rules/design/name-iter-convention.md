@@ -17,47 +17,57 @@ Rust has a standard convention for iterator method names that signals ownership 
 ## Implementation
 
 ```rust
-struct MyCollection<T> {
+struct MyCollection<T>
+{
     items: Vec<T>,
 }
 
-impl<T> MyCollection<T> {
+impl<T> MyCollection<T>
+{
     /// Returns an iterator over references.
-    fn iter(&self) -> impl Iterator<Item = &T> {
+    fn iter(&self) -> impl Iterator<Item = &T>
+    {
         self.items.iter()
     }
     
     /// Returns an iterator over mutable references.
-    fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
+    fn iter_mut(&mut self) -> impl Iterator<Item = &mut T>
+    {
         self.items.iter_mut()
     }
 }
 
 // IntoIterator trait for into_iter()
-impl<T> IntoIterator for MyCollection<T> {
+impl<T> IntoIterator for MyCollection<T>
+{
     type Item = T;
     type IntoIter = std::vec::IntoIter<T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.into_iter()
     }
 }
 
 // Also implement for references
-impl<'a, T> IntoIterator for &'a MyCollection<T> {
+impl<'a, T> IntoIterator for &'a MyCollection<T>
+{
     type Item = &'a T;
     type IntoIter = std::slice::Iter<'a, T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.iter()
     }
 }
 
-impl<'a, T> IntoIterator for &'a mut MyCollection<T> {
+impl<'a, T> IntoIterator for &'a mut MyCollection<T>
+{
     type Item = &'a mut T;
     type IntoIter = std::slice::IterMut<'a, T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.iter_mut()
     }
 }
@@ -81,26 +91,38 @@ for x in collection { }       // Consumes, calls collection.into_iter()
 ## Bad
 
 ```rust
-impl MyCollection<T> {
+impl MyCollection<T>
+{
     // Non-standard names
-    fn elements(&self) -> impl Iterator<Item = &T> { }      // Should be iter()
-    fn get_items(&self) -> impl Iterator<Item = &T> { }     // Should be iter()
-    fn iterate(&self) -> impl Iterator<Item = &T> { }       // Should be iter()
-    fn as_iter(&self) -> impl Iterator<Item = &T> { }       // Should be iter()
+    fn elements(&self) -> impl Iterator<Item = &T>
+    {
+    }      // Should be iter()
+    fn get_items(&self) -> impl Iterator<Item = &T>
+    {
+    }     // Should be iter()
+    fn iterate(&self) -> impl Iterator<Item = &T>
+    {
+    }       // Should be iter()
+    fn as_iter(&self) -> impl Iterator<Item = &T>
+    {
+    }       // Should be iter()
 }
 ```
 
 ## Additional Iterator Methods
 
 ```rust
-impl MyCollection<T> {
+impl MyCollection<T>
+{
     // Filter by predicate
-    fn iter_valid(&self) -> impl Iterator<Item = &T> {
+    fn iter_valid(&self) -> impl Iterator<Item = &T>
+    {
         self.iter().filter(|x| x.is_valid())
     }
     
     // Specific slice
-    fn iter_range(&self, start: usize, end: usize) -> impl Iterator<Item = &T> {
+    fn iter_range(&self, start: usize, end: usize) -> impl Iterator<Item = &T>
+    {
         self.items[start..end].iter()
     }
 }

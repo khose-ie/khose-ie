@@ -93,10 +93,13 @@ let value = --x;  // In Rust, this is -(-x), not pre-decrement
 let remainder = x % 1;  // Always 0 for integers
 
 // Caught: Suspicious else formatting
-if condition {
+if condition
+{
     do_something();
 }
-else {  // Weird formatting, might be a mistake
+else
+{
+    // Weird formatting, might be a mistake
     do_other();
 }
 ```
@@ -107,9 +110,11 @@ Rarely. If you need to suppress, document why:
 
 ```rust
 #[allow(clippy::suspicious_arithmetic_impl)]
-impl Mul for Matrix {
+impl Mul for Matrix
+{
     // Custom matrix multiplication using + for reduction step
-    fn mul(self, rhs: Self) -> Self::Output {
+    fn mul(self, rhs: Self) -> Self::Output
+    {
         // ...
     }
 }

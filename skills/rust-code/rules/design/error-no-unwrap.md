@@ -26,7 +26,8 @@ let msg = receiver.recv().unwrap();
 
 ```rust
 // Propagate with ?
-fn load_config() -> Result<Config, Error> {
+fn load_config() -> Result<Config, Error>
+{
     let content = std::fs::read_to_string("config.toml")?;
     Ok(toml::from_str(&content)?)
 }
@@ -38,12 +39,14 @@ let num: i32 = user_input.parse().unwrap_or(0);
 let value = map.get("key").ok_or(Error::MissingKey)?;
 
 // Or use if-let
-if let Some(value) = map.get("key") {
+if let Some(value) = map.get("key")
+{
     process(value);
 }
 
 // Channel with proper handling
-match receiver.recv() {
+match receiver.recv()
+{
     Ok(msg) => handle(msg),
     Err(_) => break,  // Channel closed
 }
@@ -54,7 +57,8 @@ match receiver.recv() {
 ```rust
 // 1. Tests - panics are expected failures
 #[test]
-fn test_parse() {
+fn test_parse()
+{
     let result = parse("valid").unwrap();  // OK in tests
     assert_eq!(result, expected);
 }
@@ -65,7 +69,8 @@ static REGEX: Lazy<Regex> = Lazy::new(|| {
 });
 
 // 3. After a check that guarantees success
-if map.contains_key("key") {
+if map.contains_key("key")
+{
     let value = map.get("key").unwrap();  // Just checked
 }
 // Better: use if-let or entry API instead
@@ -92,12 +97,14 @@ let x = opt.unwrap_or_else(|| expensive_default());
 let x = opt.ok_or(Error::Missing)?;
 
 // if let - handle Some/Ok case
-if let Some(x) = opt {
+if let Some(x) = opt
+{
     use_x(x);
 }
 
 // match - handle all cases
-match opt {
+match opt
+{
     Some(x) => use_x(x),
     None => handle_none(),
 }
@@ -133,7 +140,9 @@ let file = File::open(path)
 
 // Or per-function:
 #[allow(clippy::unwrap_used)]
-fn tests_only() { }
+fn tests_only()
+{
+}
 ```
 
 ## See Also

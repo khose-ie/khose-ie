@@ -12,7 +12,8 @@
 use std::sync::Arc;
 
 // Single-threaded application using Arc unnecessarily
-fn build_tree() -> Arc<Node> {
+fn build_tree() -> Arc<Node>
+{
     let root = Arc::new(Node::new("root"));
     let child1 = Arc::new(Node::new("child1"));
     let child2 = Arc::new(Node::new("child2"));
@@ -32,7 +33,8 @@ Atomic operations have measurable overhead even without contention.
 use std::rc::Rc;
 
 // Single-threaded: use Rc for zero atomic overhead
-fn build_tree() -> Rc<Node> {
+fn build_tree() -> Rc<Node>
+{
     let root = Rc::new(Node::new("root"));
     let child1 = Rc::new(Node::new("child1"));
     let child2 = Rc::new(Node::new("child2"));
@@ -63,7 +65,8 @@ fn build_tree() -> Rc<Node> {
 use std::rc::{Rc, Weak};
 use std::cell::RefCell;
 
-struct Node {
+struct Node
+{
     parent: RefCell<Weak<Node>>,        // back-reference: does not own the parent
     children: RefCell<Vec<Rc<Node>>>,
 }

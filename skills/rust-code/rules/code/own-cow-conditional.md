@@ -10,17 +10,22 @@
 
 ```rust
 // Always allocates, even when input doesn't need modification
-fn normalize_path(path: &str) -> String {
-    if path.contains("//") {
+fn normalize_path(path: &str) -> String
+{
+    if path.contains("//")
+    {
         path.replace("//", "/")  // Allocation needed
-    } else {
+    } else
+    {
         path.to_string()  // Unnecessary allocation!
     }
 }
 
 // Always clones the error message
-fn format_error(code: u32) -> String {
-    match code {
+fn format_error(code: u32) -> String
+{
+    match code
+    {
         404 => "Not Found".to_string(),      // Unnecessary!
         500 => "Internal Error".to_string(), // Unnecessary!
         _ => format!("Error {}", code),      // This one needs allocation
@@ -34,17 +39,22 @@ fn format_error(code: u32) -> String {
 use std::borrow::Cow;
 
 // Only allocates when needed
-fn normalize_path(path: &str) -> Cow<'_, str> {
-    if path.contains("//") {
+fn normalize_path(path: &str) -> Cow<'_, str>
+{
+    if path.contains("//")
+    {
         Cow::Owned(path.replace("//", "/"))  // Allocate
-    } else {
+    } else
+    {
         Cow::Borrowed(path)  // Zero-cost borrow
     }
 }
 
 // Static strings stay borrowed
-fn format_error(code: u32) -> Cow<'static, str> {
-    match code {
+fn format_error(code: u32) -> Cow<'static, str>
+{
+    match code
+    {
         404 => Cow::Borrowed("Not Found"),      // No allocation
         500 => Cow::Borrowed("Internal Error"), // No allocation
         _ => Cow::Owned(format!("Error {}", code)), // Allocate only for unknown
@@ -56,11 +66,14 @@ fn format_error(code: u32) -> Cow<'static, str> {
 
 ```rust
 // https://github.com/BurntSushi/ripgrep/blob/master/crates/globset/src/pathutil.rs
-pub(crate) fn file_name<'a>(path: &Cow<'a, [u8]>) -> Option<Cow<'a, [u8]>> {
+pub(crate) fn file_name<'a>(path: &Cow<'a, [u8]>) -> Option<Cow<'a, [u8]>>
+{
     let last_slash = path.rfind_byte(b'/').map(|i| i + 1).unwrap_or(0);
-    match *path {
+    match *path
+    {
         Cow::Borrowed(path) => Some(Cow::Borrowed(&path[last_slash..])),
-        Cow::Owned(ref path) => {
+        Cow::Owned(ref path) =>
+        {
             let mut path = path.clone();
             path.drain_bytes(..last_slash);
             Some(Cow::Owned(path))
@@ -74,13 +87,16 @@ pub(crate) fn file_name<'a>(path: &Cow<'a, [u8]>) -> Option<Cow<'a, [u8]>> {
 ```rust
 use std::borrow::Cow;
 
-fn process_text(text: Cow<'_, str>) -> Cow<'_, str> {
-    if text.contains("bad_word") {
+fn process_text(text: Cow<'_, str>) -> Cow<'_, str>
+{
+    if text.contains("bad_word")
+    {
         // to_mut() clones if borrowed, returns &mut if owned
         let mut owned = text.into_owned();
         owned = owned.replace("bad_word", "***");
         Cow::Owned(owned)
-    } else {
+    } else
+    {
         text  // Pass through unchanged
     }
 }
@@ -102,16 +118,19 @@ use std::borrow::Cow;
 fn collect_errors<'a>(
     static_errors: &[&'static str],
     dynamic_errors: Vec<String>,
-) -> Vec<Cow<'a, str>> {
+) -> Vec<Cow<'a, str>>
+{
     let mut errors: Vec<Cow<str>> = Vec::new();
     
     // Static strings - no allocation
-    for &e in static_errors {
+    for &e in static_errors
+    {
         errors.push(Cow::Borrowed(e));
     }
     
     // Dynamic strings - take ownership
-    for e in dynamic_errors {
+    for e in dynamic_errors
+    {
         errors.push(Cow::Owned(e));
     }
     

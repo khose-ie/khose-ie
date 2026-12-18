@@ -10,15 +10,18 @@ A `const fn` can be called in const contexts — array lengths, `const`/`static`
 
 ```rust
 // not const — cannot use result as an array length or const initializer
-fn header_len() -> usize {
+fn header_len() -> usize
+{
     4
 }
 
-fn magic_mask() -> u32 {
+fn magic_mask() -> u32
+{
     0xFF00_FF00
 }
 
-fn make_buf() -> [u8; 8] {
+fn make_buf() -> [u8; 8]
+{
     // runtime call — compiler cannot inline the length into the type
     [0u8; header_len()]  // error: `header_len` is not a `const fn`
 }
@@ -27,11 +30,13 @@ fn make_buf() -> [u8; 8] {
 ## Good
 
 ```rust
-const fn header_len() -> usize {
+const fn header_len() -> usize
+{
     4
 }
 
-const fn magic_mask() -> u32 {
+const fn magic_mask() -> u32
+{
     0xFF00_FF00
 }
 
@@ -45,7 +50,8 @@ const MASK: u32 = magic_mask();
 static HEADER: [u8; header_len()] = [0u8; header_len()];
 
 // const fn with logic — still fine on stable
-const fn align_up(n: usize, align: usize) -> usize {
+const fn align_up(n: usize, align: usize) -> usize
+{
     (n + align - 1) & !(align - 1)
 }
 

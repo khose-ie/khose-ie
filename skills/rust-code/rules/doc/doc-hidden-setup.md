@@ -36,7 +36,8 @@ This keeps examples focused and readable while ensuring they still compile and r
 /// assert!(results.all_succeeded());
 /// # Ok::<(), my_crate::Error>(())
 /// ```
-pub fn process_batch(&self, items: &[Item]) -> Result<Results, Error> {
+pub fn process_batch(&self, items: &[Item]) -> Result<Results, Error>
+{
     // ...
 }
 ```
@@ -58,7 +59,8 @@ pub fn process_batch(&self, items: &[Item]) -> Result<Results, Error> {
 /// assert!(results.all_succeeded());
 /// # Ok::<(), Error>(())
 /// ```
-pub fn process_batch(&self, items: &[Item]) -> Result<Results, Error> {
+pub fn process_batch(&self, items: &[Item]) -> Result<Results, Error>
+{
     // ...
 }
 ```

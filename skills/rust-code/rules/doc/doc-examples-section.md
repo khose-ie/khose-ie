@@ -10,14 +10,16 @@ Examples are the most valuable part of documentation. They show users exactly ho
 
 ```rust
 /// Parses a string into a Foo.
-pub fn parse(s: &str) -> Result<Foo, Error> {
+pub fn parse(s: &str) -> Result<Foo, Error>
+{
     // No examples - users have to guess usage
 }
 
 /// A widget for doing things.
 /// 
 /// This widget is very useful.
-pub struct Widget {
+pub struct Widget
+{
     // Still no examples
 }
 ```
@@ -44,7 +46,8 @@ pub struct Widget {
 /// let foo = parse("").unwrap();
 /// assert!(foo.is_empty());
 /// ```
-pub fn parse(s: &str) -> Result<Foo, Error> {
+pub fn parse(s: &str) -> Result<Foo, Error>
+{
     // ...
 }
 ```
@@ -65,7 +68,8 @@ pub fn parse(s: &str) -> Result<Foo, Error> {
 /// # Ok(())
 /// # }
 /// ```
-pub fn load(path: &str) -> Result<Config, Error> {
+pub fn load(path: &str) -> Result<Config, Error>
+{
     // ...
 }
 ```
@@ -85,7 +89,8 @@ pub fn load(path: &str) -> Result<Config, Error> {
 /// assert!(!items.is_empty());
 /// # Ok::<(), my_crate::Error>(())
 /// ```
-pub fn process_items(&self) -> Result<Vec<Item>, Error> {
+pub fn process_items(&self) -> Result<Vec<Item>, Error>
+{
     // ...
 }
 ```
@@ -114,7 +119,8 @@ pub fn process_items(&self) -> Result<Vec<Item>, Error> {
 /// let buf = Buffer::with_capacity(0);
 /// assert!(buf.is_empty());
 /// ```
-pub fn with_capacity(cap: usize) -> Self {
+pub fn with_capacity(cap: usize) -> Self
+{
     // ...
 }
 ```
@@ -139,7 +145,8 @@ pub fn with_capacity(cap: usize) -> Self {
 ///
 /// assert_eq!(divide(10, 0), Err(MathError::DivisionByZero));
 /// ```
-pub fn divide(a: i32, b: i32) -> Result<i32, MathError> {
+pub fn divide(a: i32, b: i32) -> Result<i32, MathError>
+{
     // ...
 }
 ```

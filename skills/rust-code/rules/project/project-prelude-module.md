@@ -24,7 +24,8 @@ use my_crate::types::Method;
 
 ```rust
 // src/lib.rs
-pub mod prelude {
+pub mod prelude
+{
     pub use crate::{
         Client,
         Config,
@@ -53,7 +54,8 @@ use my_crate::prelude::*;
 ## Example: Web Framework Prelude
 
 ```rust
-pub mod prelude {
+pub mod prelude
+{
     // Core request/response
     pub use crate::{Request, Response, Body};
     
@@ -74,7 +76,8 @@ pub mod prelude {
 ## Example: Database Library Prelude
 
 ```rust
-pub mod prelude {
+pub mod prelude
+{
     // Connection and pool
     pub use crate::{Connection, Pool};
     
@@ -93,12 +96,14 @@ pub mod prelude {
 
 ```rust
 // Minimal prelude
-pub mod prelude {
+pub mod prelude
+{
     pub use crate::{Client, Config, Error};
 }
 
 // Full prelude for power users
-pub mod full_prelude {
+pub mod full_prelude
+{
     pub use crate::prelude::*;
     pub use crate::advanced::*;
     pub use crate::extensions::*;
@@ -108,7 +113,8 @@ pub mod full_prelude {
 ## Pattern: Feature-Gated Prelude Items
 
 ```rust
-pub mod prelude {
+pub mod prelude
+{
     pub use crate::{Client, Error};
     
     #[cfg(feature = "async")]
@@ -143,7 +149,8 @@ pub mod prelude {
 //! - [`Client`] - The main API client
 //! - [`Config`] - Client configuration
 //! - [`Error`] - Error type
-pub mod prelude {
+pub mod prelude
+{
     // ...
 }
 ```

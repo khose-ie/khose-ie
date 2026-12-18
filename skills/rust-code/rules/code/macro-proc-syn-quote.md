@@ -15,7 +15,8 @@ Enable only the `syn` features you actually use. The `full` feature parses all R
 use proc_macro::TokenStream;
 
 #[proc_macro_derive(Hello)]
-pub fn derive_hello(input: TokenStream) -> TokenStream {
+pub fn derive_hello(input: TokenStream) -> TokenStream
+{
     let mut iter = input.into_iter();
     // skip `struct`, grab the next ident... error-prone and breaks on generics
     iter.next(); // "struct"
@@ -44,7 +45,8 @@ use quote::{quote, quote_spanned};
 use syn::{parse_macro_input, spanned::Spanned, DeriveInput};
 
 #[proc_macro_derive(Hello)]
-pub fn derive_hello(input: TokenStream) -> TokenStream {
+pub fn derive_hello(input: TokenStream) -> TokenStream
+{
     // parse_macro_input! gives a typed DeriveInput or emits a compile error.
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
@@ -52,7 +54,8 @@ pub fn derive_hello(input: TokenStream) -> TokenStream {
 
     // quote! quasi-quotes Rust tokens; `#name` splices the identifier.
     let expanded = quote! {
-        impl #impl_generics Hello for #name #ty_generics #where_clause {
+        impl #impl_generics Hello for #name #ty_generics #where_clause
+        {
             fn hello(&self) {
                 println!("hello from {}", stringify!(#name));
             }
@@ -71,7 +74,8 @@ Attaching generated code to a meaningful span makes errors point at the right lo
 use syn::{spanned::Spanned, Field};
 use quote::quote_spanned;
 
-fn require_named_field(field: &Field) -> proc_macro2::TokenStream {
+fn require_named_field(field: &Field) -> proc_macro2::TokenStream
+{
     let span = field.span();
     let name = field.ident.as_ref().expect("named field");
 
@@ -88,13 +92,15 @@ Because `proc-macro2::TokenStream` is usable outside the compiler, you can test 
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     use quote::quote;
     use syn::parse_quote;
 
     #[test]
-    fn generates_impl_for_unit_struct() {
+    fn generates_impl_for_unit_struct()
+    {
         let input: DeriveInput = parse_quote! { struct Foo; };
         // Call the internal generation function (not the proc_macro entry point).
         let tokens = generate_hello_impl(&input);

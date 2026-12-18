@@ -9,7 +9,8 @@
 ## Bad
 
 ```rust
-fn log_event(event: &Event, output: &mut Vec<u8>) {
+fn log_event(event: &Event, output: &mut Vec<u8>)
+{
     // format! allocates a new String every call
     let line = format!(
         "[{}] {}: {}\n",
@@ -20,10 +21,12 @@ fn log_event(event: &Event, output: &mut Vec<u8>) {
     output.extend_from_slice(line.as_bytes());
 }
 
-fn build_response(items: &[Item]) -> String {
+fn build_response(items: &[Item]) -> String
+{
     let mut result = String::new();
     
-    for item in items {
+    for item in items
+    {
         // format! allocates for each item
         result.push_str(&format!("{}: {}\n", item.name, item.value));
     }
@@ -37,7 +40,8 @@ fn build_response(items: &[Item]) -> String {
 ```rust
 use std::fmt::Write;
 
-fn log_event(event: &Event, output: &mut Vec<u8>) {
+fn log_event(event: &Event, output: &mut Vec<u8>)
+{
     use std::io::Write;
     // write! to Vec<u8> directly, no intermediate allocation
     write!(
@@ -49,12 +53,14 @@ fn log_event(event: &Event, output: &mut Vec<u8>) {
     ).unwrap();
 }
 
-fn build_response(items: &[Item]) -> String {
+fn build_response(items: &[Item]) -> String
+{
     use std::fmt::Write;
     
     let mut result = String::with_capacity(items.len() * 64);
     
-    for item in items {
+    for item in items
+    {
         // write! into existing String, reuses capacity
         write!(&mut result, "{}: {}\n", item.name, item.value).unwrap();
     }
@@ -85,16 +91,20 @@ write!(&mut v, "Hello {}", 42).unwrap();
 ```rust
 use std::fmt::Write;
 
-struct Formatter {
+struct Formatter
+{
     buffer: String,
 }
 
-impl Formatter {
-    fn new() -> Self {
+impl Formatter
+{
+    fn new() -> Self
+    {
         Self { buffer: String::with_capacity(1024) }
     }
     
-    fn format_event(&mut self, event: &Event) -> &str {
+    fn format_event(&mut self, event: &Event) -> &str
+    {
         self.buffer.clear();  // Reuse allocation
         write!(
             &mut self.buffer, 
@@ -108,7 +118,8 @@ impl Formatter {
 
 // Usage
 let mut formatter = Formatter::new();
-for event in events {
+for event in events
+{
     let formatted = formatter.format_event(event);
     send_log(formatted);
 }
@@ -137,12 +148,14 @@ let message = format!("Starting server on port {}", port);
 log::info!("{}", message);
 
 // Return value (can't return reference to local buffer)
-fn describe(item: &Item) -> String {
+fn describe(item: &Item) -> String
+{
     format!("{}: {}", item.name, item.value)  // Must allocate
 }
 
 // Debug/error paths (not hot)
-if condition {
+if condition
+{
     panic!("Unexpected: {}", format!("details: {:?}", debug_info));
 }
 ```
@@ -158,14 +171,16 @@ depends on string length, allocator, and hardware — measure with
 use std::fmt::Write; // brings the write! target trait into scope
 
 // format! in loop: new heap allocation on every iteration
-for i in 0..1000 {
+for i in 0..1000
+{
     let s = format!("item-{}", i);
     process(&s);
 }
 
 // write! with reuse: no allocation after the first iteration
 let mut buf = String::with_capacity(32);
-for i in 0..1000 {
+for i in 0..1000
+{
     buf.clear();
     write!(&mut buf, "item-{}", i).unwrap();
     process(&buf);

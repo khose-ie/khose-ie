@@ -17,7 +17,9 @@ Maintaining a `README.md` and a separate crate-level doc comment in `lib.rs` lea
 //! ## Usage
 //! ...
 
-pub fn do_thing() {}
+pub fn do_thing()
+{
+}
 ```
 
 ```toml
@@ -34,7 +36,9 @@ edition = "2024"
 // src/lib.rs — README is the single source of truth
 #![doc = include_str!("../README.md")]
 
-pub fn do_thing() {}
+pub fn do_thing()
+{
+}
 ```
 
 ```toml

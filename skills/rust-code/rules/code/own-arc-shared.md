@@ -46,7 +46,8 @@ use std::thread;
 let counter = Arc::new(Mutex::new(0));
 let mut handles = vec![];
 
-for _ in 0..10 {
+for _ in 0..10
+{
     let counter = Arc::clone(&counter);
     let handle = thread::spawn(move || {
         let mut num = counter.lock().unwrap();
@@ -55,7 +56,8 @@ for _ in 0..10 {
     handles.push(handle);
 }
 
-for handle in handles {
+for handle in handles
+{
     handle.join().unwrap();
 }
 
@@ -81,13 +83,16 @@ Need shared ownership?
 use std::sync::Arc;
 
 // Shared configuration (read-only)
-struct AppConfig {
+struct AppConfig
+{
     database_url: String,
     max_connections: u32,
 }
 
-fn setup_workers(config: Arc<AppConfig>) {
-    for i in 0..4 {
+fn setup_workers(config: Arc<AppConfig>)
+{
+    for i in 0..4
+    {
         let config = Arc::clone(&config);
         std::thread::spawn(move || {
             println!("Worker {} using db: {}", i, config.database_url);
@@ -101,11 +106,13 @@ use std::collections::HashMap;
 
 type Cache = Arc<RwLock<HashMap<String, String>>>;
 
-fn get_cached(cache: &Cache, key: &str) -> Option<String> {
+fn get_cached(cache: &Cache, key: &str) -> Option<String>
+{
     cache.read().unwrap().get(key).cloned()
 }
 
-fn set_cached(cache: &Cache, key: String, value: String) {
+fn set_cached(cache: &Cache, key: String, value: String)
+{
     cache.write().unwrap().insert(key, value);
 }
 ```
@@ -122,14 +129,16 @@ let b = Arc::clone(&a);  // Fast! No data copied
 
 // Avoid cloning Arc in hot loops if possible
 // Bad:
-for item in items {
+for item in items
+{
     let arc = Arc::clone(&shared);  // Atomic op each iteration
     process(arc, item);
 }
 
 // Better: Clone once outside loop if possible
 let arc = Arc::clone(&shared);
-for item in items {
+for item in items
+{
     process(&arc, item);  // Pass reference
 }
 ```

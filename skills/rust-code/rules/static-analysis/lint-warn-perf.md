@@ -26,11 +26,14 @@ perf = "warn"
 
 ```rust
 // WARN: Unnecessary to_string before into
-fn take_string(s: impl Into<String>) { }
+fn take_string(s: impl Into<String>)
+{
+}
 take_string("hello".to_string());  // Just use: "hello"
 
 // WARN: Box::new in return with deref coercion
-fn make_trait() -> Box<dyn Trait> {
+fn make_trait() -> Box<dyn Trait>
+{
     Box::new(concrete)  // Could use Into
 }
 
@@ -49,7 +52,13 @@ s.contains("a")     // Use char: 'a'
 iter.nth(0)  // Use: iter.first() or iter.next()
 
 // WARN: Manual saturating arithmetic
-if x > i32::MAX - y { i32::MAX } else { x + y }
+if x > i32::MAX - y
+{
+    i32::MAX
+} else
+{
+    x + y
+}
 // Use: x.saturating_add(y)
 ```
 
@@ -83,11 +92,14 @@ let s = format!("{}{}", a, b);  // When both are &str, use: a.to_owned() + b
 
 ```rust
 // Before (perf warnings)
-fn process(input: &str) -> String {
+fn process(input: &str) -> String
+{
     let parts: Vec<_> = input.split(",").collect();
     let mut result = String::new();
-    for part in parts.iter() {
-        if part.starts_with(" ") {
+    for part in parts.iter()
+    {
+        if part.starts_with(" ")
+        {
             result = result + &part.trim().to_string();
         }
     }
@@ -95,7 +107,8 @@ fn process(input: &str) -> String {
 }
 
 // After (optimized)
-fn process(input: &str) -> String {
+fn process(input: &str) -> String
+{
     input.split(',')
         .filter(|part| part.starts_with(' '))
         .map(str::trim)
@@ -112,7 +125,8 @@ let vec: Vec<i32> = Vec::new();  // No allocation
 
 // Pre-allocation
 let mut vec = Vec::with_capacity(100);  // One allocation
-for i in 0..100 {
+for i in 0..100
+{
     vec.push(i);  // No reallocation
 }
 ```

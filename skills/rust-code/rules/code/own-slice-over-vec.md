@@ -10,12 +10,14 @@ Accepting `&[T]` instead of `&Vec<T>` makes your function more flexible - it can
 
 ```rust
 // Overly restrictive - only accepts &Vec
-fn sum(numbers: &Vec<i32>) -> i32 {
+fn sum(numbers: &Vec<i32>) -> i32
+{
     numbers.iter().sum()
 }
 
 // Overly restrictive - only accepts &String
-fn greet(name: &String) {
+fn greet(name: &String)
+{
     println!("Hello, {}", name);
 }
 
@@ -31,12 +33,14 @@ let literal = "world";
 
 ```rust
 // Flexible - accepts any slice-like thing
-fn sum(numbers: &[i32]) -> i32 {
+fn sum(numbers: &[i32]) -> i32
+{
     numbers.iter().sum()
 }
 
 // Flexible - accepts any string-like thing
-fn greet(name: &str) {
+fn greet(name: &str)
+{
     println!("Hello, {}", name);
 }
 
@@ -86,7 +90,8 @@ fn read_config(path: &PathBuf) -> Config { /* ... */ }
 fn read_config(path: &Path) -> Config { /* ... */ }
 
 // Even better - accept anything path-like
-fn read_config(path: impl AsRef<Path>) -> Config {
+fn read_config(path: impl AsRef<Path>) -> Config
+{
     let path = path.as_ref();
     // ...
 }
@@ -96,18 +101,22 @@ fn read_config(path: impl AsRef<Path>) -> Config {
 
 ```rust
 // Accept owned when you need to store it
-struct Logger {
+struct Logger
+{
     prefix: String,  // Needs to own the string
 }
 
-impl Logger {
+impl Logger
+{
     // Take ownership - caller decides to clone or move
-    fn new(prefix: String) -> Self {
+    fn new(prefix: String) -> Self
+    {
         Self { prefix }
     }
     
     // Or use Into for flexibility
-    fn with_prefix(prefix: impl Into<String>) -> Self {
+    fn with_prefix(prefix: impl Into<String>) -> Self
+    {
         Self { prefix: prefix.into() }
     }
 }

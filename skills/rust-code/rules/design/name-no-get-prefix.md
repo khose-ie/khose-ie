@@ -11,21 +11,29 @@ The `get` prefix is reserved for methods that DO something beyond simple field a
 ## Bad
 
 ```rust
-struct User {
+struct User
+{
     name: String,
     age: u32,
 }
 
-impl User {
-    fn get_name(&self) -> &str {      // Verbose
+impl User
+{
+    fn get_name(&self) -> &str
+    {
+        // Verbose
         &self.name
     }
     
-    fn get_age(&self) -> u32 {         // Verbose
+    fn get_age(&self) -> u32
+    {
+        // Verbose
         self.age
     }
     
-    fn get_is_adult(&self) -> bool {   // Doubly verbose
+    fn get_is_adult(&self) -> bool
+    {
+        // Doubly verbose
         self.age >= 18
     }
 }
@@ -37,21 +45,29 @@ let age = user.get_age();
 ## Good
 
 ```rust
-struct User {
+struct User
+{
     name: String,
     age: u32,
 }
 
-impl User {
-    fn name(&self) -> &str {           // Clean
+impl User
+{
+    fn name(&self) -> &str
+    {
+        // Clean
         &self.name
     }
     
-    fn age(&self) -> u32 {             // Clean
+    fn age(&self) -> u32
+    {
+        // Clean
         self.age
     }
     
-    fn is_adult(&self) -> bool {       // Boolean uses is_ prefix
+    fn is_adult(&self) -> bool
+    {
+        // Boolean uses is_ prefix
         self.age >= 18
     }
 }
@@ -65,22 +81,32 @@ let age = user.age();
 Use `get` when the method does more than simple access:
 
 ```rust
-impl HashMap<K, V> {
+impl HashMap<K, V>
+{
     // Returns Option - not just field access
-    fn get(&self, key: &K) -> Option<&V> { }
+    fn get(&self, key: &K) -> Option<&V>
+    {
+    }
     
     // Mutable variant
-    fn get_mut(&mut self, key: &K) -> Option<&mut V> { }
+    fn get_mut(&mut self, key: &K) -> Option<&mut V>
+    {
+    }
 }
 
-impl Vec<T> {
+impl Vec<T>
+{
     // Returns Option - bounds checked
-    fn get(&self, index: usize) -> Option<&T> { }
+    fn get(&self, index: usize) -> Option<&T>
+    {
+    }
 }
 
-impl Context {
+impl Context
+{
     // Does computation/lookup, not just field access
-    fn get_config(&self) -> Config {
+    fn get_config(&self) -> Config
+    {
         self.configs.get(&self.current_env).cloned().unwrap_or_default()
     }
 }
@@ -107,14 +133,17 @@ BTreeMap::get(key)
 ## Pattern: Getter/Setter Pairs
 
 ```rust
-impl Config {
+impl Config
+{
     // Getter: no prefix
-    fn timeout(&self) -> Duration {
+    fn timeout(&self) -> Duration
+    {
         self.timeout
     }
     
     // Setter: use set_ prefix
-    fn set_timeout(&mut self, timeout: Duration) {
+    fn set_timeout(&mut self, timeout: Duration)
+    {
         self.timeout = timeout;
     }
 }
@@ -123,14 +152,17 @@ impl Config {
 ## Pattern: Builder Methods
 
 ```rust
-impl ConfigBuilder {
+impl ConfigBuilder
+{
     // Builder methods: no get_, no set_
-    fn timeout(mut self, timeout: Duration) -> Self {
+    fn timeout(mut self, timeout: Duration) -> Self
+    {
         self.timeout = timeout;
         self
     }
     
-    fn retries(mut self, retries: u32) -> Self {
+    fn retries(mut self, retries: u32) -> Self
+    {
         self.retries = retries;
         self
     }

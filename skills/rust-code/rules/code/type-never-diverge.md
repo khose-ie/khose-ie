@@ -10,15 +10,18 @@ The never type `!` indicates a function will never return normally—it either l
 
 ```rust
 // Return type doesn't indicate non-returning
-fn infinite_loop() {
-    loop {
+fn infinite_loop()
+{
+    loop
+    {
         process_events();
     }
     // Implicit () return type, but never returns
 }
 
 // Using Option when it always panics
-fn unreachable_code() -> Option<()> {
+fn unreachable_code() -> Option<()>
+{
     panic!("This should never be called");
 }
 ```
@@ -27,18 +30,22 @@ fn unreachable_code() -> Option<()> {
 
 ```rust
 // ! indicates function never returns
-fn infinite_loop() -> ! {
-    loop {
+fn infinite_loop() -> !
+{
+    loop
+    {
         process_events();
     }
 }
 
-fn abort_with_error(msg: &str) -> ! {
+fn abort_with_error(msg: &str) -> !
+{
     eprintln!("Fatal error: {}", msg);
     std::process::exit(1);
 }
 
-fn panic_handler() -> ! {
+fn panic_handler() -> !
+{
     panic!("Unexpected state");
 }
 ```
@@ -47,18 +54,23 @@ fn panic_handler() -> ! {
 
 ```rust
 // ! coerces to any type
-fn get_value(opt: Option<i32>) -> i32 {
-    match opt {
+fn get_value(opt: Option<i32>) -> i32
+{
+    match opt
+    {
         Some(v) => v,
         None => panic!("No value"),  // panic! returns !, coerces to i32
     }
 }
 
 // Useful in Result handling
-fn must_get_config() -> Config {
-    match load_config() {
+fn must_get_config() -> Config
+{
+    match load_config()
+    {
         Ok(c) => c,
-        Err(e) => {
+        Err(e) =>
+        {
             log_error(&e);
             std::process::exit(1)  // Returns !, coerces to Config
         }
@@ -79,22 +91,28 @@ pub fn exit(code: i32) -> !
 pub unsafe fn unreachable_unchecked() -> !
 
 // loop {} with no break
-fn forever() -> ! {
-    loop {}
+fn forever() -> !
+{
+    loop
+    {
+    }
 }
 ```
 
 ## In Match Expressions
 
 ```rust
-enum State {
+enum State
+{
     Running,
     Stopped,
     Error,
 }
 
-fn get_status(state: &State) -> &str {
-    match state {
+fn get_status(state: &State) -> &str
+{
+    match state
+    {
         State::Running => "running",
         State::Stopped => "stopped",
         State::Error => unreachable!(),  // ! coerces to &str
@@ -102,8 +120,10 @@ fn get_status(state: &State) -> &str {
 }
 
 // With Result
-fn process(r: Result<Data, Error>) -> Data {
-    match r {
+fn process(r: Result<Data, Error>) -> Data
+{
+    match r
+    {
         Ok(d) => d,
         Err(e) => panic!("Unexpected error: {}", e),  // ! coerces to Data
     }
@@ -120,7 +140,8 @@ let handler: fn() -> ! = || {
 
 // In thread spawn
 std::thread::spawn(|| -> ! {
-    loop {
+    loop
+    {
         process_work();
     }
 });

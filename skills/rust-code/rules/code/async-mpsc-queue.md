@@ -34,7 +34,8 @@ tokio::spawn(async move {
 });
 
 tokio::spawn(async move {
-    while let Some(msg) = rx.recv().await {
+    while let Some(msg) = rx.recv().await
+    {
         println!("Received: {}", msg);
     }
 });
@@ -48,7 +49,8 @@ use tokio::sync::mpsc;
 let (tx, mut rx) = mpsc::channel::<Event>(100);
 
 // Multiple producers
-for i in 0..10 {
+for i in 0..10
+{
     let tx = tx.clone();  // Cheap clone
     tokio::spawn(async move {
         tx.send(Event { source: i }).await.unwrap();
@@ -59,7 +61,8 @@ for i in 0..10 {
 drop(tx);
 
 // Consumer
-while let Some(event) = rx.recv().await {
+while let Some(event) = rx.recv().await
+{
     process(event);
 }
 // Loop exits when all senders dropped
@@ -70,24 +73,40 @@ while let Some(event) = rx.recv().await {
 ```rust
 use tokio::sync::mpsc;
 
-enum Command {
-    Get { key: String, reply: oneshot::Sender<Option<Value>> },
-    Set { key: String, value: Value },
-    Delete { key: String },
+enum Command
+{
+    Get
+    {
+        key: String, reply: oneshot::Sender<Option<Value>>
+    },
+    Set
+    {
+        key: String, value: Value
+    },
+    Delete
+    {
+        key: String
+    },
 }
 
-async fn run_store(mut commands: mpsc::Receiver<Command>) {
+async fn run_store(mut commands: mpsc::Receiver<Command>)
+{
     let mut store = HashMap::new();
     
-    while let Some(cmd) = commands.recv().await {
-        match cmd {
-            Command::Get { key, reply } => {
+    while let Some(cmd) = commands.recv().await
+    {
+        match cmd
+        {
+            Command::Get { key, reply } =>
+            {
                 let _ = reply.send(store.get(&key).cloned());
             }
-            Command::Set { key, value } => {
+            Command::Set { key, value } =>
+            {
                 store.insert(key, value);
             }
-            Command::Delete { key } => {
+            Command::Delete { key } =>
+            {
                 store.remove(&key);
             }
         }
@@ -95,7 +114,8 @@ async fn run_store(mut commands: mpsc::Receiver<Command>) {
 }
 
 // Usage
-async fn client(tx: mpsc::Sender<Command>) -> Option<Value> {
+async fn client(tx: mpsc::Sender<Command>) -> Option<Value>
+{
     let (reply_tx, reply_rx) = oneshot::channel();
     
     tx.send(Command::Get { 
@@ -110,8 +130,10 @@ async fn client(tx: mpsc::Sender<Command>) -> Option<Value> {
 ## Graceful Shutdown
 
 ```rust
-async fn worker(mut rx: mpsc::Receiver<Task>, shutdown: CancellationToken) {
-    loop {
+async fn worker(mut rx: mpsc::Receiver<Task>, shutdown: CancellationToken)
+{
+    loop
+    {
         tokio::select! {
             _ = shutdown.cancelled() => {
                 // Drain remaining messages
@@ -144,7 +166,8 @@ tokio::spawn(async move {
 
 tokio::spawn(async move {
     // Weak sender - may fail if strong senders dropped
-    if let Some(tx) = weak.upgrade() {
+    if let Some(tx) = weak.upgrade()
+    {
         tx.send("from weak".into()).await.unwrap();
     }
 });

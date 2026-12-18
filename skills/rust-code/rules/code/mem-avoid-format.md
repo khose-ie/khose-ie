@@ -10,22 +10,28 @@
 
 ```rust
 // Allocates every time, even for static text
-fn get_error_message() -> String {
+fn get_error_message() -> String
+{
     format!("An error occurred")  // Unnecessary allocation!
 }
 
 // Allocates in a loop
-for item in items {
+for item in items
+{
     log::info!("{}", format!("Processing item: {}", item));  // Double work!
 }
 
 // format! in hot path
-fn classify(n: i32) -> String {
-    if n > 0 {
+fn classify(n: i32) -> String
+{
+    if n > 0
+    {
         format!("positive")  // Allocates!
-    } else if n < 0 {
+    } else if n < 0
+    {
         format!("negative")  // Allocates!
-    } else {
+    } else
+    {
         format!("zero")      // Allocates!
     }
 }
@@ -35,33 +41,49 @@ fn classify(n: i32) -> String {
 
 ```rust
 // Return &'static str for constants
-fn get_error_message() -> &'static str {
+fn get_error_message() -> &'static str
+{
     "An error occurred"  // No allocation
 }
 
 // Use format args directly
-for item in items {
+for item in items
+{
     log::info!("Processing item: {}", item);  // No intermediate String
 }
 
 // Return Cow for mixed static/dynamic
 use std::borrow::Cow;
 
-fn classify(n: i32) -> Cow<'static, str> {
-    if n > 0 {
+fn classify(n: i32) -> Cow<'static, str>
+{
+    if n > 0
+    {
         Cow::Borrowed("positive")  // No allocation
-    } else if n < 0 {
+    } else if n < 0
+    {
         Cow::Borrowed("negative")  // No allocation
-    } else {
+    } else
+    {
         Cow::Borrowed("zero")      // No allocation
     }
 }
 
 // Or just &'static str if always static
-fn classify_str(n: i32) -> &'static str {
-    if n > 0 { "positive" }
-    else if n < 0 { "negative" }
-    else { "zero" }
+fn classify_str(n: i32) -> &'static str
+{
+    if n > 0
+    {
+        "positive"
+    }
+    else if n < 0
+    {
+        "negative"
+    }
+    else
+    {
+        "zero"
+    }
 }
 ```
 
@@ -71,13 +93,15 @@ fn classify_str(n: i32) -> &'static str {
 use std::io::Write;
 
 // Bad: Allocate then write
-fn bad_log(writer: &mut impl Write, msg: &str, code: u32) {
+fn bad_log(writer: &mut impl Write, msg: &str, code: u32)
+{
     let formatted = format!("[ERROR {}] {}", code, msg);  // Allocation!
     writer.write_all(formatted.as_bytes()).unwrap();
 }
 
 // Good: Write directly
-fn good_log(writer: &mut impl Write, msg: &str, code: u32) {
+fn good_log(writer: &mut impl Write, msg: &str, code: u32)
+{
     write!(writer, "[ERROR {}] {}", code, msg).unwrap();  // No allocation!
 }
 ```
@@ -86,19 +110,23 @@ fn good_log(writer: &mut impl Write, msg: &str, code: u32) {
 
 ```rust
 // Bad: Multiple allocations
-fn build_message(parts: &[&str]) -> String {
+fn build_message(parts: &[&str]) -> String
+{
     let mut result = String::new();
-    for part in parts {
+    for part in parts
+    {
         result = format!("{}{}\n", result, part);  // Allocates each iteration!
     }
     result
 }
 
 // Good: Pre-allocate
-fn build_message(parts: &[&str]) -> String {
+fn build_message(parts: &[&str]) -> String
+{
     let total_len: usize = parts.iter().map(|p| p.len() + 1).sum();
     let mut result = String::with_capacity(total_len);
-    for part in parts {
+    for part in parts
+    {
         result.push_str(part);
         result.push('\n');
     }
@@ -106,7 +134,8 @@ fn build_message(parts: &[&str]) -> String {
 }
 
 // Good: Use join
-fn build_message(parts: &[&str]) -> String {
+fn build_message(parts: &[&str]) -> String
+{
     parts.join("\n")
 }
 ```
@@ -117,7 +146,8 @@ fn build_message(parts: &[&str]) -> String {
 use compact_str::CompactString;
 
 // Stack-allocated for strings <= 24 bytes
-fn format_code(code: u32) -> CompactString {
+fn format_code(code: u32) -> CompactString
+{
     compact_str::format_compact!("ERR-{:04}", code)
     // Stack-allocated if result is small enough
 }
@@ -127,12 +157,14 @@ fn format_code(code: u32) -> CompactString {
 
 ```rust
 // Rare/cold paths - clarity over micro-optimization
-fn log_startup_message() {
+fn log_startup_message()
+{
     println!("{}", format!("Starting {} v{}", APP_NAME, VERSION));
 }
 
 // When you need an owned String anyway
-fn create_user_greeting(name: &str) -> String {
+fn create_user_greeting(name: &str) -> String
+{
     format!("Hello, {}!", name)  // Need owned String
 }
 

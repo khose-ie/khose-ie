@@ -26,22 +26,36 @@ use std::fmt;
 #[repr(transparent)]
 struct CommaSeparated(Vec<i32>);
 
-impl CommaSeparated {
-    pub fn new(v: Vec<i32>) -> Self { Self(v) }
+impl CommaSeparated
+{
+    pub fn new(v: Vec<i32>) -> Self
+    {
+        Self(v)
+    }
 
     // Provide access to the inner value.
-    pub fn into_inner(self) -> Vec<i32> { self.0 }
-    pub fn inner(&self) -> &Vec<i32> { &self.0 }
+    pub fn into_inner(self) -> Vec<i32>
+    {
+        self.0
+    }
+    pub fn inner(&self) -> &Vec<i32>
+    {
+        &self.0
+    }
 }
 
 // Now both the trait (Display) is foreign and the type (CommaSeparated) is local —
 // the orphan rule is satisfied because CommaSeparated is defined here.
-impl fmt::Display for CommaSeparated {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl fmt::Display for CommaSeparated
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         let mut iter = self.0.iter().peekable();
-        while let Some(n) = iter.next() {
+        while let Some(n) = iter.next()
+        {
             write!(f, "{n}")?;
-            if iter.peek().is_some() {
+            if iter.peek().is_some()
+            {
                 write!(f, ", ")?;
             }
         }
@@ -50,15 +64,24 @@ impl fmt::Display for CommaSeparated {
 }
 
 // Implement From/Into so conversion is ergonomic.
-impl From<Vec<i32>> for CommaSeparated {
-    fn from(v: Vec<i32>) -> Self { Self(v) }
+impl From<Vec<i32>> for CommaSeparated
+{
+    fn from(v: Vec<i32>) -> Self
+    {
+        Self(v)
+    }
 }
 
-impl From<CommaSeparated> for Vec<i32> {
-    fn from(w: CommaSeparated) -> Self { w.0 }
+impl From<CommaSeparated> for Vec<i32>
+{
+    fn from(w: CommaSeparated) -> Self
+    {
+        w.0
+    }
 }
 
-fn demo() {
+fn demo()
+{
     let nums = CommaSeparated::new(vec![1, 2, 3, 4, 5]);
     println!("{nums}");   // "1, 2, 3, 4, 5"
 

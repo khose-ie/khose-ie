@@ -16,16 +16,19 @@ static READY: AtomicBool = AtomicBool::new(false);
 static mut DATA: u64 = 0;
 
 // SeqCst everywhere — correct, but unnecessarily expensive
-fn increment() {
+fn increment()
+{
     COUNTER.fetch_add(1, Ordering::SeqCst);
 }
 
-fn producer() {
+fn producer()
+{
     unsafe { DATA = 42; }
     READY.store(true, Ordering::SeqCst); // overkill for a single flag
 }
 
-fn consumer() -> Option<u64> {
+fn consumer() -> Option<u64>
+{
     if READY.load(Ordering::SeqCst) {
         Some(unsafe { DATA })
     } else {
@@ -42,11 +45,13 @@ use std::sync::atomic::{AtomicU64, AtomicBool, Ordering};
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
 // Relaxed: no ordering relative to other memory — fine for independent counters
-fn increment() {
+fn increment()
+{
     COUNTER.fetch_add(1, Ordering::Relaxed);
 }
 
-fn total() -> u64 {
+fn total() -> u64
+{
     COUNTER.load(Ordering::Relaxed)
 }
 
@@ -55,15 +60,20 @@ fn total() -> u64 {
 static READY: AtomicBool = AtomicBool::new(false);
 static VALUE: AtomicU64 = AtomicU64::new(0);
 
-fn producer(value: u64) {
+fn producer(value: u64)
+{
     VALUE.store(value, Ordering::Relaxed);   // write payload first
     READY.store(true, Ordering::Release);    // publish with Release
 }
 
-fn consumer() -> Option<u64> {
-    if READY.load(Ordering::Acquire) {       // synchronize with Release store
+fn consumer() -> Option<u64>
+{
+    if READY.load(Ordering::Acquire)
+    {
+        // synchronize with Release store
         Some(VALUE.load(Ordering::Relaxed))  // payload visible after Acquire
-    } else {
+    } else
+    {
         None
     }
 }
@@ -92,7 +102,8 @@ use loom::sync::atomic::{AtomicBool, Ordering};
 
 #[cfg(loom)]
 #[test]
-fn test_handoff() {
+fn test_handoff()
+{
     loom::model(|| {
         // ... spawn threads, assert invariants
     });

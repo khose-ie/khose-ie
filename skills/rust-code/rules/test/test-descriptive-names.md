@@ -10,16 +10,28 @@ Test names appear in test output and serve as documentation. A good test name te
 
 ```rust
 #[test]
-fn test1() { ... }
+fn test1()
+{
+    ...
+}
 
 #[test]
-fn test_parse() { ... }  // Parse what? What behavior?
+fn test_parse()
+{
+    ...
+}  // Parse what? What behavior?
 
 #[test]
-fn it_works() { ... }
+fn it_works()
+{
+    ...
+}
 
 #[test]
-fn test_function() { ... }
+fn test_function()
+{
+    ...
+}
 
 // Failure output: "test test_parse ... FAILED"
 // What failed? No idea.
@@ -29,16 +41,28 @@ fn test_function() { ... }
 
 ```rust
 #[test]
-fn parse_returns_error_for_empty_input() { ... }
+fn parse_returns_error_for_empty_input()
+{
+    ...
+}
 
 #[test]
-fn parse_handles_unicode_characters() { ... }
+fn parse_handles_unicode_characters()
+{
+    ...
+}
 
 #[test]
-fn user_creation_requires_valid_email() { ... }
+fn user_creation_requires_valid_email()
+{
+    ...
+}
 
 #[test]
-fn expired_token_is_rejected() { ... }
+fn expired_token_is_rejected()
+{
+    ...
+}
 
 // Failure output: "test parse_returns_error_for_empty_input ... FAILED"
 // Immediately know what broke!
@@ -49,83 +73,140 @@ fn expired_token_is_rejected() { ... }
 ```rust
 // Pattern: function_condition_expected_result
 #[test]
-fn parse_valid_json_returns_document() { ... }
+fn parse_valid_json_returns_document()
+{
+    ...
+}
 
 #[test]
-fn parse_invalid_json_returns_syntax_error() { ... }
+fn parse_invalid_json_returns_syntax_error()
+{
+    ...
+}
 
 // Pattern: scenario_expectation
 #[test]
-fn empty_cart_has_zero_total() { ... }
+fn empty_cart_has_zero_total()
+{
+    ...
+}
 
 #[test]
-fn adding_item_increases_cart_total() { ... }
+fn adding_item_increases_cart_total()
+{
+    ...
+}
 
 // Pattern: when_given_then (BDD-style)
 #[test]
-fn when_user_not_found_then_returns_404() { ... }
+fn when_user_not_found_then_returns_404()
+{
+    ...
+}
 ```
 
 ## Edge Cases
 
 ```rust
 #[test]
-fn handles_empty_string() { ... }
+fn handles_empty_string()
+{
+    ...
+}
 
 #[test]
-fn handles_max_length_input() { ... }
+fn handles_max_length_input()
+{
+    ...
+}
 
 #[test]
-fn handles_unicode_emoji() { ... }
+fn handles_unicode_emoji()
+{
+    ...
+}
 
 #[test]
-fn handles_null_bytes() { ... }
+fn handles_null_bytes()
+{
+    ...
+}
 
 #[test]
-fn handles_concurrent_access() { ... }
+fn handles_concurrent_access()
+{
+    ...
+}
 ```
 
 ## Error Cases
 
 ```rust
 #[test]
-fn rejects_negative_quantity() { ... }
+fn rejects_negative_quantity()
+{
+    ...
+}
 
 #[test]
-fn returns_error_for_invalid_email_format() { ... }
+fn returns_error_for_invalid_email_format()
+{
+    ...
+}
 
 #[test]
-fn panics_on_double_initialization() { ... }
+fn panics_on_double_initialization()
+{
+    ...
+}
 
 #[test]
-fn timeout_returns_timeout_error() { ... }
+fn timeout_returns_timeout_error()
+{
+    ...
+}
 ```
 
 ## Module Organization
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
-    mod parsing {
+    mod parsing
+    {
         use super::*;
         
         #[test]
-        fn accepts_valid_json() { ... }
+        fn accepts_valid_json()
+        {
+            ...
+        }
         
         #[test]
-        fn rejects_trailing_comma() { ... }
+        fn rejects_trailing_comma()
+        {
+            ...
+        }
     }
     
-    mod validation {
+    mod validation
+    {
         use super::*;
         
         #[test]
-        fn requires_name_field() { ... }
+        fn requires_name_field()
+        {
+            ...
+        }
         
         #[test]
-        fn email_must_contain_at_symbol() { ... }
+        fn email_must_contain_at_symbol()
+        {
+            ...
+        }
     }
 }
 

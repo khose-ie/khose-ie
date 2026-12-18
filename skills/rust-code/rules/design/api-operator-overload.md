@@ -14,10 +14,12 @@ use std::ops::Add;
 struct Logger(Vec<String>);
 
 // Anti-pattern: + mutates internal state and has a side effect
-impl Add<String> for Logger {
+impl Add<String> for Logger
+{
     type Output = Logger;
 
-    fn add(mut self, msg: String) -> Logger {
+    fn add(mut self, msg: String) -> Logger
+    {
         self.0.push(msg.clone());
         println!("logged: {msg}"); // side effect in an operator
         self
@@ -31,48 +33,59 @@ impl Add<String> for Logger {
 use std::ops::{Add, Neg};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-struct Vector2 {
+struct Vector2
+{
     x: f64,
     y: f64,
 }
 
-impl Vector2 {
-    pub fn new(x: f64, y: f64) -> Self {
+impl Vector2
+{
+    pub fn new(x: f64, y: f64) -> Self
+    {
         Vector2 { x, y }
     }
 
-    pub fn dot(self, other: Vector2) -> f64 {
+    pub fn dot(self, other: Vector2) -> f64
+    {
         self.x * other.x + self.y * other.y
     }
 }
 
 // Add for owned values
-impl Add for Vector2 {
+impl Add for Vector2
+{
     type Output = Vector2;
 
-    fn add(self, rhs: Vector2) -> Vector2 {
+    fn add(self, rhs: Vector2) -> Vector2
+    {
         Vector2::new(self.x + rhs.x, self.y + rhs.y)
     }
 }
 
 // Also implement for references — avoids forcing callers to clone
-impl Add for &Vector2 {
+impl Add for &Vector2
+{
     type Output = Vector2;
 
-    fn add(self, rhs: &Vector2) -> Vector2 {
+    fn add(self, rhs: &Vector2) -> Vector2
+    {
         Vector2::new(self.x + rhs.x, self.y + rhs.y)
     }
 }
 
-impl Neg for Vector2 {
+impl Neg for Vector2
+{
     type Output = Vector2;
 
-    fn neg(self) -> Vector2 {
+    fn neg(self) -> Vector2
+    {
         Vector2::new(-self.x, -self.y)
     }
 }
 
-fn main() {
+fn main()
+{
     let a = Vector2::new(1.0, 2.0);
     let b = Vector2::new(3.0, 4.0);
 

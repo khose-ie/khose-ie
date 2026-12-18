@@ -9,43 +9,73 @@ Boolean methods answer yes/no questions. Prefixes like `is_`, `has_`, `can_` mak
 ## Bad
 
 ```rust
-impl User {
+impl User
+{
     // Unclear: does this check or set?
-    fn active(&self) -> bool { ... }
+    fn active(&self) -> bool
+    {
+        ...
+    }
     
     // Unclear: does this delete or check?
-    fn deleted(&self) -> bool { ... }
+    fn deleted(&self) -> bool
+    {
+        ...
+    }
     
     // Unclear return type
-    fn admin(&self) -> bool { ... }
+    fn admin(&self) -> bool
+    {
+        ...
+    }
 }
 
 // Reading code is confusing
-if user.active() { ... }  // Is this checking or activating?
+if user.active()
+{
+    ...
+}  // Is this checking or activating?
 ```
 
 ## Good
 
 ```rust
-impl User {
+impl User
+{
     // Clear: answers "is the user active?"
-    fn is_active(&self) -> bool { ... }
+    fn is_active(&self) -> bool
+    {
+        ...
+    }
     
     // Clear: answers "is the user deleted?"
-    fn is_deleted(&self) -> bool { ... }
+    fn is_deleted(&self) -> bool
+    {
+        ...
+    }
     
     // Clear: answers "is the user an admin?"
-    fn is_admin(&self) -> bool { ... }
+    fn is_admin(&self) -> bool
+    {
+        ...
+    }
     
     // Clear: answers "does the user have permission X?"
-    fn has_permission(&self, perm: Permission) -> bool { ... }
+    fn has_permission(&self, perm: Permission) -> bool
+    {
+        ...
+    }
     
     // Clear: answers "can the user edit?"
-    fn can_edit(&self) -> bool { ... }
+    fn can_edit(&self) -> bool
+    {
+        ...
+    }
 }
 
 // Reads naturally
-if user.is_active() && user.has_permission(Permission::Write) {
+if user.is_active() && user.has_permission(Permission::Write)
+{
     // ...
 }
 ```
@@ -88,33 +118,49 @@ str.ends_with("baz")
 
 ```rust
 // Prefer positive form with caller negation
-if !user.is_active() { ... }
+if !user.is_active()
+{
+    ...
+}
 
 // Rather than negative method
-if user.is_inactive() { ... }  // Avoid double negatives: !is_inactive()
+if user.is_inactive()
+{
+    ...
+}  // Avoid double negatives: !is_inactive()
 
 // Exception: when negative is the common case
-fn is_empty(&self) -> bool { ... }     // Checking for empty is common
-fn is_not_empty(&self) -> bool { ... } // Rarely needed, use !is_empty()
+fn is_empty(&self) -> bool
+{
+    ...
+}     // Checking for empty is common
+fn is_not_empty(&self) -> bool
+{
+    ...
+} // Rarely needed, use !is_empty()
 ```
 
 ## Boolean Fields
 
 ```rust
-struct Config {
+struct Config
+{
     // Field names can omit prefix
     enabled: bool,
     verbose: bool,
     debug: bool,
 }
 
-impl Config {
+impl Config
+{
     // But methods should have prefix
-    fn is_enabled(&self) -> bool {
+    fn is_enabled(&self) -> bool
+    {
         self.enabled
     }
     
-    fn is_verbose(&self) -> bool {
+    fn is_verbose(&self) -> bool
+    {
         self.verbose
     }
 }

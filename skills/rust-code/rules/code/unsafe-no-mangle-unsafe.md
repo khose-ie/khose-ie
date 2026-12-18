@@ -11,12 +11,14 @@
 ```rust
 // Rust 2021 — bare attributes accepted, no warning about linker UB
 #[no_mangle]
-pub extern "C" fn init() {
+pub extern "C" fn init()
+{
     // ...
 }
 
 #[export_name = "plugin_entry"]
-pub fn plugin_main() {
+pub fn plugin_main()
+{
     // ...
 }
 
@@ -29,12 +31,14 @@ static INIT: extern "C" fn() = init;
 ```rust
 // Rust 2024 — unsafe(...) wrapper makes the risk explicit
 #[unsafe(no_mangle)]
-pub extern "C" fn init() {
+pub extern "C" fn init()
+{
     // ...
 }
 
 #[unsafe(export_name = "plugin_entry")]
-pub fn plugin_main() {
+pub fn plugin_main()
+{
     // ...
 }
 

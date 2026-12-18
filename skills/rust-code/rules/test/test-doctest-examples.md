@@ -14,7 +14,8 @@ Doctests are examples in documentation that are automatically tested. They serve
 /// Example:
 /// let n = parse("42");  // Not tested!
 /// assert_eq!(n, 42);
-pub fn parse(s: &str) -> i32 {
+pub fn parse(s: &str) -> i32
+{
     s.parse().unwrap()
 }
 
@@ -24,7 +25,8 @@ pub fn parse(s: &str) -> i32 {
 /// ```
 /// let sum = add(1, 2, 3);  // Wrong number of args - not caught!
 /// ```
-pub fn add(a: i32, b: i32) -> i32 {
+pub fn add(a: i32, b: i32) -> i32
+{
     a + b
 }
 ```
@@ -42,7 +44,8 @@ pub fn add(a: i32, b: i32) -> i32 {
 /// let n = parse("42");
 /// assert_eq!(n, 42);
 /// ```
-pub fn parse(s: &str) -> i32 {
+pub fn parse(s: &str) -> i32
+{
     s.parse().unwrap()
 }
 
@@ -56,7 +59,8 @@ pub fn parse(s: &str) -> i32 {
 /// let sum = add(1, 2);
 /// assert_eq!(sum, 3);
 /// ```
-pub fn add(a: i32, b: i32) -> i32 {
+pub fn add(a: i32, b: i32) -> i32
+{
     a + b
 }
 ```
@@ -79,7 +83,8 @@ pub fn add(a: i32, b: i32) -> i32 {
 /// assert!(!result.is_empty());
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
-pub fn process_file(path: &Path) -> Result<String, Error> {
+pub fn process_file(path: &Path) -> Result<String, Error>
+{
     std::fs::read_to_string(path).map_err(Error::from)
 }
 ```
@@ -108,7 +113,8 @@ pub fn process_file(path: &Path) -> Result<String, Error> {
 /// 
 /// assert!(Email::parse("not-an-email").is_err());
 /// ```
-pub fn parse(s: &str) -> Result<Email, EmailError> {
+pub fn parse(s: &str) -> Result<Email, EmailError>
+{
     // ...
 }
 ```
@@ -124,7 +130,10 @@ pub fn parse(s: &str) -> Result<Email, EmailError> {
 /// // This compiles but doesn't run (would block forever)
 /// Server::new().run();
 /// ```
-pub fn run(&self) { ... }
+pub fn run(&self)
+{
+    ...
+}
 
 /// Platform-specific example.
 /// 
@@ -145,7 +154,10 @@ pub fn run(&self) { ... }
 /// let a = UniqueHandle::new();
 /// let b = a.clone();  // Error: Clone not implemented
 /// ```
-pub struct UniqueHandle { ... }
+pub struct UniqueHandle
+{
+    ...
+}
 ```
 
 ## Running Doctests

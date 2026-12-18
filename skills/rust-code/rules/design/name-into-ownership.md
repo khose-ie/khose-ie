@@ -9,14 +9,18 @@ The `into_` prefix signals "this method consumes self and returns something else
 ## Bad
 
 ```rust
-impl Wrapper {
+impl Wrapper
+{
     // Misleading: doesn't indicate ownership transfer
-    fn get_inner(self) -> Inner {  
+    fn get_inner(self) -> Inner
+    {
         self.inner
     }
     
     // Misleading: suggests borrowing
-    fn as_inner(self) -> Inner {  // Takes self by value!
+    fn as_inner(self) -> Inner
+    {
+        // Takes self by value!
         self.inner
     }
 }
@@ -25,9 +29,11 @@ impl Wrapper {
 ## Good
 
 ```rust
-impl Wrapper {
+impl Wrapper
+{
     // into_ clearly shows ownership transfer
-    fn into_inner(self) -> Inner {
+    fn into_inner(self) -> Inner
+    {
         self.inner
     }
 }
@@ -66,7 +72,8 @@ for item in vec.into_iter() {  // or just: for item in vec
 
 // Contrast with iter() which borrows
 let vec = vec![1, 2, 3];
-for item in vec.iter() {
+for item in vec.iter()
+{
     // item is &i32
 }
 // vec still usable
@@ -75,11 +82,13 @@ for item in vec.iter() {
 ## IntoIterator Trait
 
 ```rust
-impl IntoIterator for MyCollection {
+impl IntoIterator for MyCollection
+{
     type Item = Element;
     type IntoIter = std::vec::IntoIter<Element>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.elements.into_iter()  // Consumes self
     }
 }
@@ -88,29 +97,35 @@ impl IntoIterator for MyCollection {
 ## Conversion Prefix Summary
 
 ```rust
-struct Buffer {
+struct Buffer
+{
     data: Vec<u8>,
     name: String,
 }
 
-impl Buffer {
+impl Buffer
+{
     // as_ : free borrow, returns reference
-    fn as_slice(&self) -> &[u8] {
+    fn as_slice(&self) -> &[u8]
+    {
         &self.data
     }
     
     // to_ : allocates, creates new value
-    fn to_vec(&self) -> Vec<u8> {
+    fn to_vec(&self) -> Vec<u8>
+    {
         self.data.clone()
     }
     
     // into_ : consumes self, usually cheap
-    fn into_inner(self) -> Vec<u8> {
+    fn into_inner(self) -> Vec<u8>
+    {
         self.data
     }
     
     // into_ : can destructure into parts
-    fn into_parts(self) -> (Vec<u8>, String) {
+    fn into_parts(self) -> (Vec<u8>, String)
+    {
         (self.data, self.name)
     }
 }

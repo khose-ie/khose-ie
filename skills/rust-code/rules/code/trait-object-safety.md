@@ -9,7 +9,8 @@ Only dyn-compatible traits can be used as `dyn Trait`. The Rust Reference define
 ## Bad
 
 ```rust
-trait Transformer {
+trait Transformer
+{
     // Generic method — not dispatchable, makes the whole trait non-object-safe.
     fn transform<T: std::fmt::Debug>(&self, value: T) -> String;
 
@@ -17,11 +18,16 @@ trait Transformer {
 }
 
 struct Shout;
-impl Transformer for Shout {
-    fn transform<T: std::fmt::Debug>(&self, value: T) -> String {
+impl Transformer for Shout
+{
+    fn transform<T: std::fmt::Debug>(&self, value: T) -> String
+    {
         format!("{value:?}").to_uppercase()
     }
-    fn name(&self) -> &str { "shout" }
+    fn name(&self) -> &str
+    {
+        "shout"
+    }
 }
 
 // This fails to compile:
@@ -32,7 +38,8 @@ impl Transformer for Shout {
 ## Good
 
 ```rust
-trait Transformer {
+trait Transformer
+{
     // Core dispatchable method — always in the vtable.
     fn transform_str(&self, value: &str) -> String;
 
@@ -51,32 +58,50 @@ trait Transformer {
 // ----- Implementations -----
 
 struct Shout;
-impl Transformer for Shout {
-    fn transform_str(&self, value: &str) -> String { value.to_uppercase() }
-    fn name(&self) -> &str { "shout" }
+impl Transformer for Shout
+{
+    fn transform_str(&self, value: &str) -> String
+    {
+        value.to_uppercase()
+    }
+    fn name(&self) -> &str
+    {
+        "shout"
+    }
 }
 
 struct Whisper;
-impl Transformer for Whisper {
-    fn transform_str(&self, value: &str) -> String { value.to_lowercase() }
-    fn name(&self) -> &str { "whisper" }
+impl Transformer for Whisper
+{
+    fn transform_str(&self, value: &str) -> String
+    {
+        value.to_lowercase()
+    }
+    fn name(&self) -> &str
+    {
+        "whisper"
+    }
 }
 
 // ----- Object-safe usage -----
 
-fn apply_all(transformers: &[Box<dyn Transformer>], input: &str) {
-    for t in transformers {
+fn apply_all(transformers: &[Box<dyn Transformer>], input: &str)
+{
+    for t in transformers
+    {
         println!("[{}] {}", t.name(), t.transform_str(input));
     }
 }
 
 // ----- Generic (static) usage — can call the `where Self: Sized` method -----
 
-fn apply_generic<T: Transformer>(t: &T, value: i32) -> String {
+fn apply_generic<T: Transformer>(t: &T, value: i32) -> String
+{
     t.transform_debug(value)  // available because T: Sized
 }
 
-fn demo() {
+fn demo()
+{
     let ts: Vec<Box<dyn Transformer>> = vec![
         Box::new(Shout),
         Box::new(Whisper),

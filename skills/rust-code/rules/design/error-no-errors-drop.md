@@ -13,7 +13,8 @@ Empty error handling (`if let Err(_) = ...`, `let _ = result`, `.ok()`) silently
 let _ = write_to_file(data);
 
 // Discards error completely
-if let Err(_) = send_notification() {
+if let Err(_) = send_notification()
+{
     // Nothing - error vanishes
 }
 
@@ -21,13 +22,15 @@ if let Err(_) = send_notification() {
 let value = risky_operation().ok();
 
 // Match with empty arm
-match database.save(record) {
+match database.save(record)
+{
     Ok(_) => println!("saved"),
     Err(_) => {}  // Silent failure
 }
 
 // Ignored in loop
-for item in items {
+for item in items
+{
     let _ = process(item);  // Failures unnoticed
 }
 ```
@@ -36,7 +39,8 @@ for item in items {
 
 ```rust
 // Log the error
-if let Err(e) = write_to_file(data) {
+if let Err(e) = write_to_file(data)
+{
     error!("failed to write file: {}", e);
 }
 
@@ -44,7 +48,8 @@ if let Err(e) = write_to_file(data) {
 send_notification()?;
 
 // Or handle explicitly
-match send_notification() {
+match send_notification()
+{
     Ok(_) => info!("notification sent"),
     Err(e) => warn!("notification failed: {}", e),
 }
@@ -55,7 +60,8 @@ let (successes, failures): (Vec<_>, Vec<_>) = items
     .map(process)
     .partition(Result::is_ok);
 
-if !failures.is_empty() {
+if !failures.is_empty()
+{
     warn!("{} items failed to process", failures.len());
 }
 
@@ -79,11 +85,14 @@ let guard = mutex.lock().unwrap_or_else(|e| e.into_inner());
 ## Pattern: Collect and Report
 
 ```rust
-fn process_batch(items: Vec<Item>) -> BatchResult {
+fn process_batch(items: Vec<Item>) -> BatchResult
+{
     let mut errors = Vec::new();
     
-    for item in items {
-        if let Err(e) = process_item(&item) {
+    for item in items
+    {
+        if let Err(e) = process_item(&item)
+        {
             errors.push((item.id, e));
         }
     }
@@ -100,8 +109,10 @@ fn process_batch(items: Vec<Item>) -> BatchResult {
 
 ```rust
 // Metrics/telemetry can fail without affecting main flow
-fn report_metric(name: &str, value: f64) {
-    if let Err(e) = metrics_client.record(name, value) {
+fn report_metric(name: &str, value: f64)
+{
+    if let Err(e) = metrics_client.record(name, value)
+    {
         // Log but don't propagate - metrics are not critical
         debug!("failed to record metric {}: {}", name, e);
     }

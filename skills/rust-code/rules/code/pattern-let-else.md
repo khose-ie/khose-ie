@@ -9,18 +9,25 @@
 ## Bad
 
 ```rust
-fn process(input: Option<String>) -> Option<u32> {
-    if let Some(s) = input {
-        if let Ok(n) = s.trim().parse::<u32>() {
-            if n > 0 {
+fn process(input: Option<String>) -> Option<u32>
+{
+    if let Some(s) = input
+    {
+        if let Ok(n) = s.trim().parse::<u32>()
+        {
+            if n > 0
+            {
                 return Some(n * 2);
-            } else {
+            } else
+            {
                 return None;
             }
-        } else {
+        } else
+        {
             return None;
         }
-    } else {
+    } else
+    {
         return None;
     }
 }
@@ -29,10 +36,18 @@ fn process(input: Option<String>) -> Option<u32> {
 ## Good
 
 ```rust
-fn process(input: Option<String>) -> Option<u32> {
-    let Some(s) = input else { return None; };
-    let Ok(n) = s.trim().parse::<u32>() else { return None; };
-    if n == 0 {
+fn process(input: Option<String>) -> Option<u32>
+{
+    let Some(s) = input else
+    {
+        return None;
+    };
+    let Ok(n) = s.trim().parse::<u32>() else
+    {
+        return None;
+    };
+    if n == 0
+    {
         return None;
     }
     Some(n * 2)
@@ -48,8 +63,10 @@ The `else` block can use any diverging expression, including macros:
 ```rust
 use anyhow::{bail, Result};
 
-fn get_id(map: &std::collections::HashMap<String, u64>, key: &str) -> Result<u64> {
-    let Some(&id) = map.get(key) else {
+fn get_id(map: &std::collections::HashMap<String, u64>, key: &str) -> Result<u64>
+{
+    let Some(&id) = map.get(key) else
+    {
         bail!("key '{}' not found", key);
     };
     Ok(id)

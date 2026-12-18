@@ -10,31 +10,54 @@ Generic type parameters conventionally use single uppercase letters. This keeps 
 
 ```rust
 // Verbose type parameters
-struct Container<ElementType> {
+struct Container<ElementType>
+{
     items: Vec<ElementType>,
 }
 
-fn process<InputType, OutputType>(input: InputType) -> OutputType { ... }
+fn process<InputType, OutputType>(input: InputType) -> OutputType
+{
+    ...
+}
 
 // Lowercase - looks like lifetime
-struct Wrapper<t> { ... }  // Confusing
+struct Wrapper<t>
+{
+    ...
+}  // Confusing
 ```
 
 ## Good
 
 ```rust
 // Single uppercase letters
-struct Container<T> {
+struct Container<T>
+{
     items: Vec<T>,
 }
 
-fn process<I, O>(input: I) -> O { ... }
+fn process<I, O>(input: I) -> O
+{
+    ...
+}
 
 // Standard conventions
-struct HashMap<K, V> { ... }     // K=Key, V=Value
-enum Result<T, E> { ... }         // T=Type, E=Error
-enum Option<T> { ... }            // T=Type
-struct Ref<'a, T> { ... }        // Lifetime + Type
+struct HashMap<K, V>
+{
+    ...
+}     // K=Key, V=Value
+enum Result<T, E>
+{
+    ...
+}         // T=Type, E=Error
+enum Option<T>
+{
+    ...
+}            // T=Type
+struct Ref<'a, T>
+{
+    ...
+}        // Lifetime + Type
 ```
 
 ## Standard Type Parameter Names
@@ -64,10 +87,16 @@ where
 { ... }
 
 // Or sequential: T, U, V
-fn combine<T, U, V>(a: T, b: U) -> V { ... }
+fn combine<T, U, V>(a: T, b: U) -> V
+{
+    ...
+}
 
 // Descriptive only when many parameters need clarity
-struct Query<Db, Row, Err> { ... }
+struct Query<Db, Row, Err>
+{
+    ...
+}
 ```
 
 ## Trait Bounds

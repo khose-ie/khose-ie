@@ -10,7 +10,8 @@
 
 ```rust
 // Forces callers to have a Vec
-fn sum(numbers: &Vec<i32>) -> i32 {
+fn sum(numbers: &Vec<i32>) -> i32
+{
     numbers.iter().sum()
 }
 
@@ -27,7 +28,8 @@ let slice: &[i32] = &[1, 2, 3];
 
 ```rust
 // Accept slice - works with Vec, arrays, slices
-fn sum(numbers: &[i32]) -> i32 {
+fn sum(numbers: &[i32]) -> i32
+{
     numbers.iter().sum()
 }
 
@@ -43,7 +45,9 @@ sum(numbers.as_slice());      // Explicit slice
 `Vec<T>` implements `Deref<Target = [T]>`, so `&Vec<T>` automatically coerces to `&[T]`:
 
 ```rust
-fn takes_slice(s: &[i32]) { }
+fn takes_slice(s: &[i32])
+{
+}
 
 let vec = vec![1, 2, 3];
 takes_slice(&vec);  // &Vec<i32> -> &[i32] via Deref
@@ -55,15 +59,19 @@ Same applies to `&mut`:
 
 ```rust
 // Bad
-fn double(numbers: &mut Vec<i32>) {
-    for n in numbers.iter_mut() {
+fn double(numbers: &mut Vec<i32>)
+{
+    for n in numbers.iter_mut()
+    {
         *n *= 2;
     }
 }
 
 // Good
-fn double(numbers: &mut [i32]) {
-    for n in numbers.iter_mut() {
+fn double(numbers: &mut [i32])
+{
+    for n in numbers.iter_mut()
+    {
         *n *= 2;
     }
 }
@@ -74,11 +82,13 @@ fn double(numbers: &mut [i32]) {
 Rarely. Only when you need Vec-specific operations:
 
 ```rust
-fn needs_capacity(v: &Vec<i32>) -> usize {
+fn needs_capacity(v: &Vec<i32>) -> usize
+{
     v.capacity()  // Only Vec has capacity
 }
 
-fn might_grow(v: &mut Vec<i32>) {
+fn might_grow(v: &mut Vec<i32>)
+{
     v.push(42);  // Slice can't push
 }
 ```
@@ -87,7 +97,8 @@ fn might_grow(v: &mut Vec<i32>) {
 
 ```rust
 // Accept anything that can be viewed as a slice
-fn process<T: AsRef<[u8]>>(data: T) {
+fn process<T: AsRef<[u8]>>(data: T)
+{
     let bytes: &[u8] = data.as_ref();
     // ...
 }

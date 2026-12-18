@@ -10,7 +10,8 @@ Asserting large structured output — pretty-printed structs, rendered error mes
 
 ```rust
 #[test]
-fn test_render_error() {
+fn test_render_error()
+{
     let err = AppError::NotFound { id: 42 };
     // Fragile: must manually maintain this string forever
     assert_eq!(
@@ -20,7 +21,8 @@ fn test_render_error() {
 }
 
 #[test]
-fn test_config_serialization() {
+fn test_config_serialization()
+{
     let config = Config::default();
     let json = serde_json::to_string_pretty(&config).unwrap();
     // Hard to read, hard to update, easy to get wrong
@@ -40,7 +42,8 @@ use insta::assert_debug_snapshot;
 use insta::assert_json_snapshot;
 
 #[test]
-fn test_render_error() {
+fn test_render_error()
+{
     let err = AppError::NotFound { id: 42 };
     // On first run: creates snapshots/test_render_error.snap
     // On subsequent runs: diffs against the saved snapshot
@@ -48,14 +51,16 @@ fn test_render_error() {
 }
 
 #[test]
-fn test_config_serialization() {
+fn test_config_serialization()
+{
     let config = Config::default();
     // Snapshot stored as pretty-printed JSON for easy review
     assert_json_snapshot!(config);
 }
 
 #[test]
-fn test_cli_output() {
+fn test_cli_output()
+{
     let output = run_cli(&["--help"]);
     // Named snapshot for clarity
     assert_debug_snapshot!("cli_help_output", output);

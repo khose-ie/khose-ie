@@ -10,22 +10,28 @@ Generic errors like `String`, `Box<dyn Error>`, or catch-all enums obscure what 
 
 ```rust
 // Generic string errors - no structure
-fn validate_user(user: &User) -> Result<(), String> {
-    if user.name.is_empty() {
+fn validate_user(user: &User) -> Result<(), String>
+{
+    if user.name.is_empty()
+    {
         return Err("Name is empty".to_string());
     }
-    if user.age > 150 {
+    if user.age > 150
+    {
         return Err("Age is invalid".to_string());
     }
     Ok(())
 }
 
 // Caller can't match on specific errors
-match validate_user(&user) {
+match validate_user(&user)
+{
     Ok(()) => save(user),
-    Err(msg) => {
+    Err(msg) =>
+    {
         // Can only do string comparison - fragile!
-        if msg.contains("Name") {
+        if msg.contains("Name")
+        {
             prompt_for_name()
         }
     }
@@ -38,12 +44,16 @@ match validate_user(&user) {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-pub enum ValidationError {
+pub enum ValidationError
+{
     #[error("name cannot be empty")]
     EmptyName,
     
     #[error("name exceeds maximum length of {max} characters")]
-    NameTooLong { max: usize, actual: usize },
+    NameTooLong
+    {
+        max: usize, actual: usize
+    },
     
     #[error("invalid age {0}: must be between 0 and 150")]
     InvalidAge(u8),
@@ -52,24 +62,29 @@ pub enum ValidationError {
     InvalidEmail(String),
 }
 
-fn validate_user(user: &User) -> Result<(), ValidationError> {
-    if user.name.is_empty() {
+fn validate_user(user: &User) -> Result<(), ValidationError>
+{
+    if user.name.is_empty()
+    {
         return Err(ValidationError::EmptyName);
     }
-    if user.name.len() > 100 {
+    if user.name.len() > 100
+    {
         return Err(ValidationError::NameTooLong { 
             max: 100, 
             actual: user.name.len() 
         });
     }
-    if user.age > 150 {
+    if user.age > 150
+    {
         return Err(ValidationError::InvalidAge(user.age));
     }
     Ok(())
 }
 
 // Caller can match specifically
-match validate_user(&user) {
+match validate_user(&user)
+{
     Ok(()) => save(user),
     Err(ValidationError::EmptyName) => prompt_for_name(),
     Err(ValidationError::InvalidAge(age)) => {
@@ -84,36 +99,55 @@ match validate_user(&user) {
 ```rust
 // 1. Group related errors in domain-specific enums
 #[derive(Error, Debug)]
-pub enum AuthError {
+pub enum AuthError
+{
     #[error("invalid credentials")]
     InvalidCredentials,
     #[error("account locked after {attempts} failed attempts")]
-    AccountLocked { attempts: u32 },
+    AccountLocked
+    {
+        attempts: u32
+    },
     #[error("token expired")]
     TokenExpired,
 }
 
 #[derive(Error, Debug)]
-pub enum PaymentError {
+pub enum PaymentError
+{
     #[error("insufficient funds: need {required}, have {available}")]
-    InsufficientFunds { required: Decimal, available: Decimal },
+    InsufficientFunds
+    {
+        required: Decimal, available: Decimal
+    },
     #[error("card declined: {reason}")]
-    CardDeclined { reason: String },
+    CardDeclined
+    {
+        reason: String
+    },
 }
 
 // 2. Include relevant data for error handling/display
 #[derive(Error, Debug)]
-pub enum FileError {
+pub enum FileError
+{
     #[error("file not found: {path}")]
-    NotFound { path: PathBuf },
+    NotFound
+    {
+        path: PathBuf
+    },
     #[error("permission denied for {path}")]
-    PermissionDenied { path: PathBuf },
+    PermissionDenied
+    {
+        path: PathBuf
+    },
 }
 
 // 3. Consider #[non_exhaustive] for public APIs
 #[derive(Error, Debug)]
 #[non_exhaustive]  // Allows adding variants without breaking changes
-pub enum ApiError {
+pub enum ApiError
+{
     #[error("rate limited")]
     RateLimited,
     #[error("not found")]
@@ -137,7 +171,8 @@ For single error types with rich context:
 ```rust
 #[derive(Error, Debug)]
 #[error("query failed for table '{table}' with filter '{filter}'")]
-pub struct QueryError {
+pub struct QueryError
+{
     pub table: String,
     pub filter: String,
     #[source]

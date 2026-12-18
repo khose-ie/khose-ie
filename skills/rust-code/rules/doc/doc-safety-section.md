@@ -12,13 +12,15 @@ This is not optional—it's a requirement for sound unsafe code.
 
 ```rust
 /// Reads a value from a raw pointer.
-pub unsafe fn read_ptr<T>(ptr: *const T) -> T {
+pub unsafe fn read_ptr<T>(ptr: *const T) -> T
+{
     // What guarantees must the caller provide? Unknown!
     ptr.read()
 }
 
 /// Creates a string from raw parts.
-pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String {
+pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String
+{
     String::from_raw_parts(ptr, len, cap)
 }
 ```
@@ -35,7 +37,8 @@ pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String {
 /// - `ptr` is properly aligned for type `T`
 /// - `ptr` points to a properly initialized value of type `T`
 /// - The memory referenced by `ptr` is not mutated during this call
-pub unsafe fn read_ptr<T>(ptr: *const T) -> T {
+pub unsafe fn read_ptr<T>(ptr: *const T) -> T
+{
     ptr.read()
 }
 
@@ -52,7 +55,8 @@ pub unsafe fn read_ptr<T>(ptr: *const T) -> T {
 ///
 /// Violating these requirements leads to undefined behavior including
 /// memory corruption, use-after-free, or invalid UTF-8 in strings.
-pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String {
+pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String
+{
     String::from_raw_parts(ptr, len, cap)
 }
 ```
@@ -78,14 +82,17 @@ pub unsafe fn string_from_raw(ptr: *mut u8, len: usize, cap: usize) -> String {
 /// - All bit patterns of zeros represent a valid value of this type
 /// - The type has no padding bytes that could leak data
 /// - The type contains no references or pointers
-pub unsafe trait Zeroable {
+pub unsafe trait Zeroable
+{
     fn zeroed() -> Self;
 }
 
 // SAFETY: u32 is a primitive integer type where all zero bits
 // represent a valid value (0).
-unsafe impl Zeroable for u32 {
-    fn zeroed() -> Self {
+unsafe impl Zeroable for u32
+{
+    fn zeroed() -> Self
+    {
         0
     }
 }
@@ -99,12 +106,15 @@ When a safe function contains unsafe blocks, document the invariants:
 /// Returns a reference to the element at the given index.
 ///
 /// Returns `None` if the index is out of bounds.
-pub fn get(&self, index: usize) -> Option<&T> {
-    if index < self.len {
+pub fn get(&self, index: usize) -> Option<&T>
+{
+    if index < self.len
+    {
         // SAFETY: We just verified that index < len, so this
         // access is within bounds.
         Some(unsafe { self.data.get_unchecked(index) })
-    } else {
+    } else
+    {
         None
     }
 }

@@ -31,14 +31,20 @@ For strict enforcement:
 ```rust
 #![warn(missing_docs)]
 
-pub struct User {  // WARN: missing documentation for a struct
+pub struct User
+{
+    // WARN: missing documentation for a struct
     pub name: String,  // WARN: missing documentation for a field
     pub age: u32,      // WARN: missing documentation for a field
 }
 
-pub fn process() { }  // WARN: missing documentation for a function
+pub fn process()
+{
+}  // WARN: missing documentation for a function
 
-pub trait Handler {  // WARN: missing documentation for a trait
+pub trait Handler
+{
+    // WARN: missing documentation for a trait
     fn handle(&self);  // WARN: missing documentation for a method
 }
 ```
@@ -51,7 +57,8 @@ pub trait Handler {  // WARN: missing documentation for a trait
 //! User management module.
 
 /// Represents a registered user in the system.
-pub struct User {
+pub struct User
+{
     /// The user's display name.
     pub name: String,
     /// The user's age in years.
@@ -65,10 +72,13 @@ pub struct User {
 /// ```
 /// process();
 /// ```
-pub fn process() { }
+pub fn process()
+{
+}
 
 /// Handler trait for request processing.
-pub trait Handler {
+pub trait Handler
+{
     /// Handle an incoming request.
     fn handle(&self);
 }
@@ -81,9 +91,13 @@ pub trait Handler {
 ```rust
 #![warn(missing_docs)]
 
-struct Internal { }  // No warning - private
+struct Internal
+{
+}  // No warning - private
 
-pub struct Public { }  // WARN - public, needs docs
+pub struct Public
+{
+}  // WARN - public, needs docs
 ```
 
 ## Allow for Specific Items
@@ -92,14 +106,20 @@ pub struct Public { }  // WARN - public, needs docs
 #![warn(missing_docs)]
 
 /// Documented module.
-pub mod api {
+pub mod api
+{
     /// Documented struct.
-    pub struct Config { }
+    pub struct Config
+    {
+    }
     
     #[allow(missing_docs)]
-    pub mod internal {
+    pub mod internal
+    {
         // Internal API, docs not required
-        pub struct Helper { }
+        pub struct Helper
+        {
+        }
     }
 }
 ```

@@ -13,10 +13,12 @@ use proc_macro::TokenStream;
 use syn::{parse_macro_input, Data, DeriveInput};
 
 #[proc_macro_derive(MyTrait)]
-pub fn derive_my_trait(input: TokenStream) -> TokenStream {
+pub fn derive_my_trait(input: TokenStream) -> TokenStream
+{
     let input = parse_macro_input!(input as DeriveInput);
 
-    let fields = match input.data {
+    let fields = match input.data
+    {
         Data::Struct(ref s) => &s.fields,
         _ => panic!("MyTrait can only be derived on structs"), // WRONG
     };
@@ -27,7 +29,9 @@ pub fn derive_my_trait(input: TokenStream) -> TokenStream {
     let name = first.ident.as_ref().unwrap();
 
     quote::quote! {
-        impl MyTrait for #name {}
+        impl MyTrait for #name
+        {
+        }
     }
     .into()
 }
@@ -52,22 +56,27 @@ use quote::quote;
 use syn::{parse_macro_input, spanned::Spanned, Data, DeriveInput, Error};
 
 #[proc_macro_derive(MyTrait)]
-pub fn derive_my_trait(input: TokenStream) -> TokenStream {
+pub fn derive_my_trait(input: TokenStream) -> TokenStream
+{
     derive_my_trait_inner(input).unwrap_or_else(|e| e.to_compile_error().into())
 }
 
-fn derive_my_trait_inner(input: TokenStream) -> Result<TokenStream, Error> {
+fn derive_my_trait_inner(input: TokenStream) -> Result<TokenStream, Error>
+{
     let input = parse_macro_input!(input as DeriveInput);
 
-    let fields = match &input.data {
+    let fields = match &input.data
+    {
         Data::Struct(s) => &s.fields,
-        Data::Enum(e) => {
+        Data::Enum(e) =>
+        {
             return Err(Error::new_spanned(
                 &input.ident,
                 "MyTrait can only be derived on structs, not enums",
             ));
         }
-        Data::Union(u) => {
+        Data::Union(u) =>
+        {
             return Err(Error::new_spanned(
                 &input.ident,
                 "MyTrait can only be derived on structs, not unions",
@@ -86,7 +95,8 @@ fn derive_my_trait_inner(input: TokenStream) -> Result<TokenStream, Error> {
 
     let struct_name = &input.ident;
     Ok(quote! {
-        impl MyTrait for #struct_name {
+        impl MyTrait for #struct_name
+        {
             fn first_field_name() -> &'static str {
                 stringify!(#field_name)
             }

@@ -10,20 +10,24 @@
 
 ```rust
 #[derive(Debug)]
-struct ParseError {
+struct ParseError
+{
     input: String,
     line: u32,
 }
 
 // Mistake 1: using Debug output in a user-facing message
-fn report_error(e: &ParseError) {
+fn report_error(e: &ParseError)
+{
     eprintln!("failed: {:?}", e); // leaks internal field names
 }
 
 // Mistake 2: implementing Display by calling debug
 use std::fmt;
-impl fmt::Display for ParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl fmt::Display for ParseError
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         write!(f, "{:?}", self) // wrong — duplicates Debug
     }
 }
@@ -35,21 +39,27 @@ impl fmt::Display for ParseError {
 use std::fmt;
 
 #[derive(Debug)] // derive Debug for free diagnostic output
-struct ParseError {
+struct ParseError
+{
     input: String,
     line: u32,
 }
 
 // Hand-write Display for a clean, human-readable message
-impl fmt::Display for ParseError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl fmt::Display for ParseError
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         write!(f, "parse error on line {}: {:?}", self.line, self.input)
     }
 }
 
-impl std::error::Error for ParseError {}
+impl std::error::Error for ParseError
+{
+}
 
-fn main() {
+fn main()
+{
     let e = ParseError { input: "foo bar".into(), line: 42 };
 
     // User-facing: clean sentence

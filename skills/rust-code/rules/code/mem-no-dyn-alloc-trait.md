@@ -10,17 +10,20 @@
 
 ```rust
 // Unnecessary type erasure
-fn get_iterator() -> Box<dyn Iterator<Item = i32>> {
+fn get_iterator() -> Box<dyn Iterator<Item = i32>>
+{
     Box::new((0..10).map(|x| x * 2))
 }
 
 // Boxing for no reason
-fn make_handler() -> Box<dyn Fn(i32) -> i32> {
+fn make_handler() -> Box<dyn Fn(i32) -> i32>
+{
     Box::new(|x| x + 1)
 }
 
 // Vec of boxed trait objects when one type would do
-fn get_validators() -> Vec<Box<dyn Validator>> {
+fn get_validators() -> Vec<Box<dyn Validator>>
+{
     vec![
         Box::new(LengthValidator),
         Box::new(RegexValidator),
@@ -32,17 +35,20 @@ fn get_validators() -> Vec<Box<dyn Validator>> {
 
 ```rust
 // impl Trait - zero overhead, inlined
-fn get_iterator() -> impl Iterator<Item = i32> {
+fn get_iterator() -> impl Iterator<Item = i32>
+{
     (0..10).map(|x| x * 2)
 }
 
 // impl Fn - no boxing
-fn make_handler() -> impl Fn(i32) -> i32 {
+fn make_handler() -> impl Fn(i32) -> i32
+{
     |x| x + 1
 }
 
 // When mixed types are genuinely needed, Box is OK
-fn get_validators() -> Vec<Box<dyn Validator>> {
+fn get_validators() -> Vec<Box<dyn Validator>>
+{
     // Actually different types at runtime - Box is appropriate
     config.validators.iter()
         .map(|v| v.create_validator())
@@ -63,21 +69,25 @@ let handlers: Vec<Box<dyn Handler>> = vec![
 ];
 
 // Type cannot be known at compile time
-fn create_from_config(config: &Config) -> Box<dyn Database> {
-    match config.db_type {
+fn create_from_config(config: &Config) -> Box<dyn Database>
+{
+    match config.db_type
+    {
         DbType::Postgres => Box::new(PostgresDb::new()),
         DbType::Sqlite => Box::new(SqliteDb::new()),
     }
 }
 
 // Recursive types
-struct Node {
+struct Node
+{
     value: i32,
     children: Vec<Box<dyn NodeTrait>>,
 }
 
 // Breaking cycles in complex ownership
-struct EventLoop {
+struct EventLoop
+{
     handlers: Vec<Box<dyn EventHandler>>,
 }
 ```
@@ -94,13 +104,18 @@ struct EventLoop {
 
 ```rust
 // Return position - caller doesn't need to know concrete type
-fn process() -> impl Future<Output = Result> { }
+fn process() -> impl Future<Output = Result>
+{
+}
 
 // Argument position - like generics but simpler
-fn handle(handler: impl Handler) { }
+fn handle(handler: impl Handler)
+{
+}
 
 // Return-position impl Trait in traits (RPITIT) is stable since Rust 1.75
-trait Processor {
+trait Processor
+{
     // Use impl Trait when callers don't need to name the return type:
     fn process(&self) -> impl Display;  // stable, idiomatic (Rust 1.75+)
 
@@ -114,15 +129,28 @@ trait Processor {
 
 ```rust
 // Instead of Box<dyn Shape>
-enum Shape {
-    Circle { radius: f64 },
-    Rectangle { width: f64, height: f64 },
-    Triangle { base: f64, height: f64 },
+enum Shape
+{
+    Circle
+    {
+        radius: f64
+    },
+    Rectangle
+    {
+        width: f64, height: f64
+    },
+    Triangle
+    {
+        base: f64, height: f64
+    },
 }
 
-impl Shape {
-    fn area(&self) -> f64 {
-        match self {
+impl Shape
+{
+    fn area(&self) -> f64
+    {
+        match self
+        {
             Shape::Circle { radius } => PI * radius * radius,
             Shape::Rectangle { width, height } => width * height,
             Shape::Triangle { base, height } => 0.5 * base * height,

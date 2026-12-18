@@ -17,24 +17,30 @@ Consistent naming helps users understand API cost. `as_` prefix signals a free (
 ## Examples
 
 ```rust
-impl MyString {
+impl MyString
+{
     // as_ - free reference conversion
-    pub fn as_str(&self) -> &str {
+    pub fn as_str(&self) -> &str
+    {
         &self.inner
     }
     
-    pub fn as_bytes(&self) -> &[u8] {
+    pub fn as_bytes(&self) -> &[u8]
+    {
         self.inner.as_bytes()
     }
 }
 
-impl Wrapper<T> {
+impl Wrapper<T>
+{
     // as_ - returns reference to inner
-    pub fn as_inner(&self) -> &T {
+    pub fn as_inner(&self) -> &T
+    {
         &self.inner
     }
     
-    pub fn as_inner_mut(&mut self) -> &mut T {
+    pub fn as_inner_mut(&mut self) -> &mut T
+    {
         &mut self.inner
     }
 }
@@ -64,14 +70,17 @@ let os_str: &OsStr = os.as_os_str(); // Free, returns &OsStr
 ## Bad
 
 ```rust
-impl MyType {
+impl MyType
+{
     // BAD: as_ but allocates
-    pub fn as_string(&self) -> String {
+    pub fn as_string(&self) -> String
+    {
         format!("{}", self.value)  // Allocates! Should be to_string()
     }
     
     // BAD: as_ but expensive
-    pub fn as_processed(&self) -> &ProcessedData {
+    pub fn as_processed(&self) -> &ProcessedData
+    {
         // Actually does expensive computation
     }
 }
@@ -80,19 +89,23 @@ impl MyType {
 ## Good
 
 ```rust
-impl MyType {
+impl MyType
+{
     // GOOD: Free reference
-    pub fn as_str(&self) -> &str {
+    pub fn as_str(&self) -> &str
+    {
         &self.inner
     }
     
     // GOOD: to_ signals allocation
-    pub fn to_string(&self) -> String {
+    pub fn to_string(&self) -> String
+    {
         format!("{}", self.value)
     }
     
     // GOOD: into_ signals ownership transfer
-    pub fn into_inner(self) -> Inner {
+    pub fn into_inner(self) -> Inner
+    {
         self.inner
     }
 }

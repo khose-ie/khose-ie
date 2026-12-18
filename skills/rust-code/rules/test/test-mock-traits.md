@@ -9,12 +9,15 @@ Concrete dependencies make testing hard—you can't easily test error paths, tim
 ## Bad
 
 ```rust
-struct UserService {
+struct UserService
+{
     db: PostgresConnection,  // Concrete type - hard to test
 }
 
-impl UserService {
-    async fn get_user(&self, id: u64) -> Result<User, Error> {
+impl UserService
+{
+    async fn get_user(&self, id: u64) -> Result<User, Error>
+    {
         // Directly calls Postgres - needs real database to test
         self.db.query("SELECT * FROM users WHERE id = $1", &[&id]).await
     }
@@ -22,7 +25,8 @@ impl UserService {
 
 // Test requires real Postgres instance
 #[tokio::test]
-async fn test_get_user() {
+async fn test_get_user()
+{
     let db = PostgresConnection::connect("postgres://...").await?;
     let service = UserService { db };
     // Slow, flaky, can't test error paths
@@ -34,19 +38,23 @@ async fn test_get_user() {
 ```rust
 // Define trait for dependency
 #[async_trait]
-trait UserRepository: Send + Sync {
+trait UserRepository: Send + Sync
+{
     async fn find_by_id(&self, id: u64) -> Result<Option<User>, DbError>;
     async fn save(&self, user: &User) -> Result<(), DbError>;
 }
 
 // Production implementation
-struct PostgresUserRepo {
+struct PostgresUserRepo
+{
     pool: PgPool,
 }
 
 #[async_trait]
-impl UserRepository for PostgresUserRepo {
-    async fn find_by_id(&self, id: u64) -> Result<Option<User>, DbError> {
+impl UserRepository for PostgresUserRepo
+{
+    async fn find_by_id(&self, id: u64) -> Result<Option<User>, DbError>
+    {
         sqlx::query_as("SELECT * FROM users WHERE id = $1")
             .bind(id)
             .fetch_optional(&self.pool)
@@ -56,12 +64,15 @@ impl UserRepository for PostgresUserRepo {
 }
 
 // Service depends on trait, not concrete type
-struct UserService<R: UserRepository> {
+struct UserService<R: UserRepository>
+{
     repo: R,
 }
 
-impl<R: UserRepository> UserService<R> {
-    async fn get_user(&self, id: u64) -> Result<User, Error> {
+impl<R: UserRepository> UserService<R>
+{
+    async fn get_user(&self, id: u64) -> Result<User, Error>
+    {
         self.repo.find_by_id(id).await?
             .ok_or(Error::NotFound)
     }
@@ -69,21 +80,26 @@ impl<R: UserRepository> UserService<R> {
 
 // Test with mock
 #[cfg(test)]
-mod tests {
-    struct MockUserRepo {
+mod tests
+{
+    struct MockUserRepo
+    {
         users: HashMap<u64, User>,
     }
     
     #[async_trait]
-    impl UserRepository for MockUserRepo {
-        async fn find_by_id(&self, id: u64) -> Result<Option<User>, DbError> {
+    impl UserRepository for MockUserRepo
+    {
+        async fn find_by_id(&self, id: u64) -> Result<Option<User>, DbError>
+        {
             Ok(self.users.get(&id).cloned())
         }
         // ...
     }
     
     #[tokio::test]
-    async fn test_get_user_found() {
+    async fn test_get_user_found()
+    {
         let mut mock = MockUserRepo { users: HashMap::new() };
         mock.users.insert(1, User { id: 1, name: "Alice".into() });
         
@@ -94,7 +110,8 @@ mod tests {
     }
     
     #[tokio::test]
-    async fn test_get_user_not_found() {
+    async fn test_get_user_not_found()
+    {
         let mock = MockUserRepo { users: HashMap::new() };
         let service = UserService { repo: mock };
         
@@ -112,12 +129,14 @@ use mockall::predicate::*;
 
 #[automock]
 #[async_trait]
-trait Database: Send + Sync {
+trait Database: Send + Sync
+{
     async fn query(&self, sql: &str) -> Result<Vec<Row>, Error>;
 }
 
 #[tokio::test]
-async fn test_with_mockall() {
+async fn test_with_mockall()
+{
     let mut mock = MockDatabase::new();
     
     mock.expect_query()
@@ -134,21 +153,25 @@ async fn test_with_mockall() {
 
 ```rust
 #[async_trait]
-trait HttpClient: Send + Sync {
+trait HttpClient: Send + Sync
+{
     async fn get(&self, url: &str) -> Result<Response, HttpError>;
 }
 
 struct FailingClient;
 
 #[async_trait]
-impl HttpClient for FailingClient {
-    async fn get(&self, _url: &str) -> Result<Response, HttpError> {
+impl HttpClient for FailingClient
+{
+    async fn get(&self, _url: &str) -> Result<Response, HttpError>
+    {
         Err(HttpError::Timeout)  // Always fails
     }
 }
 
 #[tokio::test]
-async fn test_handles_timeout() {
+async fn test_handles_timeout()
+{
     let client = FailingClient;
     let service = ApiService { client };
     
@@ -161,12 +184,15 @@ async fn test_handles_timeout() {
 
 ```rust
 // When you don't want generics everywhere
-struct UserService {
+struct UserService
+{
     repo: Box<dyn UserRepository>,
 }
 
-impl UserService {
-    fn new(repo: impl UserRepository + 'static) -> Self {
+impl UserService
+{
+    fn new(repo: impl UserRepository + 'static) -> Self
+    {
         Self { repo: Box::new(repo) }
     }
 }

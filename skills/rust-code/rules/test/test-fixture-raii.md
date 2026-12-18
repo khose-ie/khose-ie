@@ -10,7 +10,8 @@ Tests often need setup and teardown—creating temp files, starting servers, set
 
 ```rust
 #[test]
-fn test_with_temp_file() {
+fn test_with_temp_file()
+{
     let path = "/tmp/test_file.txt";
     std::fs::write(path, "test data").unwrap();
     
@@ -21,7 +22,8 @@ fn test_with_temp_file() {
 }
 
 #[test]
-fn test_with_env_var() {
+fn test_with_env_var()
+{
     std::env::set_var("MY_VAR", "test_value");
     
     let result = read_config();
@@ -37,7 +39,8 @@ fn test_with_env_var() {
 use tempfile::NamedTempFile;
 
 #[test]
-fn test_with_temp_file() {
+fn test_with_temp_file()
+{
     // Arrange - file deleted automatically when `file` drops
     let file = NamedTempFile::new().unwrap();
     std::fs::write(file.path(), "test data").unwrap();
@@ -50,13 +53,16 @@ fn test_with_temp_file() {
 }
 
 // Custom RAII guard for environment variables
-struct EnvGuard {
+struct EnvGuard
+{
     key: String,
     original: Option<String>,
 }
 
-impl EnvGuard {
-    fn set(key: &str, value: &str) -> Self {
+impl EnvGuard
+{
+    fn set(key: &str, value: &str) -> Self
+    {
         let original = std::env::var(key).ok();
         // SAFETY: env::set_var is unsafe since the 2024 edition (env writes are
         // not thread-safe); env-touching tests should run single-threaded.
@@ -68,10 +74,13 @@ impl EnvGuard {
     }
 }
 
-impl Drop for EnvGuard {
-    fn drop(&mut self) {
+impl Drop for EnvGuard
+{
+    fn drop(&mut self)
+    {
         // SAFETY: see EnvGuard::set — restored on the same single-threaded test
-        match &self.original {
+        match &self.original
+        {
             Some(v) => unsafe { std::env::set_var(&self.key, v) },
             None => unsafe { std::env::remove_var(&self.key) },
         }
@@ -79,7 +88,8 @@ impl Drop for EnvGuard {
 }
 
 #[test]
-fn test_with_env_var() {
+fn test_with_env_var()
+{
     let _guard = EnvGuard::set("MY_VAR", "test_value");
     
     let result = read_config();
@@ -95,7 +105,8 @@ fn test_with_env_var() {
 use tempfile::TempDir;
 
 #[test]
-fn test_with_temp_dir() {
+fn test_with_temp_dir()
+{
     let dir = TempDir::new().unwrap();
     let file_path = dir.path().join("test.txt");
     std::fs::write(&file_path, "data").unwrap();
@@ -104,25 +115,31 @@ fn test_with_temp_dir() {
 }
 
 // Server guard
-struct TestServer {
+struct TestServer
+{
     handle: std::thread::JoinHandle<()>,
     shutdown: std::sync::mpsc::Sender<()>,
 }
 
-impl Drop for TestServer {
-    fn drop(&mut self) {
+impl Drop for TestServer
+{
+    fn drop(&mut self)
+    {
         let _ = self.shutdown.send(());
         // Wait for server to stop
     }
 }
 
 // Database transaction rollback
-struct TestTransaction<'a> {
+struct TestTransaction<'a>
+{
     conn: &'a mut Connection,
 }
 
-impl Drop for TestTransaction<'_> {
-    fn drop(&mut self) {
+impl Drop for TestTransaction<'_>
+{
+    fn drop(&mut self)
+    {
         self.conn.execute("ROLLBACK").unwrap();
     }
 }
@@ -134,7 +151,8 @@ impl Drop for TestTransaction<'_> {
 use scopeguard::defer;
 
 #[test]
-fn test_with_defer() {
+fn test_with_defer()
+{
     let path = "/tmp/test_file.txt";
     std::fs::write(path, "data").unwrap();
     

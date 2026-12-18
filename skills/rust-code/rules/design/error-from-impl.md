@@ -10,13 +10,15 @@ The `?` operator automatically converts errors using `From` trait. By implementi
 
 ```rust
 #[derive(Debug)]
-enum AppError {
+enum AppError
+{
     Io(std::io::Error),
     Parse(serde_json::Error),
     Database(diesel::result::Error),
 }
 
-fn load_config(path: &str) -> Result<Config, AppError> {
+fn load_config(path: &str) -> Result<Config, AppError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(|e| AppError::Io(e))?;  // Manual conversion everywhere
     
@@ -34,32 +36,40 @@ fn load_config(path: &str) -> Result<Config, AppError> {
 
 ```rust
 #[derive(Debug)]
-enum AppError {
+enum AppError
+{
     Io(std::io::Error),
     Parse(serde_json::Error),
     Database(diesel::result::Error),
 }
 
 // Implement From for each source error type
-impl From<std::io::Error> for AppError {
-    fn from(err: std::io::Error) -> Self {
+impl From<std::io::Error> for AppError
+{
+    fn from(err: std::io::Error) -> Self
+    {
         AppError::Io(err)
     }
 }
 
-impl From<serde_json::Error> for AppError {
-    fn from(err: serde_json::Error) -> Self {
+impl From<serde_json::Error> for AppError
+{
+    fn from(err: serde_json::Error) -> Self
+    {
         AppError::Parse(err)
     }
 }
 
-impl From<diesel::result::Error> for AppError {
-    fn from(err: diesel::result::Error) -> Self {
+impl From<diesel::result::Error> for AppError
+{
+    fn from(err: diesel::result::Error) -> Self
+    {
         AppError::Database(err)
     }
 }
 
-fn load_config(path: &str) -> Result<Config, AppError> {
+fn load_config(path: &str) -> Result<Config, AppError>
+{
     let content = std::fs::read_to_string(path)?;  // Auto-converts
     let config: Config = serde_json::from_str(&content)?;  // Clean!
     save_to_db(&config)?;
@@ -73,7 +83,8 @@ fn load_config(path: &str) -> Result<Config, AppError> {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum AppError {
+enum AppError
+{
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),  // Auto-generates From impl
     
@@ -85,7 +96,8 @@ enum AppError {
 }
 
 // Now ? just works
-fn load_config(path: &str) -> Result<Config, AppError> {
+fn load_config(path: &str) -> Result<Config, AppError>
+{
     let content = std::fs::read_to_string(path)?;
     let config: Config = serde_json::from_str(&content)?;
     save_to_db(&config)?;
@@ -99,9 +111,11 @@ Sometimes you need to add context during conversion:
 
 ```rust
 #[derive(Error, Debug)]
-enum ConfigError {
+enum ConfigError
+{
     #[error("Failed to read config from '{path}': {source}")]
-    ReadFailed {
+    ReadFailed
+    {
         path: String,
         #[source]
         source: std::io::Error,
@@ -109,7 +123,8 @@ enum ConfigError {
 }
 
 // Can't use #[from] when you need extra context
-fn load_config(path: &str) -> Result<Config, ConfigError> {
+fn load_config(path: &str) -> Result<Config, ConfigError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(|source| ConfigError::ReadFailed {
             path: path.to_string(),
@@ -121,7 +136,8 @@ fn load_config(path: &str) -> Result<Config, ConfigError> {
 // Or use anyhow for ad-hoc context
 use anyhow::{Context, Result};
 
-fn load_config(path: &str) -> Result<Config> {
+fn load_config(path: &str) -> Result<Config>
+{
     let content = std::fs::read_to_string(path)
         .with_context(|| format!("Failed to read config from '{}'", path))?;
     // ...
@@ -134,15 +150,23 @@ Be careful with blanket implementations:
 
 ```rust
 // ❌ Too broad - conflicts with other From impls
-impl<E: std::error::Error> From<E> for AppError {
-    fn from(err: E) -> Self {
+impl<E: std::error::Error> From<E> for AppError
+{
+    fn from(err: E) -> Self
+    {
         AppError::Other(err.to_string())
     }
 }
 
 // ✅ Specific implementations
-impl From<std::io::Error> for AppError { ... }
-impl From<ParseIntError> for AppError { ... }
+impl From<std::io::Error> for AppError
+{
+    ...
+}
+impl From<ParseIntError> for AppError
+{
+    ...
+}
 ```
 
 ## See Also

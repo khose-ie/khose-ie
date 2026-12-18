@@ -11,18 +11,22 @@ Tokio's default multi-threaded runtime isn't always optimal. CPU-bound work need
 ```rust
 // Default runtime for everything - not optimal
 #[tokio::main]
-async fn main() {
+async fn main()
+{
     // CPU-heavy work on async executor starves IO tasks
-    for data in datasets {
+    for data in datasets
+    {
         let result = heavy_computation(data).await;
     }
 }
 
 // Single-threaded when multi-threaded is needed
 #[tokio::main(flavor = "current_thread")]
-async fn main() {
+async fn main()
+{
     // Can't utilize multiple cores for concurrent tasks
-    for _ in 0..1000 {
+    for _ in 0..1000
+    {
         tokio::spawn(async { /* IO work */ });
     }
 }
@@ -33,7 +37,8 @@ async fn main() {
 ```rust
 // Multi-threaded for concurrent IO (default)
 #[tokio::main]
-async fn main() {
+async fn main()
+{
     // Good for many concurrent network connections
     let handles: Vec<_> = urls.iter()
         .map(|url| tokio::spawn(fetch(url.clone())))
@@ -44,7 +49,8 @@ async fn main() {
 
 // Current-thread for single-threaded scenarios
 #[tokio::main(flavor = "current_thread")]
-async fn main() {
+async fn main()
+{
     // Good for single-connection clients, simpler debugging
     let client = Client::new();
     client.run().await;
@@ -52,12 +58,14 @@ async fn main() {
 
 // Custom configuration
 #[tokio::main(worker_threads = 4)]
-async fn main() {
+async fn main()
+{
     // Limit to 4 worker threads
 }
 
 // Or manual setup for more control
-fn main() {
+fn main()
+{
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(4)
         .enable_all()
@@ -106,13 +114,16 @@ let cpu_runtime = Builder::new_multi_thread()
 
 ```rust
 // Separate runtimes for different workloads
-struct App {
+struct App
+{
     io_runtime: Runtime,
     cpu_runtime: Runtime,
 }
 
-impl App {
-    fn new() -> Self {
+impl App
+{
+    fn new() -> Self
+    {
         Self {
             io_runtime: Builder::new_multi_thread()
                 .worker_threads(8)
@@ -146,13 +157,15 @@ impl App {
 ```rust
 // Single test runtime
 #[tokio::test]
-async fn test_single() {
+async fn test_single()
+{
     assert!(true);
 }
 
 // Multi-threaded test
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn test_concurrent() {
+async fn test_concurrent()
+{
     let (tx, rx) = tokio::sync::oneshot::channel();
     tokio::spawn(async move { tx.send(42).unwrap() });
     assert_eq!(rx.await.unwrap(), 42);
@@ -160,7 +173,8 @@ async fn test_concurrent() {
 
 // Custom runtime in test
 #[test]
-fn test_with_custom_runtime() {
+fn test_with_custom_runtime()
+{
     let rt = Builder::new_current_thread().build().unwrap();
     rt.block_on(async {
         // test code

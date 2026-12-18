@@ -12,12 +12,14 @@ If a function can panic, document exactly when.
 
 ```rust
 /// Returns the element at the given index.
-pub fn get(index: usize) -> &T {
+pub fn get(index: usize) -> &T
+{
     &self.data[index]  // Panics if out of bounds - not documented!
 }
 
 /// Divides two numbers.
-pub fn divide(a: i32, b: i32) -> i32 {
+pub fn divide(a: i32, b: i32) -> i32
+{
     a / b  // Panics on division by zero - not documented!
 }
 ```
@@ -37,7 +39,8 @@ pub fn divide(a: i32, b: i32) -> i32 {
 /// let v = vec![1, 2, 3];
 /// assert_eq!(v.get(1), &2);
 /// ```
-pub fn get(&self, index: usize) -> &T {
+pub fn get(&self, index: usize) -> &T
+{
     &self.data[index]
 }
 
@@ -48,12 +51,14 @@ pub fn get(&self, index: usize) -> &T {
 /// Panics if `divisor` is zero.
 ///
 /// For a non-panicking version, use [`checked_divide`].
-pub fn divide(dividend: i32, divisor: i32) -> i32 {
+pub fn divide(dividend: i32, divisor: i32) -> i32
+{
     dividend / divisor
 }
 
 /// Divides two numbers, returning `None` if the divisor is zero.
-pub fn checked_divide(dividend: i32, divisor: i32) -> Option<i32> {
+pub fn checked_divide(dividend: i32, divisor: i32) -> Option<i32>
+{
     if divisor == 0 {
         None
     } else {
@@ -88,7 +93,8 @@ Document why you chose to panic vs return `Result`:
 ///
 /// This panics rather than returning an error because a zero-capacity
 /// buffer represents a programming error, not a runtime condition.
-pub fn new(capacity: usize) -> Self {
+pub fn new(capacity: usize) -> Self
+{
     assert!(capacity > 0, "capacity must be non-zero");
     // ...
 }
@@ -103,7 +109,8 @@ pub fn new(capacity: usize) -> Self {
 ///
 /// In debug builds, panics if the collection is at capacity.
 /// In release builds, this is a no-op when at capacity.
-pub fn push(&mut self, item: T) {
+pub fn push(&mut self, item: T)
+{
     debug_assert!(self.len < self.capacity, "collection at capacity");
     // ...
 }

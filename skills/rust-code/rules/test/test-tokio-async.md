@@ -11,14 +11,17 @@ Async functions can't be called directly—they need a runtime to drive them. `#
 ```rust
 // Won't compile - async fn can't be called without runtime
 #[test]
-async fn test_async_function() {  // Error!
+async fn test_async_function()
+{
+    // Error!
     let result = fetch_data().await;
     assert!(result.is_ok());
 }
 
 // Manual runtime - verbose and error-prone
 #[test]
-fn test_async_function() {
+fn test_async_function()
+{
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
         let result = fetch_data().await;
@@ -31,13 +34,15 @@ fn test_async_function() {
 
 ```rust
 #[tokio::test]
-async fn test_async_function() {
+async fn test_async_function()
+{
     let result = fetch_data().await;
     assert!(result.is_ok());
 }
 
 #[tokio::test]
-async fn test_concurrent_operations() {
+async fn test_concurrent_operations()
+{
     let (a, b) = tokio::join!(
         fetch_user(1),
         fetch_user(2),
@@ -52,25 +57,29 @@ async fn test_concurrent_operations() {
 ```rust
 // Multi-threaded runtime (default)
 #[tokio::test]
-async fn test_default_runtime() {
+async fn test_default_runtime()
+{
     // Uses multi-thread runtime
 }
 
 // Single-threaded (current_thread)
 #[tokio::test(flavor = "current_thread")]
-async fn test_single_threaded() {
+async fn test_single_threaded()
+{
     // Simpler, deterministic
 }
 
 // With specific thread count
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn test_with_workers() {
+async fn test_with_workers()
+{
     // Exactly 2 worker threads
 }
 
 // With time control
 #[tokio::test(start_paused = true)]
-async fn test_with_time_control() {
+async fn test_with_time_control()
+{
     // Time starts paused for deterministic testing
     tokio::time::advance(Duration::from_secs(60)).await;
 }
@@ -82,7 +91,8 @@ async fn test_with_time_control() {
 use tokio::time::{timeout, Duration};
 
 #[tokio::test]
-async fn test_operation_completes_in_time() {
+async fn test_operation_completes_in_time()
+{
     let result = timeout(
         Duration::from_secs(5),
         slow_operation()
@@ -92,7 +102,8 @@ async fn test_operation_completes_in_time() {
 }
 
 #[tokio::test]
-async fn test_timeout_triggers() {
+async fn test_timeout_triggers()
+{
     let result = timeout(
         Duration::from_millis(100),
         never_completes()
@@ -108,7 +119,8 @@ async fn test_timeout_triggers() {
 use tokio::sync::mpsc;
 
 #[tokio::test]
-async fn test_channel_communication() {
+async fn test_channel_communication()
+{
     let (tx, mut rx) = mpsc::channel(10);
     
     tokio::spawn(async move {
@@ -129,12 +141,14 @@ use mockall::*;
 
 #[automock]
 #[async_trait::async_trait]
-trait Database {
+trait Database
+{
     async fn get_user(&self, id: u64) -> Option<User>;
 }
 
 #[tokio::test]
-async fn test_with_mock_database() {
+async fn test_with_mock_database()
+{
     let mut mock = MockDatabase::new();
     mock.expect_get_user()
         .with(eq(42))

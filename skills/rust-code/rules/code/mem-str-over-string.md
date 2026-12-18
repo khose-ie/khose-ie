@@ -10,7 +10,8 @@
 
 ```rust
 // Forces callers to have a String
-fn greet(name: &String) {
+fn greet(name: &String)
+{
     println!("Hello, {}", name);
 }
 
@@ -19,12 +20,16 @@ greet(&"Alice".to_string());  // Unnecessary allocation
 greet(&name);                 // Only works if name is String
 
 // In struct
-struct Config {
+struct Config
+{
     name: String,
 }
 
-impl Config {
-    fn set_name(&mut self, name: &String) {  // Too restrictive
+impl Config
+{
+    fn set_name(&mut self, name: &String)
+    {
+        // Too restrictive
         self.name = name.clone();
     }
 }
@@ -34,7 +39,8 @@ impl Config {
 
 ```rust
 // Accept &str - works with String, &str, literals
-fn greet(name: &str) {
+fn greet(name: &str)
+{
     println!("Hello, {}", name);
 }
 
@@ -44,18 +50,22 @@ greet(&name);             // &String coerces to &str
 greet(name.as_str());     // Explicit &str
 
 // In struct
-impl Config {
-    fn set_name(&mut self, name: &str) {
+impl Config
+{
+    fn set_name(&mut self, name: &str)
+    {
         self.name = name.to_string();
     }
     
     // Or accept owned String if caller usually has one
-    fn set_name_owned(&mut self, name: String) {
+    fn set_name_owned(&mut self, name: String)
+    {
         self.name = name;
     }
     
     // Or be generic
-    fn set_name_into(&mut self, name: impl Into<String>) {
+    fn set_name_into(&mut self, name: impl Into<String>)
+    {
         self.name = name.into();
     }
 }
@@ -66,7 +76,9 @@ impl Config {
 `String` implements `Deref<Target = str>`, so `&String` automatically coerces to `&str`:
 
 ```rust
-fn takes_str(s: &str) { }
+fn takes_str(s: &str)
+{
+}
 
 let owned = String::from("hello");
 takes_str(&owned);  // &String -> &str via Deref
@@ -77,7 +89,8 @@ takes_str(&owned);  // &String -> &str via Deref
 Rarely. Maybe if you need `String`-specific methods:
 
 ```rust
-fn needs_capacity(s: &String) -> usize {
+fn needs_capacity(s: &String) -> usize
+{
     s.capacity()  // Only String has capacity()
 }
 ```
@@ -88,7 +101,8 @@ But usually you'd take `&str` and let the caller manage the `String`.
 
 ```rust
 // Most flexible: accept anything that can become &str
-fn process(input: impl AsRef<str>) {
+fn process(input: impl AsRef<str>)
+{
     let s: &str = input.as_ref();
     // ...
 }

@@ -10,7 +10,8 @@ Each `.collect()` allocates a new collection. Collecting intermediate results in
 
 ```rust
 // Three allocations, three passes
-fn process(data: Vec<i32>) -> Vec<i32> {
+fn process(data: Vec<i32>) -> Vec<i32>
+{
     let step1: Vec<_> = data.into_iter()
         .filter(|x| *x > 0)
         .collect();
@@ -25,7 +26,8 @@ fn process(data: Vec<i32>) -> Vec<i32> {
 }
 
 // Collecting just to check length
-fn has_valid_items(items: &[Item]) -> bool {
+fn has_valid_items(items: &[Item]) -> bool
+{
     let valid: Vec<_> = items.iter()
         .filter(|i| i.is_valid())
         .collect();
@@ -33,7 +35,8 @@ fn has_valid_items(items: &[Item]) -> bool {
 }
 
 // Collecting to iterate again
-fn sum_valid(items: &[Item]) -> i64 {
+fn sum_valid(items: &[Item]) -> i64
+{
     let valid: Vec<_> = items.iter()
         .filter(|i| i.is_valid())
         .collect();
@@ -45,7 +48,8 @@ fn sum_valid(items: &[Item]) -> i64 {
 
 ```rust
 // Single allocation, single pass
-fn process(data: Vec<i32>) -> Vec<i32> {
+fn process(data: Vec<i32>) -> Vec<i32>
+{
     data.into_iter()
         .filter(|x| *x > 0)
         .map(|x| x * 2)
@@ -54,12 +58,14 @@ fn process(data: Vec<i32>) -> Vec<i32> {
 }
 
 // No allocation - iterator short-circuits
-fn has_valid_items(items: &[Item]) -> bool {
+fn has_valid_items(items: &[Item]) -> bool
+{
     items.iter().any(|i| i.is_valid())
 }
 
 // No intermediate allocation
-fn sum_valid(items: &[Item]) -> i64 {
+fn sum_valid(items: &[Item]) -> i64
+{
     items.iter()
         .filter(|i| i.is_valid())
         .map(|i| i.value)
@@ -75,7 +81,8 @@ let valid: Vec<_> = items.iter()
     .filter(|i| i.is_valid())
     .collect();
 let count = valid.len();
-for item in &valid {
+for item in &valid
+{
     process(item);
 }
 
@@ -107,7 +114,8 @@ let middle = indexed.get(indexed.len() / 2);
 
 ```rust
 // Return iterator, let caller collect if needed
-fn valid_items(items: &[Item]) -> impl Iterator<Item = &Item> {
+fn valid_items(items: &[Item]) -> impl Iterator<Item = &Item>
+{
     items.iter().filter(|i| i.is_valid())
 }
 

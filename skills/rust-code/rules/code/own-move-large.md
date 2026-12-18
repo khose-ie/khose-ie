@@ -10,14 +10,16 @@ In Rust, "moving" a value means copying its bytes to a new location and invalida
 
 ```rust
 // Large struct moved repeatedly = expensive memcpy each time
-struct GameState {
+struct GameState
+{
     board: [[Cell; 100]; 100],  // 10,000 cells
     history: [Move; 1000],       // 1,000 moves
     players: [Player; 4],        // Player data
     // Total: potentially tens of KB
 }
 
-fn process_state(state: GameState) -> GameState {
+fn process_state(state: GameState) -> GameState
+{
     // Moving ~40KB+ of data
     let mut new_state = state;  // Memcpy here
     new_state.apply_rules();
@@ -32,20 +34,23 @@ let state = process_state(state);  // Two large memcpys
 
 ```rust
 // Box reduces move cost to 8 bytes
-struct GameState {
+struct GameState
+{
     board: Box<[[Cell; 100]; 100]>,  // Pointer to heap
     history: Vec<Move>,               // Already heap-allocated
     players: [Player; 4],
 }
 
-fn process_state(mut state: GameState) -> GameState {
+fn process_state(mut state: GameState) -> GameState
+{
     // Moving just pointers + small inline data
     state.apply_rules();
     state  // Cheap move
 }
 
 // Or use Box at call site for one-off cases
-fn process_large(state: Box<LargeStruct>) -> Box<LargeStruct> {
+fn process_large(state: Box<LargeStruct>) -> Box<LargeStruct>
+{
     // 8-byte move regardless of LargeStruct size
     state
 }
@@ -65,12 +70,14 @@ fn process_large(state: Box<LargeStruct>) -> Box<LargeStruct> {
 
 ```rust
 // Stack: fast allocation, limited size, moves copy bytes
-struct StackHeavy {
+struct StackHeavy
+{
     data: [u8; 4096],  // 4KB on stack
 }
 
 // Heap: allocation cost, unlimited size, moves copy pointer
-struct HeapLight {
+struct HeapLight
+{
     data: Box<[u8; 4096]>,  // 8 bytes on stack, 4KB on heap
 }
 
@@ -86,13 +93,15 @@ When you don't need ownership transfer, use references:
 
 ```rust
 // Best: no move at all
-fn analyze_state(state: &GameState) -> Analysis {
+fn analyze_state(state: &GameState) -> Analysis
+{
     // Borrows state, no copying
     compute_analysis(state)
 }
 
 // Mutable borrow for in-place modification
-fn update_state(state: &mut GameState) {
+fn update_state(state: &mut GameState)
+{
     state.tick();
 }
 ```
@@ -100,15 +109,19 @@ fn update_state(state: &mut GameState) {
 ## Pattern: Builder Returns Boxed
 
 ```rust
-impl LargeConfig {
-    pub fn builder() -> ConfigBuilder {
+impl LargeConfig
+{
+    pub fn builder() -> ConfigBuilder
+    {
         ConfigBuilder::default()
     }
 }
 
-impl ConfigBuilder {
+impl ConfigBuilder
+{
     // Return boxed to avoid large move
-    pub fn build(self) -> Box<LargeConfig> {
+    pub fn build(self) -> Box<LargeConfig>
+    {
         Box::new(LargeConfig {
             // ... fields from builder
         })

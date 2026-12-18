@@ -11,10 +11,12 @@ Probabilistic stress tests can run millions of iterations and still miss a race 
 ```rust
 // Stress test: might pass a billion times, still doesn't prove correctness
 #[test]
-fn stress_test_flag() {
+fn stress_test_flag()
+{
     use std::sync::{Arc, atomic::{AtomicBool, Ordering}};
     let flag = Arc::new(AtomicBool::new(false));
-    for _ in 0..1_000_000 {
+    for _ in 0..1_000_000
+    {
         let flag = Arc::clone(&flag);
         std::thread::spawn(move || {
             flag.store(true, Ordering::Relaxed);
@@ -37,16 +39,20 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 pub struct Flag(AtomicBool);
 
-impl Flag {
-    pub const fn new() -> Self {
+impl Flag
+{
+    pub const fn new() -> Self
+    {
         Self(AtomicBool::new(false))
     }
 
-    pub fn set(&self) {
+    pub fn set(&self)
+    {
         self.0.store(true, Ordering::Release);
     }
 
-    pub fn is_set(&self) -> bool {
+    pub fn is_set(&self) -> bool
+    {
         self.0.load(Ordering::Acquire)
     }
 }
@@ -55,12 +61,14 @@ impl Flag {
 ```rust
 // tests/loom_flag.rs  (or inside a #[cfg(loom)] mod in the crate)
 #[cfg(loom)]
-mod tests {
+mod tests
+{
     use loom::sync::Arc;
     use super::Flag;
 
     #[test]
-    fn flag_set_visible_to_other_thread() {
+    fn flag_set_visible_to_other_thread()
+    {
         loom::model(|| {
             let flag = Arc::new(Flag::new());
 

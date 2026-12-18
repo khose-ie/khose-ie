@@ -85,7 +85,8 @@ pub mod models;
 // src/bin/server.rs - Server binary
 use my_project::{config, database, models};
 
-fn main() {
+fn main()
+{
     let config = config::load();
     let db = database::connect(&config);
     // ...
@@ -94,7 +95,8 @@ fn main() {
 // src/bin/cli.rs - CLI binary
 use my_project::{config, models};
 
-fn main() {
+fn main()
+{
     let config = config::load();
     // CLI logic using shared code
 }

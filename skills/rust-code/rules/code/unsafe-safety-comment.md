@@ -17,13 +17,15 @@ Both are required. Omitting either leaves an auditor unable to verify soundness.
 
 ```rust
 // unsafe fn with no # Safety section — caller has no idea what's required
-pub unsafe fn read_at(ptr: *const u8, offset: usize) -> u8 {
+pub unsafe fn read_at(ptr: *const u8, offset: usize) -> u8
+{
     // no SAFETY comment — why is this dereference sound?
     unsafe { *ptr.add(offset) }
 }
 
 // standalone block with no justification
-fn process(slice: &[u8]) -> u8 {
+fn process(slice: &[u8]) -> u8
+{
     unsafe { *slice.as_ptr().add(10) }
 }
 ```
@@ -38,18 +40,22 @@ fn process(slice: &[u8]) -> u8 {
 /// - `ptr` must be valid for reads for at least `offset + 1` bytes.
 /// - `ptr` must not be null and must be properly aligned for `u8`.
 /// - The memory must not be mutated for the duration of this call.
-pub unsafe fn read_at(ptr: *const u8, offset: usize) -> u8 {
+pub unsafe fn read_at(ptr: *const u8, offset: usize) -> u8
+{
     // SAFETY: caller guarantees ptr is valid for at least offset + 1 bytes,
     // so ptr.add(offset) is in bounds and dereferenceable.
     unsafe { *ptr.add(offset) }
 }
 
-fn process(slice: &[u8]) -> Option<u8> {
-    if slice.len() > 10 {
+fn process(slice: &[u8]) -> Option<u8>
+{
+    if slice.len() > 10
+    {
         // SAFETY: we just checked that slice has at least 11 elements,
         // so index 10 is within bounds.
         Some(unsafe { *slice.as_ptr().add(10) })
-    } else {
+    } else
+    {
         None
     }
 }

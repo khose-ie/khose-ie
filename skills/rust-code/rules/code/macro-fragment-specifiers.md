@@ -19,7 +19,8 @@ macro_rules! debug_val {
     };
 }
 
-fn main() {
+fn main()
+{
     debug_val!(1 + 2);      // works by accident
     debug_val!(let x = 1);  // accepted by the macro; blows up at expansion
 }
@@ -35,7 +36,8 @@ macro_rules! debug_val {
     };
 }
 
-fn main() {
+fn main()
+{
     debug_val!(1 + 2);
     // debug_val!(let x = 1); // now correctly rejected at the macro call site
 }

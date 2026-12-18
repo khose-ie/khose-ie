@@ -15,7 +15,8 @@ use tokio::sync::mpsc;
 
 // Non-cancel-safe: `read_exact` owns an internal buffer inside the future.
 // If select! drops this branch, the partially-read bytes are gone.
-async fn bad_example(stream: &mut BufReader<TcpStream>, rx: &mut mpsc::Receiver<u8>) {
+async fn bad_example(stream: &mut BufReader<TcpStream>, rx: &mut mpsc::Receiver<u8>)
+{
     let mut buf = [0u8; 1024];
     tokio::select! {
         // BUG: if the `recv` branch fires first, the bytes already read
@@ -43,11 +44,13 @@ use tokio::sync::mpsc;
 async fn good_example(
     stream: &mut BufReader<TcpStream>,
     rx: &mut mpsc::Receiver<u8>,
-) -> std::io::Result<()> {
+) -> std::io::Result<()>
+{
     let mut buf = [0u8; 1024];
     let mut filled = 0;
 
-    loop {
+    loop
+    {
         tokio::select! {
             n = stream.read(&mut buf[filled..]) => {
                 // `read` (not `read_exact`) is cancel-safe: it either
@@ -91,7 +94,8 @@ async fn good_example(
 use std::pin::pin;
 use tokio::io::AsyncReadExt;
 
-async fn pinned_read_example<R: AsyncReadExt + Unpin>(mut reader: R) {
+async fn pinned_read_example<R: AsyncReadExt + Unpin>(mut reader: R)
+{
     let mut buf = vec![0u8; 64];
     // pin the future so it survives across select iterations
     let read_fut = pin!(reader.read_to_end(&mut buf));

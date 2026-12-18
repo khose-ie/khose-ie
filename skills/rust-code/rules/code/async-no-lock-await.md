@@ -11,7 +11,8 @@ Holding a lock across an `.await` point can cause deadlocks and severely hurt pe
 ```rust
 use tokio::sync::Mutex;
 
-async fn bad_update(state: &Mutex<State>) {
+async fn bad_update(state: &Mutex<State>)
+{
     let mut guard = state.lock().await;
     
     // BAD: Lock held across await!
@@ -28,7 +29,8 @@ async fn bad_update(state: &Mutex<State>) {
 ```rust
 use tokio::sync::Mutex;
 
-async fn good_update(state: &Mutex<State>) {
+async fn good_update(state: &Mutex<State>)
+{
     // Fetch data BEFORE taking the lock
     let data = fetch_from_network().await;
     
@@ -38,7 +40,8 @@ async fn good_update(state: &Mutex<State>) {
 }  // Lock released immediately
 
 // Alternative: Clone data out, process, then update
-async fn good_update_v2(state: &Mutex<State>) {
+async fn good_update_v2(state: &Mutex<State>)
+{
     // Extract what we need
     let id = {
         let guard = state.lock().await;
@@ -72,14 +75,16 @@ let guard = mutex.lock().await;    // All blocked waiting for A!
 use tokio::sync::Mutex;
 
 // Pattern 1: Clone out, process, update
-async fn pattern_clone(state: &Mutex<State>) {
+async fn pattern_clone(state: &Mutex<State>)
+{
     let config = state.lock().await.config.clone();
     let result = process_with_io(&config).await;
     state.lock().await.result = result;
 }
 
 // Pattern 2: Compute closure, apply
-async fn pattern_closure(state: &Mutex<State>) {
+async fn pattern_closure(state: &Mutex<State>)
+{
     let update = compute_update().await;
     
     state.lock().await.apply(update);
@@ -89,7 +94,8 @@ async fn pattern_closure(state: &Mutex<State>) {
 async fn pattern_message(
     state: &Mutex<State>,
     tx: mpsc::Sender<Update>,
-) {
+)
+{
     let update = compute_update().await;
     tx.send(update).await.unwrap();
 }
@@ -98,8 +104,10 @@ async fn pattern_message(
 async fn state_manager(
     state: Arc<Mutex<State>>,
     mut rx: mpsc::Receiver<Update>,
-) {
-    while let Some(update) = rx.recv().await {
+)
+{
+    while let Some(update) = rx.recv().await
+    {
         state.lock().await.apply(update);
     }
 }
@@ -110,7 +118,8 @@ async fn state_manager(
 ```rust
 use tokio::sync::RwLock;
 
-async fn read_heavy(state: &RwLock<State>) {
+async fn read_heavy(state: &RwLock<State>)
+{
     // Multiple readers OK, but still don't hold across await
     let value = {
         let guard = state.read().await;
@@ -134,12 +143,14 @@ async fn read_heavy(state: &RwLock<State>) {
 // the lock across an .await point (rare; usually a sign to redesign).
 
 // std::sync::Mutex in async (quick, non-awaiting operation — preferred):
-async fn quick_update(state: &std::sync::Mutex<State>) {
+async fn quick_update(state: &std::sync::Mutex<State>)
+{
     state.lock().unwrap().counter += 1;  // No await inside lock scope, OK
 }
 
 // tokio::sync::Mutex (only when the lock scope must span an .await):
-async fn must_await_inside(state: &tokio::sync::Mutex<State>) {
+async fn must_await_inside(state: &tokio::sync::Mutex<State>)
+{
     let mut guard = state.lock().await;
     // Only justified if you truly need the lock held across an async op
     // (usually you don't — extract data first, then release the lock)

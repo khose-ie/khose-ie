@@ -27,7 +27,8 @@ my_project/
 // src/lib.rs
 // Mixing integration test logic in library code
 #[test]
-fn integration_test_full_workflow() {
+fn integration_test_full_workflow()
+{
     // This is a unit test location, not integration
 }
 ```
@@ -39,7 +40,8 @@ fn integration_test_full_workflow() {
 use my_crate::{Client, Config};  // Uses public API only
 
 #[test]
-fn test_full_workflow() {
+fn test_full_workflow()
+{
     let config = Config::default();
     let client = Client::new(config);
     
@@ -48,7 +50,8 @@ fn test_full_workflow() {
 }
 
 #[test]
-fn test_error_handling() {
+fn test_error_handling()
+{
     let client = Client::new(Config::strict());
     
     let result = client.process("invalid");
@@ -62,7 +65,8 @@ fn test_error_handling() {
 // tests/common/mod.rs
 use my_crate::Config;
 
-pub fn test_config() -> Config {
+pub fn test_config() -> Config
+{
     Config {
         timeout: Duration::from_secs(5),
         retries: 3,
@@ -70,7 +74,8 @@ pub fn test_config() -> Config {
     }
 }
 
-pub fn setup_test_environment() {
+pub fn setup_test_environment()
+{
     // Set up test fixtures
 }
 
@@ -80,7 +85,8 @@ mod common;
 use my_crate::Client;
 
 #[test]
-fn test_with_shared_config() {
+fn test_with_shared_config()
+{
     common::setup_test_environment();
     let client = Client::new(common::test_config());
     // ...
@@ -99,16 +105,25 @@ mod orders;
 use my_crate::auth::{login, logout};
 
 #[test]
-fn test_login_success() { ... }
+fn test_login_success()
+{
+    ...
+}
 
 #[test]
-fn test_login_invalid_credentials() { ... }
+fn test_login_invalid_credentials()
+{
+    ...
+}
 
 // tests/api/users.rs
 use my_crate::users::{create_user, get_user};
 
 #[test]
-fn test_create_user() { ... }
+fn test_create_user()
+{
+    ...
+}
 ```
 
 ## Integration vs Unit Tests

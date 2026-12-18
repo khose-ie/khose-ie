@@ -11,11 +11,13 @@
 ```rust
 // F: Fn is too strict — the closure is only called once,
 // so move-consuming closures are unnecessarily rejected.
-fn run_once_bad<F: Fn() -> String>(f: F) -> String {
+fn run_once_bad<F: Fn() -> String>(f: F) -> String
+{
     f()
 }
 
-fn demo_bad() {
+fn demo_bad()
+{
     let s = String::from("hello");
     // This closure consumes `s`, so it only implements FnOnce, not Fn.
     // run_once_bad(move || s) // compile error: `s` moved in closure
@@ -27,14 +29,18 @@ fn demo_bad() {
 
 ```rust
 // Use FnOnce when you call the closure exactly once.
-fn run_once<F: FnOnce() -> String>(f: F) -> String {
+fn run_once<F: FnOnce() -> String>(f: F) -> String
+{
     f()
 }
 
 // Use FnMut when you call the closure multiple times and it may mutate state.
-fn retry<F: FnMut() -> bool>(mut f: F, attempts: usize) -> bool {
-    for _ in 0..attempts {
-        if f() {
+fn retry<F: FnMut() -> bool>(mut f: F, attempts: usize) -> bool
+{
+    for _ in 0..attempts
+    {
+        if f()
+        {
             return true;
         }
     }
@@ -42,13 +48,16 @@ fn retry<F: FnMut() -> bool>(mut f: F, attempts: usize) -> bool {
 }
 
 // Use Fn when you call the closure multiple times and need it shareable/re-entrant.
-fn for_each<T, F: Fn(&T)>(items: &[T], f: F) {
-    for item in items {
+fn for_each<T, F: Fn(&T)>(items: &[T], f: F)
+{
+    for item in items
+    {
         f(item);
     }
 }
 
-fn demo() {
+fn demo()
+{
     // FnOnce: move-consuming closure is accepted
     let s = String::from("hello");
     let result = run_once(move || s.to_uppercase());

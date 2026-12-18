@@ -9,30 +9,37 @@ State machines with runtime state checks ("are we connected?", "is the transacti
 ## Bad
 
 ```rust
-struct Connection {
+struct Connection
+{
     state: ConnectionState,
     socket: Option<TcpStream>,
 }
 
-enum ConnectionState {
+enum ConnectionState
+{
     Disconnected,
     Connected,
     Authenticated,
 }
 
-impl Connection {
-    fn send(&mut self, data: &[u8]) -> Result<(), Error> {
+impl Connection
+{
+    fn send(&mut self, data: &[u8]) -> Result<(), Error>
+    {
         // Runtime check - can fail if called in wrong state
-        if self.state != ConnectionState::Authenticated {
+        if self.state != ConnectionState::Authenticated
+        {
             return Err(Error::NotAuthenticated);
         }
         self.socket.as_mut().unwrap().write_all(data)?;
         Ok(())
     }
     
-    fn authenticate(&mut self, password: &str) -> Result<(), Error> {
+    fn authenticate(&mut self, password: &str) -> Result<(), Error>
+    {
         // Runtime check - can fail
-        if self.state != ConnectionState::Connected {
+        if self.state != ConnectionState::Connected
+        {
             return Err(Error::NotConnected);
         }
         // ...
@@ -50,26 +57,38 @@ conn.send(b"data")?;  // Runtime error: NotAuthenticated
 ```rust
 // Different types for each state
 struct Disconnected;
-struct Connected { socket: TcpStream }
-struct Authenticated { socket: TcpStream, session: Session }
+struct Connected
+{
+    socket: TcpStream
+}
+struct Authenticated
+{
+    socket: TcpStream, session: Session
+}
 
-struct Connection<State> {
+struct Connection<State>
+{
     state: State,
 }
 
-impl Connection<Disconnected> {
-    fn new() -> Self {
+impl Connection<Disconnected>
+{
+    fn new() -> Self
+    {
         Connection { state: Disconnected }
     }
     
-    fn connect(self, addr: &str) -> Result<Connection<Connected>, Error> {
+    fn connect(self, addr: &str) -> Result<Connection<Connected>, Error>
+    {
         let socket = TcpStream::connect(addr)?;
         Ok(Connection { state: Connected { socket } })
     }
 }
 
-impl Connection<Connected> {
-    fn authenticate(self, password: &str) -> Result<Connection<Authenticated>, Error> {
+impl Connection<Connected>
+{
+    fn authenticate(self, password: &str) -> Result<Connection<Authenticated>, Error>
+    {
         let session = do_auth(&self.state.socket, password)?;
         Ok(Connection {
             state: Authenticated { socket: self.state.socket, session }
@@ -77,8 +96,10 @@ impl Connection<Connected> {
     }
 }
 
-impl Connection<Authenticated> {
-    fn send(&mut self, data: &[u8]) -> Result<(), Error> {
+impl Connection<Authenticated>
+{
+    fn send(&mut self, data: &[u8]) -> Result<(), Error>
+    {
         // No runtime check needed - type guarantees we're authenticated
         self.state.socket.write_all(data)?;
         Ok(())
@@ -102,22 +123,29 @@ conn.send(b"data")?;  // Works - type is Connection<Authenticated>
 ```rust
 // Enforce required fields via typestate
 struct BuilderNoUrl;
-struct BuilderWithUrl { url: String }
+struct BuilderWithUrl
+{
+    url: String
+}
 
-struct RequestBuilder<State> {
+struct RequestBuilder<State>
+{
     state: State,
     timeout: Option<Duration>,
 }
 
-impl RequestBuilder<BuilderNoUrl> {
-    fn new() -> Self {
+impl RequestBuilder<BuilderNoUrl>
+{
+    fn new() -> Self
+    {
         RequestBuilder {
             state: BuilderNoUrl,
             timeout: None,
         }
     }
     
-    fn url(self, url: &str) -> RequestBuilder<BuilderWithUrl> {
+    fn url(self, url: &str) -> RequestBuilder<BuilderWithUrl>
+    {
         RequestBuilder {
             state: BuilderWithUrl { url: url.to_string() },
             timeout: self.timeout,
@@ -125,14 +153,17 @@ impl RequestBuilder<BuilderNoUrl> {
     }
 }
 
-impl RequestBuilder<BuilderWithUrl> {
-    fn timeout(mut self, t: Duration) -> Self {
+impl RequestBuilder<BuilderWithUrl>
+{
+    fn timeout(mut self, t: Duration) -> Self
+    {
         self.timeout = Some(t);
         self
     }
     
     // Only available once URL is set
-    fn build(self) -> Request {
+    fn build(self) -> Request
+    {
         Request {
             url: self.state.url,
             timeout: self.timeout,
@@ -154,16 +185,22 @@ let good = RequestBuilder::new()
 
 ```rust
 struct NotStarted;
-struct InProgress { tx_id: u64 }
+struct InProgress
+{
+    tx_id: u64
+}
 struct Committed;
 
-struct Transaction<State> {
+struct Transaction<State>
+{
     conn: Connection,
     state: State,
 }
 
-impl Transaction<NotStarted> {
-    fn begin(conn: Connection) -> Result<Transaction<InProgress>, Error> {
+impl Transaction<NotStarted>
+{
+    fn begin(conn: Connection) -> Result<Transaction<InProgress>, Error>
+    {
         let tx_id = conn.execute("BEGIN")?;
         Ok(Transaction {
             conn,
@@ -172,12 +209,15 @@ impl Transaction<NotStarted> {
     }
 }
 
-impl Transaction<InProgress> {
-    fn execute(&mut self, sql: &str) -> Result<(), Error> {
+impl Transaction<InProgress>
+{
+    fn execute(&mut self, sql: &str) -> Result<(), Error>
+    {
         self.conn.execute(sql)
     }
     
-    fn commit(self) -> Result<Transaction<Committed>, Error> {
+    fn commit(self) -> Result<Transaction<Committed>, Error>
+    {
         self.conn.execute("COMMIT")?;
         Ok(Transaction {
             conn: self.conn,
@@ -185,7 +225,8 @@ impl Transaction<InProgress> {
         })
     }
     
-    fn rollback(self) -> Connection {
+    fn rollback(self) -> Connection
+    {
         let _ = self.conn.execute("ROLLBACK");
         self.conn
     }

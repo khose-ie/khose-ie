@@ -9,7 +9,8 @@ Standard `String` is 24 bytes (pointer + length + capacity). For applications st
 ## Bad
 
 ```rust
-struct User {
+struct User
+{
     id: u64,
     // Most usernames are < 24 chars, but String is always 24 bytes + heap
     username: String,
@@ -25,7 +26,8 @@ struct User {
 ```rust
 use compact_str::CompactString;
 
-struct User {
+struct User
+{
     id: u64,
     // CompactString: 24 bytes, but strings ≤ 23 bytes are inline (no heap)
     username: CompactString,
@@ -113,24 +115,31 @@ assert_eq!(size_of::<ecow::EcoString>(), 16);  // Even smaller!
 
 ```rust
 // ✅ Good: Many short strings in memory
-struct Dictionary {
+struct Dictionary
+{
     words: Vec<CompactString>,  // Millions of short words
 }
 
 // ✅ Good: Frequently cloned strings
-struct Template {
+struct Template
+{
     parts: Vec<EcoString>,  // O(1) clone
 }
 
 // ❌ Don't: Hot path string manipulation
-fn transform(s: &str) -> String {
+fn transform(s: &str) -> String
+{
     // Standard String is optimized for manipulation
     s.to_uppercase()
 }
 
 // ❌ Don't: API boundaries (prefer &str or String for interop)
-pub fn public_api(input: CompactString) { }  // Forces dependency
-pub fn public_api(input: impl Into<String>) { }  // Better
+pub fn public_api(input: CompactString)
+{
+}  // Forces dependency
+pub fn public_api(input: impl Into<String>)
+{
+}  // Better
 ```
 
 ## Cargo.toml

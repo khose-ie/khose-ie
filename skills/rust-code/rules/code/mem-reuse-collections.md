@@ -9,13 +9,16 @@ Creating new `Vec`, `String`, or `HashMap` instances in hot loops generates sign
 ## Bad
 
 ```rust
-fn process_batches(batches: &[Batch]) -> Vec<Result> {
+fn process_batches(batches: &[Batch]) -> Vec<Result>
+{
     let mut results = Vec::new();
     
-    for batch in batches {
+    for batch in batches
+    {
         let mut temp = Vec::new();  // Allocates every iteration
         
-        for item in &batch.items {
+        for item in &batch.items
+        {
             temp.push(transform(item));
         }
         
@@ -26,10 +29,12 @@ fn process_batches(batches: &[Batch]) -> Vec<Result> {
     results
 }
 
-fn format_lines(items: &[Item]) -> String {
+fn format_lines(items: &[Item]) -> String
+{
     let mut output = String::new();
     
-    for item in items {
+    for item in items
+    {
         let line = format!("{}: {}", item.name, item.value);  // Allocates
         output.push_str(&line);
         output.push('\n');
@@ -42,14 +47,17 @@ fn format_lines(items: &[Item]) -> String {
 ## Good
 
 ```rust
-fn process_batches(batches: &[Batch]) -> Vec<Result> {
+fn process_batches(batches: &[Batch]) -> Vec<Result>
+{
     let mut results = Vec::with_capacity(batches.len());
     let mut temp = Vec::new();  // Allocate once outside loop
     
-    for batch in batches {
+    for batch in batches
+    {
         temp.clear();  // Reuse allocation, just reset length
         
-        for item in &batch.items {
+        for item in &batch.items
+        {
             temp.push(transform(item));
         }
         
@@ -60,13 +68,15 @@ fn process_batches(batches: &[Batch]) -> Vec<Result> {
     results
 }
 
-fn format_lines(items: &[Item]) -> String {
+fn format_lines(items: &[Item]) -> String
+{
     use std::fmt::Write;
     
     let mut output = String::new();
     let mut line = String::new();  // Reusable buffer
     
-    for item in items {
+    for item in items
+    {
         line.clear();
         write!(&mut line, "{}: {}", item.name, item.value).unwrap();
         output.push_str(&line);
@@ -102,14 +112,17 @@ vec = Vec::new();  // Capacity gone
 ```rust
 use std::collections::HashMap;
 
-fn count_words_per_line(lines: &[&str]) -> Vec<HashMap<String, usize>> {
+fn count_words_per_line(lines: &[&str]) -> Vec<HashMap<String, usize>>
+{
     let mut results = Vec::with_capacity(lines.len());
     let mut counts = HashMap::new();  // Reuse across iterations
     
-    for line in lines {
+    for line in lines
+    {
         counts.clear();  // Keeps bucket allocation
         
-        for word in line.split_whitespace() {
+        for word in line.split_whitespace()
+        {
             *counts.entry(word.to_string()).or_insert(0) += 1;
         }
         
@@ -125,12 +138,14 @@ fn count_words_per_line(lines: &[&str]) -> Vec<HashMap<String, usize>> {
 ```rust
 use std::io::{BufWriter, Write};
 
-fn write_many_records(records: &[Record], mut output: impl Write) -> std::io::Result<()> {
+fn write_many_records(records: &[Record], mut output: impl Write) -> std::io::Result<()>
+{
     // BufWriter reuses its internal buffer
     let mut writer = BufWriter::with_capacity(8192, &mut output);
     let mut line = String::with_capacity(256);  // Reusable formatting buffer
     
-    for record in records {
+    for record in records
+    {
         line.clear();
         format_record(record, &mut line);
         writer.write_all(line.as_bytes())?;
@@ -145,10 +160,12 @@ fn write_many_records(records: &[Record], mut output: impl Write) -> std::io::Re
 
 ```rust
 // When ownership transfer is needed
-fn produce_results() -> Vec<Vec<Item>> {
+fn produce_results() -> Vec<Vec<Item>>
+{
     let mut results = Vec::new();
     
-    for batch in batches {
+    for batch in batches
+    {
         let processed: Vec<Item> = batch.process();  // Ownership transferred
         results.push(processed);  // Moved into results
     }
@@ -158,7 +175,8 @@ fn produce_results() -> Vec<Vec<Item>> {
 
 // When thread safety requires it
 std::thread::scope(|s| {
-    for _ in 0..4 {
+    for _ in 0..4
+    {
         s.spawn(|| {
             let local_buffer = Vec::new();  // Thread-local, can't share
             // ...

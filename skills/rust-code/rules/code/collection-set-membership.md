@@ -11,22 +11,28 @@ Deduplication follows the same rule: collecting into a `HashSet` is one line and
 ## Bad
 
 ```rust
-fn find_common(all_users: &[String], active_ids: &[String]) -> Vec<String> {
+fn find_common(all_users: &[String], active_ids: &[String]) -> Vec<String>
+{
     let mut common = Vec::new();
-    for user in all_users {
+    for user in all_users
+    {
         // O(n) per iteration → O(n * m) total
-        if active_ids.contains(user) {
+        if active_ids.contains(user)
+        {
             common.push(user.clone());
         }
     }
     common
 }
 
-fn deduplicate(items: Vec<String>) -> Vec<String> {
+fn deduplicate(items: Vec<String>) -> Vec<String>
+{
     let mut seen: Vec<String> = Vec::new();
-    for item in items {
+    for item in items
+    {
         // O(n) per item — quadratic overall
-        if !seen.contains(&item) {
+        if !seen.contains(&item)
+        {
             seen.push(item);
         }
     }
@@ -40,7 +46,8 @@ fn deduplicate(items: Vec<String>) -> Vec<String> {
 use std::collections::{BTreeSet, HashSet};
 
 // O(n + m): build the set once, then test each user in O(1).
-fn find_common(all_users: &[String], active_ids: &[String]) -> Vec<String> {
+fn find_common(all_users: &[String], active_ids: &[String]) -> Vec<String>
+{
     let active: HashSet<&String> = active_ids.iter().collect();
     all_users
         .iter()
@@ -50,17 +57,20 @@ fn find_common(all_users: &[String], active_ids: &[String]) -> Vec<String> {
 }
 
 // Dedup while preserving order: track seen items in a HashSet.
-fn deduplicate_ordered(items: Vec<String>) -> Vec<String> {
+fn deduplicate_ordered(items: Vec<String>) -> Vec<String>
+{
     let mut seen = HashSet::with_capacity(items.len());
     items.into_iter().filter(|s| seen.insert(s.clone())).collect()
 }
 
 // Dedup into a sorted, unique collection — use BTreeSet.
-fn unique_sorted(items: Vec<String>) -> Vec<String> {
+fn unique_sorted(items: Vec<String>) -> Vec<String>
+{
     items.into_iter().collect::<BTreeSet<_>>().into_iter().collect()
 }
 
-fn main() {
+fn main()
+{
     let users = vec!["alice".to_string(), "bob".to_string(), "carol".to_string()];
     let active = vec!["bob".to_string(), "carol".to_string(), "dave".to_string()];
     println!("{:?}", find_common(&users, &active)); // ["bob", "carol"]

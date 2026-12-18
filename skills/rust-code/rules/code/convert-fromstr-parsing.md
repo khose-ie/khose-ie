@@ -10,11 +10,16 @@
 
 ```rust
 #[derive(Debug)]
-enum Color { Red, Green, Blue }
+enum Color
+{
+    Red, Green, Blue
+}
 
 // Callers must know this private name; no `.parse()` support
-fn parse_color(s: &str) -> Result<Color, String> {
-    match s {
+fn parse_color(s: &str) -> Result<Color, String>
+{
+    match s
+    {
         "red"   => Ok(Color::Red),
         "green" => Ok(Color::Green),
         "blue"  => Ok(Color::Blue),
@@ -22,7 +27,8 @@ fn parse_color(s: &str) -> Result<Color, String> {
     }
 }
 
-fn main() {
+fn main()
+{
     let c = parse_color("red").unwrap();
 }
 ```
@@ -34,24 +40,34 @@ use std::str::FromStr;
 use std::fmt;
 
 #[derive(Debug, PartialEq)]
-enum Color { Red, Green, Blue }
+enum Color
+{
+    Red, Green, Blue
+}
 
 #[derive(Debug)]
 struct ParseColorError(String);
 
-impl fmt::Display for ParseColorError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl fmt::Display for ParseColorError
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         write!(f, "unknown color: {}", self.0)
     }
 }
 
-impl std::error::Error for ParseColorError {}
+impl std::error::Error for ParseColorError
+{
+}
 
-impl FromStr for Color {
+impl FromStr for Color
+{
     type Err = ParseColorError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
+    fn from_str(s: &str) -> Result<Self, Self::Err>
+    {
+        match s
+        {
             "red"   => Ok(Color::Red),
             "green" => Ok(Color::Green),
             "blue"  => Ok(Color::Blue),
@@ -60,7 +76,8 @@ impl FromStr for Color {
     }
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn std::error::Error>>
+{
     // Standard idiom — works with clap, config parsers, etc.
     let c: Color = "green".parse()?;
     assert_eq!(c, Color::Green);

@@ -10,7 +10,8 @@ Users of your API need to know what can go wrong and why. The `# Errors` documen
 
 ```rust
 /// Loads a configuration from the specified path.
-pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
+pub fn load_config(path: &Path) -> Result<Config, ConfigError>
+{
     // No documentation of error conditions
     // Caller must read source code to understand what can fail
 }
@@ -18,7 +19,8 @@ pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
 /// Parses and validates the input string.
 /// 
 /// Returns the parsed value.  // What about errors?
-pub fn parse_input(input: &str) -> Result<Value, ParseError> {
+pub fn parse_input(input: &str) -> Result<Value, ParseError>
+{
     // ...
 }
 ```
@@ -45,7 +47,8 @@ pub fn parse_input(input: &str) -> Result<Value, ParseError> {
 /// # Ok(())
 /// # }
 /// ```
-pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
+pub fn load_config(path: &Path) -> Result<Config, ConfigError>
+{
     // ...
 }
 
@@ -57,7 +60,8 @@ pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
 /// Returns [`ParseError::InvalidFormat`] if the input contains non-digit characters.
 /// Returns [`ParseError::Overflow`] if the value exceeds `i64::MAX`.
 /// Returns [`ParseError::NotPositive`] if the value is zero or negative.
-pub fn parse_positive_int(input: &str) -> Result<i64, ParseError> {
+pub fn parse_positive_int(input: &str) -> Result<i64, ParseError>
+{
     // ...
 }
 ```
@@ -77,7 +81,8 @@ pub fn parse_positive_int(input: &str) -> Result<i64, ParseError> {
 /// - [`DbError::TlsError`] - TLS handshake failed
 ///
 /// See [`DbError`] for more details on each variant.
-pub fn connect(config: &DbConfig) -> Result<Connection, DbError> {
+pub fn connect(config: &DbConfig) -> Result<Connection, DbError>
+{
     // ...
 }
 ```
@@ -94,7 +99,8 @@ pub fn connect(config: &DbConfig) -> Result<Connection, DbError> {
 /// # Panics
 ///
 /// Panics if called from a non-main thread (debug builds only).
-pub fn divide(dividend: i64, divisor: i64) -> Result<i64, MathError> {
+pub fn divide(dividend: i64, divisor: i64) -> Result<i64, MathError>
+{
     // ...
 }
 ```
@@ -135,7 +141,10 @@ missing_errors_doc = "warn"
 
 ```rust
 // This will warn without # Errors section
-pub fn might_fail() -> Result<(), Error> { Ok(()) }
+pub fn might_fail() -> Result<(), Error>
+{
+    Ok(())
+}
 ```
 
 ## See Also

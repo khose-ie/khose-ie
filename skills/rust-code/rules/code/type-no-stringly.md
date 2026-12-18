@@ -10,11 +10,22 @@ Strings accept any value—typos, wrong formats, invalid data all compile fine. 
 
 ```rust
 // Status as string - easy to get wrong
-fn set_status(status: &str) {
-    match status {
-        "pending" => { ... }
-        "active" => { ... }
-        "completed" => { ... }
+fn set_status(status: &str)
+{
+    match status
+    {
+        "pending" =>
+        {
+            ...
+        }
+        "active" =>
+        {
+            ...
+        }
+        "completed" =>
+        {
+            ...
+        }
         _ => panic!("Unknown status"),  // Runtime error
     }
 }
@@ -26,7 +37,8 @@ set_status("aktive");    // Runtime error - typo
 set_status("done");      // Runtime error - wrong word
 
 // Configuration as strings
-fn configure(key: &str, value: &str) {
+fn configure(key: &str, value: &str)
+{
     // No type safety, no validation
 }
 ```
@@ -35,17 +47,29 @@ fn configure(key: &str, value: &str) {
 
 ```rust
 // Status as enum - compile-time safety
-enum Status {
+enum Status
+{
     Pending,
     Active,
     Completed,
 }
 
-fn set_status(status: Status) {
-    match status {
-        Status::Pending => { ... }
-        Status::Active => { ... }
-        Status::Completed => { ... }
+fn set_status(status: Status)
+{
+    match status
+    {
+        Status::Pending =>
+        {
+            ...
+        }
+        Status::Active =>
+        {
+            ...
+        }
+        Status::Completed =>
+        {
+            ...
+        }
     }  // Exhaustive - compiler checks all cases
 }
 
@@ -54,13 +78,17 @@ set_status(Status::Pending);  // OK
 set_status(Status::Aktivev);  // Compile error - typo caught!
 
 // Configuration with typed builder
-struct Config {
+struct Config
+{
     timeout: Duration,
     retries: u32,
     mode: Mode,
 }
 
-enum Mode { Fast, Safe, Balanced }
+enum Mode
+{
+    Fast, Safe, Balanced
+}
 ```
 
 ## Parsing at Boundaries
@@ -69,17 +97,21 @@ enum Mode { Fast, Safe, Balanced }
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy)]
-enum Priority {
+enum Priority
+{
     Low,
     Medium,
     High,
 }
 
-impl FromStr for Priority {
+impl FromStr for Priority
+{
     type Err = ParseError;
     
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s.to_lowercase().as_str() {
+    fn from_str(s: &str) -> Result<Self, Self::Err>
+    {
+        match s.to_lowercase().as_str()
+        {
             "low" => Ok(Priority::Low),
             "medium" | "med" => Ok(Priority::Medium),
             "high" => Ok(Priority::High),
@@ -89,7 +121,8 @@ impl FromStr for Priority {
 }
 
 // Parse once at boundary
-fn handle_request(priority_str: &str) -> Result<(), Error> {
+fn handle_request(priority_str: &str) -> Result<(), Error>
+{
     let priority: Priority = priority_str.parse()?;
     // From here, priority is type-safe
     process(priority);
@@ -103,11 +136,15 @@ fn handle_request(priority_str: &str) -> Result<(), Error> {
 // Instead of string for email
 struct Email(String);
 
-impl Email {
-    fn new(s: &str) -> Result<Self, ValidationError> {
-        if is_valid_email(s) {
+impl Email
+{
+    fn new(s: &str) -> Result<Self, ValidationError>
+    {
+        if is_valid_email(s)
+        {
             Ok(Email(s.to_string()))
-        } else {
+        } else
+        {
             Err(ValidationError::InvalidEmail)
         }
     }
@@ -127,7 +164,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-enum EventType {
+enum EventType
+{
     UserCreated,
     UserDeleted,
     UserUpdated,

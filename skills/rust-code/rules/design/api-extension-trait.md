@@ -10,14 +10,17 @@ Rust's orphan rules prevent implementing external traits on external types. Exte
 
 ```rust
 // Can't add methods directly to external types
-impl Vec<u8> {
-    fn as_hex(&self) -> String {
+impl Vec<u8>
+{
+    fn as_hex(&self) -> String
+    {
         // Error: cannot define inherent impl for a type outside this crate
     }
 }
 
 // Can't implement external trait for external type
-impl SomeExternalTrait for Vec<u8> {
+impl SomeExternalTrait for Vec<u8>
+{
     // Error: orphan rules violation
 }
 ```
@@ -26,20 +29,24 @@ impl SomeExternalTrait for Vec<u8> {
 
 ```rust
 // Define an extension trait
-pub trait ByteSliceExt {
+pub trait ByteSliceExt
+{
     fn as_hex(&self) -> String;
     fn is_ascii_printable(&self) -> bool;
 }
 
 // Implement for the external type
-impl ByteSliceExt for [u8] {
-    fn as_hex(&self) -> String {
+impl ByteSliceExt for [u8]
+{
+    fn as_hex(&self) -> String
+    {
         self.iter()
             .map(|b| format!("{:02x}", b))
             .collect()
     }
     
-    fn is_ascii_printable(&self) -> bool {
+    fn is_ascii_printable(&self) -> bool
+    {
         self.iter().all(|b| b.is_ascii_graphic() || b.is_ascii_whitespace())
     }
 }
@@ -55,13 +62,17 @@ println!("{}", data.as_hex());  // "68656c6c6f"
 
 ```rust
 // Standard naming: TypeExt for extending Type
-pub trait OptionExt<T> {
+pub trait OptionExt<T>
+{
     fn unwrap_or_log(self, msg: &str) -> Option<T>;
 }
 
-impl<T> OptionExt<T> for Option<T> {
-    fn unwrap_or_log(self, msg: &str) -> Option<T> {
-        if self.is_none() {
+impl<T> OptionExt<T> for Option<T>
+{
+    fn unwrap_or_log(self, msg: &str) -> Option<T>
+    {
+        if self.is_none()
+        {
             log::warn!("{}", msg);
         }
         self
@@ -69,13 +80,17 @@ impl<T> OptionExt<T> for Option<T> {
 }
 
 // For generic extensions
-pub trait ResultExt<T, E> {
+pub trait ResultExt<T, E>
+{
     fn log_err(self) -> Self;
 }
 
-impl<T, E: std::fmt::Display> ResultExt<T, E> for Result<T, E> {
-    fn log_err(self) -> Self {
-        if let Err(ref e) = self {
+impl<T, E: std::fmt::Display> ResultExt<T, E> for Result<T, E>
+{
+    fn log_err(self) -> Self
+    {
+        if let Err(ref e) = self
+        {
             log::error!("{}", e);
         }
         self
@@ -109,16 +124,22 @@ let content = std::fs::read_to_string(path)
 
 ```rust
 // Extension only visible where imported
-mod string_utils {
-    pub trait StringExt {
+mod string_utils
+{
+    pub trait StringExt
+    {
         fn truncate_ellipsis(&self, max_len: usize) -> String;
     }
     
-    impl StringExt for str {
-        fn truncate_ellipsis(&self, max_len: usize) -> String {
-            if self.len() <= max_len {
+    impl StringExt for str
+    {
+        fn truncate_ellipsis(&self, max_len: usize) -> String
+        {
+            if self.len() <= max_len
+            {
                 self.to_string()
-            } else {
+            } else
+            {
                 format!("{}...", &self[..max_len.saturating_sub(3)])
             }
         }
@@ -133,18 +154,21 @@ let short = "very long string".truncate_ellipsis(10);
 ## Generic Extensions with Bounds
 
 ```rust
-pub trait VecExt<T> {
+pub trait VecExt<T>
+{
     fn push_if_unique(&mut self, item: T)
     where
         T: PartialEq;
 }
 
-impl<T> VecExt<T> for Vec<T> {
+impl<T> VecExt<T> for Vec<T>
+{
     fn push_if_unique(&mut self, item: T)
     where
         T: PartialEq,
     {
-        if !self.contains(&item) {
+        if !self.contains(&item)
+        {
             self.push(item);
         }
     }

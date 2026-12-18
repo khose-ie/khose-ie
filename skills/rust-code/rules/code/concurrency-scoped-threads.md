@@ -12,7 +12,8 @@ Scoped threads (stable since Rust 1.63) guarantee that all threads spawned insid
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-fn parallel_sum(data: &[i64]) -> i64 {
+fn parallel_sum(data: &[i64]) -> i64
+{
     // Arc + clone just to share a slice — heap overhead, boilerplate
     let data = Arc::new(data.to_vec()); // unnecessary clone of entire slice
     let mid = data.len() / 2;
@@ -32,7 +33,8 @@ fn parallel_sum(data: &[i64]) -> i64 {
 ```rust
 use std::thread;
 
-fn parallel_sum(data: &[i64]) -> i64 {
+fn parallel_sum(data: &[i64]) -> i64
+{
     let mid = data.len() / 2;
     let (left, right) = data.split_at(mid);
 
@@ -44,7 +46,8 @@ fn parallel_sum(data: &[i64]) -> i64 {
 }
 
 // Mutable borrows work too — as long as they don't alias
-fn parallel_fill(left: &mut [u8], right: &mut [u8]) {
+fn parallel_fill(left: &mut [u8], right: &mut [u8])
+{
     thread::scope(|s| {
         s.spawn(|| left.fill(0xAA));
         s.spawn(|| right.fill(0xBB));

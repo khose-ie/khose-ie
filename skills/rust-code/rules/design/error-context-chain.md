@@ -10,7 +10,8 @@ Raw errors often lack information about what operation failed. Adding context cr
 
 ```rust
 // Raw error - no context
-fn load_user(id: u64) -> Result<User, Error> {
+fn load_user(id: u64) -> Result<User, Error>
+{
     let path = format!("users/{}.json", id);
     let content = std::fs::read_to_string(&path)?;
     Ok(serde_json::from_str(&content)?)
@@ -25,7 +26,8 @@ fn load_user(id: u64) -> Result<User, Error> {
 ```rust
 use anyhow::{Context, Result};
 
-fn load_user(id: u64) -> Result<User> {
+fn load_user(id: u64) -> Result<User>
+{
     let path = format!("users/{}.json", id);
     
     let content = std::fs::read_to_string(&path)
@@ -61,7 +63,8 @@ fs::read_to_string(path)
 ## Building Context Chains
 
 ```rust
-fn process_order(order_id: u64) -> Result<()> {
+fn process_order(order_id: u64) -> Result<()>
+{
     let order = fetch_order(order_id)
         .with_context(|| format!("failed to fetch order {}", order_id))?;
     
@@ -86,8 +89,10 @@ fn process_order(order_id: u64) -> Result<()> {
 ## Displaying Error Chains
 
 ```rust
-fn main() {
-    if let Err(e) = run() {
+fn main()
+{
+    if let Err(e) = run()
+    {
         // Just top-level message
         eprintln!("Error: {}", e);
         
@@ -98,7 +103,8 @@ fn main() {
         eprintln!("Error: {:?}", e);
         
         // Iterate through chain
-        for (i, cause) in e.chain().enumerate() {
+        for (i, cause) in e.chain().enumerate()
+        {
             eprintln!("  {}: {}", i, cause);
         }
     }
@@ -111,23 +117,27 @@ fn main() {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-pub enum AppError {
+pub enum AppError
+{
     #[error("failed to load config from {path}")]
-    ConfigLoad {
+    ConfigLoad
+    {
         path: String,
         #[source]
         cause: std::io::Error,
     },
     
     #[error("failed to connect to database")]
-    Database {
+    Database
+    {
         #[source]
         cause: sqlx::Error,
     },
 }
 
 // Usage
-fn load_config(path: &str) -> Result<Config, AppError> {
+fn load_config(path: &str) -> Result<Config, AppError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(|e| AppError::ConfigLoad {
             path: path.to_string(),

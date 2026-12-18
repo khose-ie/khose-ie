@@ -10,14 +10,21 @@ The `#[cfg(test)]` attribute ensures test code is only compiled during `cargo te
 
 ```rust
 // Tests without cfg(test) - compiled into release binary
-mod tests {
+mod tests
+{
     #[test]
-    fn test_something() { ... }  // Included in release build!
+    fn test_something()
+    {
+        ...
+    }  // Included in release build!
 }
 
 // Tests in separate file without access to private items
 // src/my_module.rs
-fn private_helper() { ... }
+fn private_helper()
+{
+    ...
+}
 
 // tests/my_module_test.rs
 // Can't access private_helper!
@@ -28,25 +35,30 @@ fn private_helper() { ... }
 ```rust
 // src/my_module.rs
 
-fn public_api() -> i32 {
+fn public_api() -> i32
+{
     private_helper() * 2
 }
 
-fn private_helper() -> i32 {
+fn private_helper() -> i32
+{
     21
 }
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;  // Access to private items
     
     #[test]
-    fn test_public_api() {
+    fn test_public_api()
+    {
         assert_eq!(public_api(), 42);
     }
     
     #[test]
-    fn test_private_helper() {
+    fn test_private_helper()
+    {
         assert_eq!(private_helper(), 21);  // Can test private!
     }
 }
@@ -61,26 +73,36 @@ mod lexer;
 mod ast;
 
 // src/parser.rs
-pub fn parse(input: &str) -> Result<Ast, Error> {
+pub fn parse(input: &str) -> Result<Ast, Error>
+{
     let tokens = tokenize(input)?;
     build_ast(tokens)
 }
 
-fn tokenize(input: &str) -> Result<Vec<Token>, Error> { ... }
-fn build_ast(tokens: Vec<Token>) -> Result<Ast, Error> { ... }
+fn tokenize(input: &str) -> Result<Vec<Token>, Error>
+{
+    ...
+}
+fn build_ast(tokens: Vec<Token>) -> Result<Ast, Error>
+{
+    ...
+}
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     #[test]
-    fn test_parse_simple() {
+    fn test_parse_simple()
+    {
         let ast = parse("1 + 2").unwrap();
         assert_eq!(ast.evaluate(), 3);
     }
     
     #[test]
-    fn test_tokenize() {
+    fn test_tokenize()
+    {
         let tokens = tokenize("1 + 2").unwrap();
         assert_eq!(tokens.len(), 3);
     }
@@ -91,11 +113,13 @@ mod tests {
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     // Test-only helpers
-    fn create_test_data() -> Data {
+    fn create_test_data() -> Data
+    {
         Data {
             id: 1,
             name: "test".into(),
@@ -103,13 +127,15 @@ mod tests {
         }
     }
     
-    fn assert_valid(data: &Data) {
+    fn assert_valid(data: &Data)
+    {
         assert!(data.id > 0);
         assert!(!data.name.is_empty());
     }
     
     #[test]
-    fn test_processing() {
+    fn test_processing()
+    {
         let data = create_test_data();
         let result = process(&data);
         assert_valid(&result);
@@ -122,24 +148,36 @@ mod tests {
 ```rust
 // For larger test suites, use submodules
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
-    mod parsing {
+    mod parsing
+    {
         use super::*;
         
         #[test]
-        fn test_parse_number() { ... }
+        fn test_parse_number()
+        {
+            ...
+        }
         
         #[test]
-        fn test_parse_string() { ... }
+        fn test_parse_string()
+        {
+            ...
+        }
     }
     
-    mod validation {
+    mod validation
+    {
         use super::*;
         
         #[test]
-        fn test_validate_range() { ... }
+        fn test_validate_range()
+        {
+            ...
+        }
     }
 }
 ```

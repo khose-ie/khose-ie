@@ -10,44 +10,98 @@ Rust's naming conventions are enforced by the compiler and linter. Consistent na
 
 ```rust
 // Lowercase types - compiler warns
-struct http_client { ... }  // warning: type `http_client` should have an upper camel case name
-trait serializable { ... }  // warning
-enum response_type { ... }  // warning
+struct http_client
+{
+    ...
+}  // warning: type `http_client` should have an upper camel case name
+trait serializable
+{
+    ...
+}  // warning
+enum response_type
+{
+    ...
+}  // warning
 
 // Screaming case for types
-struct HTTP_CLIENT { ... }  // Not idiomatic
+struct HTTP_CLIENT
+{
+    ...
+}  // Not idiomatic
 ```
 
 ## Good
 
 ```rust
 // UpperCamelCase for all types
-struct HttpClient { ... }
-trait Serializable { ... }
-enum ResponseType { ... }
+struct HttpClient
+{
+    ...
+}
+trait Serializable
+{
+    ...
+}
+enum ResponseType
+{
+    ...
+}
 
 // Compound words
-struct TcpConnection { ... }
-struct IoError { ... }
-struct FileReader { ... }
+struct TcpConnection
+{
+    ...
+}
+struct IoError
+{
+    ...
+}
+struct FileReader
+{
+    ...
+}
 
 // Generic types
-struct HashMap<K, V> { ... }
-struct Result<T, E> { ... }
+struct HashMap<K, V>
+{
+    ...
+}
+struct Result<T, E>
+{
+    ...
+}
 ```
 
 ## Acronyms
 
 ```rust
 // Treat acronyms as words (capitalize first letter only)
-struct HttpServer { ... }      // Not HTTPServer
-struct JsonParser { ... }      // Not JSONParser
-struct Uuid { ... }            // Not UUID
-struct TcpStream { ... }       // Not TCPStream
+struct HttpServer
+{
+    ...
+}      // Not HTTPServer
+struct JsonParser
+{
+    ...
+}      // Not JSONParser
+struct Uuid
+{
+    ...
+}            // Not UUID
+struct TcpStream
+{
+    ...
+}       // Not TCPStream
 
 // Exception: Two-letter acronyms can be all caps
-struct IOError { ... }         // Acceptable
-struct IoError { ... }         // Also acceptable (preferred)
+struct IOError
+{
+    ...
+}         // Acceptable
+struct IoError
+{
+    ...
+}         // Also acceptable (preferred)
 ```
 
 ## Type Aliases

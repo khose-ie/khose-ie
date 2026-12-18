@@ -10,20 +10,26 @@
 
 ```rust
 // Returning Option loses error context
-fn read_config(path: &str) -> Option<Config> {
+fn read_config(path: &str) -> Option<Config>
+{
     let content = std::fs::read_to_string(path).ok()?;  // Why did it fail?
     toml::from_str(&content).ok()  // Parse error lost
 }
 
 // Panicking on errors
-fn read_config(path: &str) -> Config {
+fn read_config(path: &str) -> Config
+{
     let content = std::fs::read_to_string(path).unwrap();  // Crashes
     toml::from_str(&content).unwrap()  // Crashes
 }
 
 // Sentinel values
-fn divide(a: i32, b: i32) -> i32 {
-    if b == 0 { return -1; }  // Magic value, easy to miss
+fn divide(a: i32, b: i32) -> i32
+{
+    if b == 0
+    {
+        return -1;
+    }  // Magic value, easy to miss
     a / b
 }
 ```
@@ -32,22 +38,26 @@ fn divide(a: i32, b: i32) -> i32 {
 
 ```rust
 // Result with clear error type
-fn read_config(path: &str) -> Result<Config, ConfigError> {
+fn read_config(path: &str) -> Result<Config, ConfigError>
+{
     let content = std::fs::read_to_string(path)
         .map_err(ConfigError::IoError)?;
     toml::from_str(&content)
         .map_err(ConfigError::ParseError)
 }
 
-fn divide(a: i32, b: i32) -> Result<i32, DivisionError> {
-    if b == 0 {
+fn divide(a: i32, b: i32) -> Result<i32, DivisionError>
+{
+    if b == 0
+    {
         return Err(DivisionError::DivideByZero);
     }
     Ok(a / b)
 }
 
 // Caller must handle
-match divide(10, 0) {
+match divide(10, 0)
+{
     Ok(result) => println!("Result: {}", result),
     Err(e) => println!("Error: {}", e),
 }
@@ -56,7 +66,8 @@ match divide(10, 0) {
 ## The ? Operator
 
 ```rust
-fn process_file(path: &str) -> Result<ProcessedData, Error> {
+fn process_file(path: &str) -> Result<ProcessedData, Error>
+{
     let content = std::fs::read_to_string(path)?;  // Propagates Err
     let parsed: RawData = serde_json::from_str(&content)?;
     let validated = validate(parsed)?;
@@ -65,8 +76,10 @@ fn process_file(path: &str) -> Result<ProcessedData, Error> {
 }
 
 // Equivalent to:
-fn process_file(path: &str) -> Result<ProcessedData, Error> {
-    let content = match std::fs::read_to_string(path) {
+fn process_file(path: &str) -> Result<ProcessedData, Error>
+{
+    let content = match std::fs::read_to_string(path)
+    {
         Ok(c) => c,
         Err(e) => return Err(e.into()),
     };
@@ -103,7 +116,8 @@ let maybe_value: Option<i32> = result.ok();
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-pub enum ConfigError {
+pub enum ConfigError
+{
     #[error("failed to read file: {0}")]
     Io(#[from] std::io::Error),
     
@@ -114,10 +128,12 @@ pub enum ConfigError {
     MissingField(String),
 }
 
-fn load_config(path: &str) -> Result<Config, ConfigError> {
+fn load_config(path: &str) -> Result<Config, ConfigError>
+{
     let content = std::fs::read_to_string(path)?;  // Io error
     let config: Config = toml::from_str(&content)?;  // Parse error
-    if config.name.is_empty() {
+    if config.name.is_empty()
+    {
         return Err(ConfigError::MissingField("name".into()));
     }
     Ok(config)

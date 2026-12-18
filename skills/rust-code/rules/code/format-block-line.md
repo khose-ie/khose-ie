@@ -9,11 +9,13 @@ Blank lines make the structure of a function easier to scan by separating contro
 ## Bad
 
 ```rust
-fn update(state: &mut State) -> Result<(), Error> {
+fn update(state: &mut State) -> Result<(), Error>
+{
     state.count += 1;
     state.ready = true;
     notify(state);
-    if state.ready {
+    if state.ready
+    {
         state.run()?;
     }
     Ok(())
@@ -25,13 +27,15 @@ The state updates, action, control-flow block, and return path run together with
 ## Good
 
 ```rust
-fn update(state: &mut State) -> Result<(), Error> {
+fn update(state: &mut State) -> Result<(), Error>
+{
     state.count += 1;
     state.ready = true;
 
     notify(state);
 
-    if state.ready {
+    if state.ready
+    {
         state.run()?;
     }
 

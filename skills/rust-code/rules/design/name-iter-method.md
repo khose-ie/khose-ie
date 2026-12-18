@@ -9,21 +9,26 @@ Rust has a strong convention for iterator method names. Following these conventi
 ## Bad
 
 ```rust
-struct Collection<T> {
+struct Collection<T>
+{
     items: Vec<T>,
 }
 
-impl<T> Collection<T> {
+impl<T> Collection<T>
+{
     // Non-standard names - confusing
-    fn elements(&self) -> impl Iterator<Item = &T> {
+    fn elements(&self) -> impl Iterator<Item = &T>
+    {
         self.items.iter()
     }
     
-    fn get_iterator(&self) -> impl Iterator<Item = &T> {
+    fn get_iterator(&self) -> impl Iterator<Item = &T>
+    {
         self.items.iter()
     }
     
-    fn to_iter(self) -> impl Iterator<Item = T> {
+    fn to_iter(self) -> impl Iterator<Item = T>
+    {
         self.items.into_iter()
     }
 }
@@ -32,46 +37,56 @@ impl<T> Collection<T> {
 ## Good
 
 ```rust
-struct Collection<T> {
+struct Collection<T>
+{
     items: Vec<T>,
 }
 
-impl<T> Collection<T> {
+impl<T> Collection<T>
+{
     /// Returns an iterator over references.
-    fn iter(&self) -> impl Iterator<Item = &T> {
+    fn iter(&self) -> impl Iterator<Item = &T>
+    {
         self.items.iter()
     }
     
     /// Returns an iterator over mutable references.
-    fn iter_mut(&mut self) -> impl Iterator<Item = &mut T> {
+    fn iter_mut(&mut self) -> impl Iterator<Item = &mut T>
+    {
         self.items.iter_mut()
     }
 }
 
 // Implement IntoIterator for for-loop support
-impl<T> IntoIterator for Collection<T> {
+impl<T> IntoIterator for Collection<T>
+{
     type Item = T;
     type IntoIter = std::vec::IntoIter<T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.into_iter()
     }
 }
 
-impl<'a, T> IntoIterator for &'a Collection<T> {
+impl<'a, T> IntoIterator for &'a Collection<T>
+{
     type Item = &'a T;
     type IntoIter = std::slice::Iter<'a, T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.iter()
     }
 }
 
-impl<'a, T> IntoIterator for &'a mut Collection<T> {
+impl<'a, T> IntoIterator for &'a mut Collection<T>
+{
     type Item = &'a mut T;
     type IntoIter = std::slice::IterMut<'a, T>;
     
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.items.iter_mut()
     }
 }
@@ -91,15 +106,21 @@ impl<'a, T> IntoIterator for &'a mut Collection<T> {
 let col = Collection { items: vec![1, 2, 3] };
 
 // These all work with proper IntoIterator impls
-for item in &col {           // Calls (&col).into_iter() -> iter()
+for item in &col
+{
+    // Calls (&col).into_iter() -> iter()
     println!("{}", item);    // &i32
 }
 
-for item in &mut col {       // Calls (&mut col).into_iter() -> iter_mut()
+for item in &mut col
+{
+    // Calls (&mut col).into_iter() -> iter_mut()
     *item += 1;              // &mut i32
 }
 
-for item in col {            // Calls col.into_iter()
+for item in col
+{
+    // Calls col.into_iter()
     process(item);           // i32, consumes col
 }
 ```
@@ -107,20 +128,33 @@ for item in col {            // Calls col.into_iter()
 ## Additional Iterator Methods
 
 ```rust
-impl<T> Collection<T> {
+impl<T> Collection<T>
+{
     // Domain-specific iterators follow similar patterns
     
     /// Iterates over keys (for map-like structures).
-    fn keys(&self) -> impl Iterator<Item = &K> { ... }
+    fn keys(&self) -> impl Iterator<Item = &K>
+    {
+        ...
+    }
     
     /// Iterates over values.
-    fn values(&self) -> impl Iterator<Item = &V> { ... }
+    fn values(&self) -> impl Iterator<Item = &V>
+    {
+        ...
+    }
     
     /// Iterates over mutable values.
-    fn values_mut(&mut self) -> impl Iterator<Item = &mut V> { ... }
+    fn values_mut(&mut self) -> impl Iterator<Item = &mut V>
+    {
+        ...
+    }
     
     /// Drains elements, leaving container empty.
-    fn drain(&mut self) -> impl Iterator<Item = T> { ... }
+    fn drain(&mut self) -> impl Iterator<Item = T>
+    {
+        ...
+    }
 }
 ```
 

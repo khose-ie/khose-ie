@@ -10,27 +10,58 @@ Rust uses `snake_case` for "value-level" names—functions, methods, variables, 
 
 ```rust
 // CamelCase functions - compiler warns
-fn calculateTotal() -> f64 { ... }  // warning: function `calculateTotal` should have a snake case name
-fn getUserName() -> String { ... }  // warning
+fn calculateTotal() -> f64
+{
+    ...
+}  // warning: function `calculateTotal` should have a snake case name
+fn getUserName() -> String
+{
+    ...
+}  // warning
 
 // Inconsistent naming
-fn get_user() -> User { ... }
-fn fetchOrder() -> Order { ... }  // Mixed conventions
+fn get_user() -> User
+{
+    ...
+}
+fn fetchOrder() -> Order
+{
+    ...
+}  // Mixed conventions
 ```
 
 ## Good
 
 ```rust
 // snake_case for functions
-fn calculate_total() -> f64 { ... }
-fn get_user_name() -> String { ... }
-fn fetch_order() -> Order { ... }
+fn calculate_total() -> f64
+{
+    ...
+}
+fn get_user_name() -> String
+{
+    ...
+}
+fn fetch_order() -> Order
+{
+    ...
+}
 
 // snake_case for methods
-impl User {
-    fn full_name(&self) -> String { ... }
-    fn is_active(&self) -> bool { ... }
-    fn set_email(&mut self, email: &str) { ... }
+impl User
+{
+    fn full_name(&self) -> String
+    {
+        ...
+    }
+    fn is_active(&self) -> bool
+    {
+        ...
+    }
+    fn set_email(&mut self, email: &str)
+    {
+        ...
+    }
 }
 
 // snake_case for variables
@@ -48,9 +79,18 @@ mod json_parser;
 
 ```rust
 // Lowercase acronyms in snake_case
-fn parse_json() -> Json { ... }   // Not parse_JSON
-fn connect_tcp() -> TcpStream { ... }   // Not connect_TCP
-fn generate_uuid() -> Uuid { ... }      // Not generate_UUID
+fn parse_json() -> Json
+{
+    ...
+}   // Not parse_JSON
+fn connect_tcp() -> TcpStream
+{
+    ...
+}   // Not connect_TCP
+fn generate_uuid() -> Uuid
+{
+    ...
+}      // Not generate_UUID
 
 let http_response = fetch();
 let json_data = parse();
@@ -59,7 +99,8 @@ let json_data = parse();
 ## Local Variables
 
 ```rust
-fn process_data(input_data: &[u8]) -> Result<Output, Error> {
+fn process_data(input_data: &[u8]) -> Result<Output, Error>
+{
     let raw_bytes = input_data;
     let decoded_string = decode(raw_bytes)?;
     let parsed_value = parse(&decoded_string)?;

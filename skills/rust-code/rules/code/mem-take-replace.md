@@ -9,13 +9,16 @@ Rust's ownership rules prevent you from moving a field out of a `&mut self` refe
 ## Bad
 
 ```rust
-struct Processor {
+struct Processor
+{
     items: Vec<String>,
 }
 
-impl Processor {
+impl Processor
+{
     // clones the entire Vec just to drain it — unnecessary allocation
-    fn flush(&mut self) -> Vec<String> {
+    fn flush(&mut self) -> Vec<String>
+    {
         let v = self.items.clone();
         self.items.clear();
         v
@@ -28,13 +31,16 @@ impl Processor {
 ```rust
 use std::mem;
 
-struct Processor {
+struct Processor
+{
     items: Vec<String>,
 }
 
-impl Processor {
+impl Processor
+{
     // moves the Vec out in one step, leaving an empty Vec behind
-    fn flush(&mut self) -> Vec<String> {
+    fn flush(&mut self) -> Vec<String>
+    {
         mem::take(&mut self.items)
     }
 }
@@ -50,35 +56,51 @@ A common pattern in state machines and `Future::poll` implementations is replaci
 use std::mem;
 
 #[derive(Debug)]
-enum State {
+enum State
+{
     Idle,
-    Loading { url: String },
-    Done { body: String },
+    Loading
+    {
+        url: String
+    },
+    Done
+    {
+        body: String
+    },
 }
 
-impl Default for State {
-    fn default() -> Self {
+impl Default for State
+{
+    fn default() -> Self
+    {
         State::Idle
     }
 }
 
-struct Machine {
+struct Machine
+{
     state: State,
 }
 
-impl Machine {
-    fn start_load(&mut self, url: String) {
+impl Machine
+{
+    fn start_load(&mut self, url: String)
+    {
         // replace Idle with Loading, getting Idle back (discarded here)
         let _prev = mem::replace(&mut self.state, State::Loading { url });
     }
 
-    fn complete(&mut self, body: String) {
+    fn complete(&mut self, body: String)
+    {
         // replace Loading with Done; capture old state if needed for logging
-        match mem::replace(&mut self.state, State::Done { body }) {
-            State::Loading { url } => {
+        match mem::replace(&mut self.state, State::Done { body })
+        {
+            State::Loading { url } =>
+            {
                 println!("finished loading {url}");
             }
-            other => {
+            other =>
+            {
                 // unexpected transition — put it back or handle the error
                 self.state = other;
             }
@@ -94,13 +116,16 @@ impl Machine {
 ```rust
 use std::mem;
 
-struct FileWriter {
+struct FileWriter
+{
     buffer: Vec<u8>,
     // imagine a real file handle here
 }
 
-impl Drop for FileWriter {
-    fn drop(&mut self) {
+impl Drop for FileWriter
+{
+    fn drop(&mut self)
+    {
         let data = mem::take(&mut self.buffer);
         // flush `data` to disk without an extra allocation
         let _ = data; // pretend this writes somewhere

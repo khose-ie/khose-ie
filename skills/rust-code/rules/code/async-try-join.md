@@ -10,7 +10,8 @@ When running multiple fallible operations concurrently, `try_join!` returns `Err
 
 ```rust
 // Sequential - slow and no early return benefit
-async fn fetch_all() -> Result<(A, B, C)> {
+async fn fetch_all() -> Result<(A, B, C)>
+{
     let a = fetch_a().await?;  // If this fails, we wait for nothing
     let b = fetch_b().await?;  // But if this fails, we waited for A
     let c = fetch_c().await?;
@@ -18,7 +19,8 @@ async fn fetch_all() -> Result<(A, B, C)> {
 }
 
 // join! ignores errors
-async fn fetch_all() -> (Result<A>, Result<B>, Result<C>) {
+async fn fetch_all() -> (Result<A>, Result<B>, Result<C>)
+{
     let (a, b, c) = join!(fetch_a(), fetch_b(), fetch_c());
     // All complete even if first one failed
     (a, b, c)  // Now we have to handle three Results
@@ -30,7 +32,8 @@ async fn fetch_all() -> (Result<A>, Result<B>, Result<C>) {
 ```rust
 use tokio::try_join;
 
-async fn fetch_all() -> Result<(A, B, C)> {
+async fn fetch_all() -> Result<(A, B, C)>
+{
     // Concurrent AND fail-fast
     let (a, b, c) = try_join!(
         fetch_a(),
@@ -44,7 +47,8 @@ async fn fetch_all() -> Result<(A, B, C)> {
 // For dynamic collections
 use futures::future::try_join_all;
 
-async fn fetch_users(ids: &[u64]) -> Result<Vec<User>> {
+async fn fetch_users(ids: &[u64]) -> Result<Vec<User>>
+{
     let futures: Vec<_> = ids.iter()
         .map(|id| fetch_user(*id))
         .collect();
@@ -57,7 +61,8 @@ async fn fetch_users(ids: &[u64]) -> Result<Vec<User>> {
 
 ```rust
 // Different error types - need common error type
-async fn mixed_operations() -> Result<(A, B), Error> {
+async fn mixed_operations() -> Result<(A, B), Error>
+{
     let (a, b) = try_join!(
         fetch_a().map_err(Error::from),  // Convert errors
         fetch_b().map_err(Error::from),
@@ -66,20 +71,24 @@ async fn mixed_operations() -> Result<(A, B), Error> {
 }
 
 // Collect all results, then handle errors
-async fn all_or_nothing(ids: &[u64]) -> Result<Vec<User>> {
+async fn all_or_nothing(ids: &[u64]) -> Result<Vec<User>>
+{
     try_join_all(ids.iter().map(|id| fetch_user(*id))).await
 }
 
 // Collect successes, log failures
-async fn best_effort(ids: &[u64]) -> Vec<User> {
+async fn best_effort(ids: &[u64]) -> Vec<User>
+{
     let results = futures::future::join_all(
         ids.iter().map(|id| fetch_user(*id))
     ).await;
     
     results.into_iter()
-        .filter_map(|r| match r {
+        .filter_map(|r| match r
+           {
             Ok(user) => Some(user),
-            Err(e) => {
+            Err(e) =>
+               {
                 log::warn!("Failed to fetch user: {}", e);
                 None
             }
@@ -92,7 +101,8 @@ async fn best_effort(ids: &[u64]) -> Vec<User> {
 
 ```rust
 // try_join! cancels remaining futures on error
-async fn with_cancellation() -> Result<()> {
+async fn with_cancellation() -> Result<()>
+{
     // If fetch_a() fails, fetch_b() and fetch_c() are dropped
     // But "dropped" != "immediately stopped"
     // They stop at their next .await point
@@ -121,7 +131,8 @@ async fn with_cancellation() -> Result<()> {
 ```rust
 use tokio::time::{timeout, Duration};
 
-async fn fetch_with_timeout() -> Result<(A, B)> {
+async fn fetch_with_timeout() -> Result<(A, B)>
+{
     timeout(
         Duration::from_secs(10),
         try_join!(fetch_a(), fetch_b())
@@ -131,7 +142,8 @@ async fn fetch_with_timeout() -> Result<(A, B)> {
 }
 
 // Per-operation timeout
-async fn individual_timeouts() -> Result<(A, B)> {
+async fn individual_timeouts() -> Result<(A, B)>
+{
     try_join!(
         timeout(Duration::from_secs(5), fetch_a())
             .map_err(|_| Error::Timeout)
@@ -157,8 +169,10 @@ futures.push(fetch_a());
 futures.push(fetch_b());
 futures.push(fetch_c());
 
-while let Some(result) = futures.next().await {
-    match result {
+while let Some(result) = futures.next().await
+{
+    match result
+    {
         Ok(data) => process(data),
         Err(e) => return Err(e),  // Can fail fast manually
     }

@@ -10,16 +10,19 @@ Const generics let a single type or function work for any array size — or othe
 
 ```rust
 // works only for one fixed size — must be copy-pasted per size
-fn sum_4(arr: [i32; 4]) -> i32 {
+fn sum_4(arr: [i32; 4]) -> i32
+{
     arr.iter().sum()
 }
 
-fn sum_8(arr: [i32; 8]) -> i32 {
+fn sum_8(arr: [i32; 8]) -> i32
+{
     arr.iter().sum()
 }
 
 // carries runtime length — extra field, heap allocation, no compile-time bounds
-struct Buffer {
+struct Buffer
+{
     data: Vec<u8>,
     capacity: usize,
 }
@@ -29,7 +32,8 @@ struct Buffer {
 
 ```rust
 // one generic function works for any array size; N is inferred from the argument
-fn sum<const N: usize>(arr: [i32; N]) -> i32 {
+fn sum<const N: usize>(arr: [i32; N]) -> i32
+{
     arr.iter().sum()
 }
 
@@ -37,27 +41,34 @@ let total = sum([1, 2, 3, 4]);       // N = 4, inferred
 let total8 = sum([0i32; 8]);         // N = 8, inferred
 
 // stack-allocated buffer parameterized by capacity — no heap, no runtime length
-struct Buffer<const N: usize> {
+struct Buffer<const N: usize>
+{
     data: [u8; N],
     len: usize,
 }
 
-impl<const N: usize> Buffer<N> {
-    const fn new() -> Self {
+impl<const N: usize> Buffer<N>
+{
+    const fn new() -> Self
+    {
         Self { data: [0u8; N], len: 0 }
     }
 
-    fn push(&mut self, byte: u8) -> bool {
-        if self.len < N {
+    fn push(&mut self, byte: u8) -> bool
+    {
+        if self.len < N
+        {
             self.data[self.len] = byte;
             self.len += 1;
             true
-        } else {
+        } else
+        {
             false
         }
     }
 
-    fn as_slice(&self) -> &[u8] {
+    fn as_slice(&self) -> &[u8]
+    {
         &self.data[..self.len]
     }
 }
@@ -70,9 +81,11 @@ large.push(99);
 
 // const generic used as an array length computed from another const
 const BLOCK: usize = 16;
-fn xor_block<const N: usize>(a: [u8; N], b: [u8; N]) -> [u8; N] {
+fn xor_block<const N: usize>(a: [u8; N], b: [u8; N]) -> [u8; N]
+{
     let mut out = [0u8; N];
-    for i in 0..N {
+    for i in 0..N
+    {
         out[i] = a[i] ^ b[i];
     }
     out

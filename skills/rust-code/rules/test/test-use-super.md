@@ -11,13 +11,15 @@ The test module is a child of the module being tested. `use super::*` imports al
 ```rust
 // Verbose imports
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use crate::my_module::public_function;
     use crate::my_module::MyStruct;
     // Can't access private items this way!
     
     #[test]
-    fn test_function() {
+    fn test_function()
+    {
         let result = public_function();
         // ...
     }
@@ -28,30 +30,46 @@ mod tests {
 
 ```rust
 // src/my_module.rs
-pub struct PublicStruct { ... }
-struct PrivateStruct { ... }  // Private
+pub struct PublicStruct
+{
+    ...
+}
+struct PrivateStruct
+{
+    ...
+}  // Private
 
-pub fn public_function() -> i32 { ... }
-fn private_helper() -> i32 { ... }  // Private
+pub fn public_function() -> i32
+{
+    ...
+}
+fn private_helper() -> i32
+{
+    ...
+}  // Private
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;  // Imports everything from parent
     
     #[test]
-    fn test_public_struct() {
+    fn test_public_struct()
+    {
         let s = PublicStruct::new();
         // ...
     }
     
     #[test]
-    fn test_private_struct() {
+    fn test_private_struct()
+    {
         let s = PrivateStruct::new();  // Can access private!
         // ...
     }
     
     #[test]
-    fn test_private_helper() {
+    fn test_private_helper()
+    {
         assert_eq!(private_helper(), 42);  // Can test private!
     }
 }
@@ -61,7 +79,8 @@ mod tests {
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     // When you want to be explicit
     use super::{parse, ParseError, Token};
     
@@ -71,26 +90,39 @@ mod tests {
     use tempfile::TempDir;
     
     #[test]
-    fn test_parse() { ... }
+    fn test_parse()
+    {
+        ...
+    }
 }
 ```
 
 ## Nested Modules
 
 ```rust
-mod outer {
-    pub fn outer_fn() -> i32 { 1 }
+mod outer
+{
+    pub fn outer_fn() -> i32
+    {
+        1
+    }
     
-    mod inner {
-        pub fn inner_fn() -> i32 { 2 }
+    mod inner
+    {
+        pub fn inner_fn() -> i32
+        {
+            2
+        }
         
         #[cfg(test)]
-        mod tests {
+        mod tests
+        {
             use super::*;           // Gets inner's items
             use super::super::*;    // Gets outer's items
             
             #[test]
-            fn test_inner() {
+            fn test_inner()
+            {
                 assert_eq!(inner_fn(), 2);
                 assert_eq!(outer_fn(), 1);
             }
@@ -103,7 +135,8 @@ mod outer {
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     // Test-only dependencies

@@ -10,7 +10,8 @@ The AAA pattern makes tests readable and maintainable. Each section has a clear 
 
 ```rust
 #[test]
-fn test_user() {
+fn test_user()
+{
     assert_eq!(User::new("alice", "alice@example.com").unwrap().name(), "alice");
     assert!(User::new("", "email@example.com").is_err());
     let u = User::new("bob", "bob@example.com").unwrap();
@@ -24,7 +25,8 @@ fn test_user() {
 
 ```rust
 #[test]
-fn new_user_has_correct_name() {
+fn new_user_has_correct_name()
+{
     // Arrange
     let name = "alice";
     let email = "alice@example.com";
@@ -37,7 +39,8 @@ fn new_user_has_correct_name() {
 }
 
 #[test]
-fn user_creation_fails_with_empty_name() {
+fn user_creation_fails_with_empty_name()
+{
     // Arrange
     let name = "";
     let email = "email@example.com";
@@ -55,7 +58,8 @@ fn user_creation_fails_with_empty_name() {
 
 ```rust
 #[test]
-fn order_total_includes_tax() {
+fn order_total_includes_tax()
+{
     // Arrange
     let mut order = Order::new();
     order.add_item(Item::new("Widget", 100.00));
@@ -75,7 +79,8 @@ fn order_total_includes_tax() {
 
 ```rust
 #[test]
-fn search_returns_matching_documents() {
+fn search_returns_matching_documents()
+{
     // Arrange
     let mut index = SearchIndex::new();
     index.add_document(Document::new(1, "rust programming"));
@@ -98,7 +103,8 @@ fn search_returns_matching_documents() {
 
 ```rust
 #[tokio::test]
-async fn fetch_user_returns_user_data() {
+async fn fetch_user_returns_user_data()
+{
     // Arrange
     let client = TestClient::new();
     let user_id = 42;
@@ -117,30 +123,36 @@ async fn fetch_user_returns_user_data() {
 
 ```rust
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     // Arrange helpers
-    fn create_test_user() -> User {
+    fn create_test_user() -> User
+    {
         User::new("test", "test@example.com").unwrap()
     }
     
-    fn create_order_with_items(items: &[(&str, f64)]) -> Order {
+    fn create_order_with_items(items: &[(&str, f64)]) -> Order
+    {
         let mut order = Order::new();
-        for (name, price) in items {
+        for (name, price) in items
+        {
             order.add_item(Item::new(name, *price));
         }
         order
     }
     
     // Assert helpers
-    fn assert_order_total(order: &Order, expected: f64) {
+    fn assert_order_total(order: &Order, expected: f64)
+    {
         let total = order.calculate_total(0.0);
         assert!((total - expected).abs() < 0.01);
     }
     
     #[test]
-    fn order_total_sums_items() {
+    fn order_total_sums_items()
+    {
         // Arrange
         let order = create_order_with_items(&[
             ("A", 10.0),

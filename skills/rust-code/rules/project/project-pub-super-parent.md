@@ -18,7 +18,9 @@ pub fn internal_helper() {  // Visible to entire crate!
     // Helper only needed by lexer and ast
 }
 
-pub(crate) struct Token {  // Visible to entire crate
+pub(crate) struct Token
+{
+    // Visible to entire crate
     // Only parser submodules need this
 }
 ```
@@ -31,19 +33,22 @@ pub mod lexer;
 pub mod ast;
 
 // Shared types for parser submodules only
-pub(super) struct Token {
+pub(super) struct Token
+{
     pub(super) kind: TokenKind,
     pub(super) span: Span,
 }
 
-pub(super) fn shared_helper() -> Token {
+pub(super) fn shared_helper() -> Token
+{
     // Only visible in parser/*
 }
 
 // src/parser/lexer.rs
 use super::{Token, shared_helper};
 
-pub fn lex(input: &str) -> Vec<Token> {
+pub fn lex(input: &str) -> Vec<Token>
+{
     shared_helper();
     // ...
 }
@@ -51,7 +56,8 @@ pub fn lex(input: &str) -> Vec<Token> {
 // src/parser/ast.rs
 use super::Token;
 
-pub fn parse(tokens: Vec<Token>) -> Ast {
+pub fn parse(tokens: Vec<Token>) -> Ast
+{
     // ...
 }
 ```
@@ -77,13 +83,22 @@ mod query;
 mod pool;
 
 // Only this module's children can see
-pub(super) struct RawConnection { /* ... */ }
+pub(super) struct RawConnection
+{
+    /* ... */
+}
 
 // Entire crate can see
-pub(crate) struct Pool { /* ... */ }
+pub(crate) struct Pool
+{
+    /* ... */
+}
 
 // Everyone can see
-pub struct Database { /* ... */ }
+pub struct Database
+{
+    /* ... */
+}
 ```
 
 ## Pattern: Test Helpers
@@ -94,18 +109,21 @@ mod lexer;
 mod ast;
 
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::*;
     
     // Test helper visible only to parser module's tests
-    pub(super) fn make_test_token() -> Token {
+    pub(super) fn make_test_token() -> Token
+    {
         Token { kind: TokenKind::Test, span: Span::dummy() }
     }
 }
 
 // src/parser/lexer.rs
 #[cfg(test)]
-mod tests {
+mod tests
+{
     use super::super::tests::make_test_token;
     // ...
 }

@@ -12,14 +12,16 @@ Build scripts run on every Cargo invocation that touches their crate. Cargo deci
 // build.rs — overly broad, non-deterministic, network-dependent
 use std::process::Command;
 
-fn main() {
+fn main()
+{
     // re-runs on every build because no rerun directives are emitted
     // (Cargo default: re-run if ANY file changes)
 
     // fragile: parses version string instead of probing capability
     let output = Command::new("rustc").arg("--version").output().unwrap();
     let version = String::from_utf8(output.stdout).unwrap();
-    if version.contains("1.8") {
+    if version.contains("1.8")
+    {
         println!("cargo::rustc-cfg=has_feature");
     }
 
@@ -32,7 +34,8 @@ fn main() {
 
 ```rust
 // build.rs — narrow directives, capability probe via autocfg, no network
-fn main() {
+fn main()
+{
     // Only re-run when these specific files change
     println!("cargo::rerun-if-changed=build.rs");
     println!("cargo::rerun-if-changed=src/generated.rs");
@@ -44,7 +47,8 @@ fn main() {
     ac.emit_has_type("std::collections::BTreeMap");
 
     // Conditional cfg from env var
-    if std::env::var("MY_BUILD_FLAG").is_ok() {
+    if std::env::var("MY_BUILD_FLAG").is_ok()
+    {
         println!("cargo::rustc-cfg=my_feature");
     }
 }

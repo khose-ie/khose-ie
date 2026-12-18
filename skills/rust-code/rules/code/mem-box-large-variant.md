@@ -9,11 +9,16 @@ An enum's size is determined by its largest variant. If one variant contains a l
 ## Bad
 
 ```rust
-enum Message {
+enum Message
+{
     Quit,                              // 0 bytes of data
-    Move { x: i32, y: i32 },          // 8 bytes
+    Move
+    {
+        x: i32, y: i32
+    },          // 8 bytes
     Text(String),                      // 24 bytes
-    Image { 
+    Image
+    {
         data: [u8; 1024],             // 1024 bytes - forces entire enum to ~1032 bytes!
         width: u32, 
         height: u32 
@@ -31,15 +36,20 @@ let messages: Vec<Message> = vec![
 ## Good
 
 ```rust
-struct ImageData {
+struct ImageData
+{
     data: [u8; 1024],
     width: u32,
     height: u32,
 }
 
-enum Message {
+enum Message
+{
     Quit,
-    Move { x: i32, y: i32 },
+    Move
+    {
+        x: i32, y: i32
+    },
     Text(String),
     Image(Box<ImageData>),  // Now just 8 bytes (pointer)
 }
@@ -58,16 +68,24 @@ let messages: Vec<Message> = vec![
 use std::mem::size_of;
 
 // Before boxing
-enum BadEvent {
-    Click { x: u32, y: u32 },           // 8 bytes
+enum BadEvent
+{
+    Click
+    {
+        x: u32, y: u32
+    },           // 8 bytes
     KeyPress(char),                      // 4 bytes
     LargeData([u8; 256]),               // 256 bytes
 }
 println!("BadEvent: {} bytes", size_of::<BadEvent>());  // ~264 bytes
 
 // After boxing
-enum GoodEvent {
-    Click { x: u32, y: u32 },
+enum GoodEvent
+{
+    Click
+    {
+        x: u32, y: u32
+    },
     KeyPress(char),
     LargeData(Box<[u8; 256]>),          // 8 bytes (pointer)
 }
@@ -99,21 +117,25 @@ large_enum_variant = "warn"  # Warns when variants differ significantly
 
 ```rust
 // Won't compile - infinite size
-enum List {
+enum List
+{
     Cons(i32, List),
     Nil,
 }
 
 // Must box recursive variant
-enum List {
+enum List
+{
     Cons(i32, Box<List>),  // Now finite size
     Nil,
 }
 
 // Same for ASTs
-enum Expr {
+enum Expr
+{
     Number(i64),
-    BinOp {
+    BinOp
+    {
         op: Op,
         left: Box<Expr>,   // Recursive - must box
         right: Box<Expr>,
@@ -124,15 +146,19 @@ enum Expr {
 ## Pattern Matching with Boxed Variants
 
 ```rust
-enum Event {
+enum Event
+{
     Small(u32),
     Large(Box<LargeData>),
 }
 
-fn handle(event: Event) {
-    match event {
+fn handle(event: Event)
+{
+    match event
+    {
         Event::Small(n) => println!("Small: {}", n),
-        Event::Large(data) => {
+        Event::Large(data) =>
+        {
             // data is Box<LargeData>, dereference to access
             println!("Large: {} bytes", data.size);
         }
@@ -140,10 +166,13 @@ fn handle(event: Event) {
 }
 
 // Or match on reference
-fn handle_ref(event: &Event) {
-    match event {
+fn handle_ref(event: &Event)
+{
+    match event
+    {
         Event::Small(n) => println!("Small: {}", n),
-        Event::Large(data) => {
+        Event::Large(data) =>
+        {
             // data is &Box<LargeData>, auto-derefs
             println!("Large: {} bytes", data.size);
         }

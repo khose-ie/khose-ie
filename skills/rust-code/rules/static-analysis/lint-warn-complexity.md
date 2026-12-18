@@ -29,7 +29,8 @@ complexity = "warn"
 if !(x == 0) { }  // Use: if x != 0 { }
 
 // WARN: Manual implementation of Option::map
-match option {
+match option
+{
     Some(x) => Some(x + 1),
     None => None,
 }  // Use: option.map(|x| x + 1)
@@ -45,13 +46,15 @@ iter.filter(|x| predicate(x)).count()  // Could simplify if only counting
 let s = format!("literal");  // Use: "literal".to_string() or just "literal"
 
 // WARN: Unnecessarily complicated match
-match result {
+match result
+{
     Ok(ok) => Ok(ok),
     Err(err) => Err(err),
 }  // Just use: result
 
 // WARN: Box::new in return position
-fn make_error() -> Box<dyn Error> {
+fn make_error() -> Box<dyn Error>
+{
     Box::new(MyError)  // Could use: MyError.into()
 }
 ```
@@ -67,9 +70,11 @@ let y = x.clone();  // Where x is Copy type, just use: let y = x;
 
 // WARN: useless_let_if_seq
 let result;
-if condition {
+if condition
+{
     result = 1;
-} else {
+} else
+{
     result = 2;
 }
 // Use: let result = if condition { 1 } else { 2 };
@@ -92,7 +97,8 @@ if condition {
 
 ```rust
 // Before (complexity warnings)
-fn find_positive(nums: &[i32]) -> Option<i32> {
+fn find_positive(nums: &[i32]) -> Option<i32>
+{
     let filtered: Vec<_> = nums.iter()
         .cloned()
         .filter(|x| *x > 0)
@@ -105,7 +111,8 @@ fn find_positive(nums: &[i32]) -> Option<i32> {
 }
 
 // After (simplified)
-fn find_positive(nums: &[i32]) -> Option<i32> {
+fn find_positive(nums: &[i32]) -> Option<i32>
+{
     nums.iter()
         .copied()
         .find(|&x| x > 0)

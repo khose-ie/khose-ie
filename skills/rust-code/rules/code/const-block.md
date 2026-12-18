@@ -11,14 +11,16 @@ A `const { }` block (stabilized in Rust 1.79) forces the enclosed expression to 
 ```rust
 const SIZE: usize = 64;
 
-fn process(buf: &[u8]) {
+fn process(buf: &[u8])
+{
     // runtime panic — error surface is deferred until execution
     assert!(SIZE.is_power_of_two(), "SIZE must be a power of two");
     assert!(buf.len() <= SIZE);
 }
 
 // repeated magic number — easy to get out of sync
-fn header() -> [u8; 4] {
+fn header() -> [u8; 4]
+{
     [0u8; 4]
 }
 
@@ -31,7 +33,8 @@ fn header() -> [u8; 4] {
 ```rust
 const SIZE: usize = 64;
 
-fn process(buf: &[u8]) {
+fn process(buf: &[u8])
+{
     // compile-time assertion — build fails immediately if SIZE changes to a bad value
     const { assert!(SIZE.is_power_of_two(), "SIZE must be a power of two") };
 
@@ -40,15 +43,18 @@ fn process(buf: &[u8]) {
 }
 
 // inline const block used as a value — evaluated once, inlined at each use
-fn magic_header() -> u32 {
+fn magic_header() -> u32
+{
     const { 0xDEAD_BEEFu32.swap_bytes() }
 }
 
 // compile-time bounds check on a type-level relationship
 struct Packet<const HDR: usize, const BODY: usize>;
 
-impl<const HDR: usize, const BODY: usize> Packet<HDR, BODY> {
-    fn new() -> Self {
+impl<const HDR: usize, const BODY: usize> Packet<HDR, BODY>
+{
+    fn new() -> Self
+    {
         // fails at compile time if the relationship is violated, not at runtime
         const { assert!(HDR + BODY <= 1500, "packet exceeds ethernet MTU") };
         Packet
@@ -57,7 +63,8 @@ impl<const HDR: usize, const BODY: usize> Packet<HDR, BODY> {
 
 // array of non-Copy type using a const block per element
 // (each element is its own const expression — legal since 1.79)
-fn make_table() -> [u64; 4] {
+fn make_table() -> [u64; 4]
+{
     [
         const { u64::MAX / 1 },
         const { u64::MAX / 2 },

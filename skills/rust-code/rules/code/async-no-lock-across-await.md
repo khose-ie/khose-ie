@@ -13,14 +13,16 @@ use std::sync::Mutex;
 use tokio::sync::Mutex as AsyncMutex;
 
 // DEADLOCK RISK: std::sync::Mutex held across await
-async fn bad_std_mutex(data: &Mutex<Vec<i32>>) {
+async fn bad_std_mutex(data: &Mutex<Vec<i32>>)
+{
     let mut guard = data.lock().unwrap();
     do_async_work().await;  // Lock held during await!
     guard.push(42);
 }
 
 // BLOCKS OTHER TASKS: tokio Mutex held across await
-async fn bad_async_mutex(data: &AsyncMutex<Vec<i32>>) {
+async fn bad_async_mutex(data: &AsyncMutex<Vec<i32>>)
+{
     let mut guard = data.lock().await;
     slow_network_call().await;  // Lock held for entire call!
     guard.push(42);
@@ -34,7 +36,8 @@ use std::sync::Mutex;
 use tokio::sync::Mutex as AsyncMutex;
 
 // Release lock before await
-async fn good_approach(data: &Mutex<Vec<i32>>) {
+async fn good_approach(data: &Mutex<Vec<i32>>)
+{
     let value = {
         let guard = data.lock().unwrap();
         guard.last().copied()  // Extract what you need
@@ -49,7 +52,8 @@ async fn good_approach(data: &Mutex<Vec<i32>>) {
 }
 
 // Minimize lock scope with async mutex
-async fn good_async_mutex(data: &AsyncMutex<Vec<i32>>, item: i32) {
+async fn good_async_mutex(data: &AsyncMutex<Vec<i32>>, item: i32)
+{
     // Quick lock, quick release
     data.lock().await.push(item);
     
@@ -64,7 +68,8 @@ async fn good_async_mutex(data: &AsyncMutex<Vec<i32>>, item: i32) {
 ## Pattern: Clone Before Await
 
 ```rust
-async fn process(data: &AsyncMutex<Config>) -> Result<()> {
+async fn process(data: &AsyncMutex<Config>) -> Result<()>
+{
     // Clone inside lock scope
     let config = data.lock().await.clone();
     
@@ -80,18 +85,22 @@ async fn process(data: &AsyncMutex<Config>) -> Result<()> {
 
 ```rust
 // Instead of locking a shared map
-struct Service {
+struct Service
+{
     data: AsyncMutex<HashMap<String, Data>>,
 }
 
 // Use channels or owned data
-struct BetterService {
+struct BetterService
+{
     // Each task owns its data via channels
     sender: mpsc::Sender<Request>,
 }
 
-impl BetterService {
-    async fn request(&self, key: String) -> Data {
+impl BetterService
+{
+    async fn request(&self, key: String) -> Data
+    {
         let (tx, rx) = oneshot::channel();
         self.sender.send(Request { key, respond: tx }).await?;
         rx.await?

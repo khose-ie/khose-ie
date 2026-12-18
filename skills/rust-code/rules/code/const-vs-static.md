@@ -33,7 +33,8 @@ const FLAG_MASK: u8 = 0b0000_1111;
 // large data: `static` — one copy in the binary, shareable as `&'static`
 static LOOKUP: [u8; 256] = [0u8; 256];
 
-fn process(byte: u8) -> u8 {
+fn process(byte: u8) -> u8
+{
     LOOKUP[byte as usize]
 }
 
@@ -43,7 +44,8 @@ static APP_NAME: &str = "my-app";
 // mutable global state — use atomics, not `static mut`
 static REQUEST_COUNT: AtomicU64 = AtomicU64::new(0);
 
-fn record_request() {
+fn record_request()
+{
     REQUEST_COUNT.fetch_add(1, Ordering::Relaxed);
 }
 
@@ -55,7 +57,8 @@ static CONFIG_PATH: LazyLock<String> = LazyLock::new(|| {
 // single-assignment global — `OnceLock`
 static GREETING: OnceLock<String> = OnceLock::new();
 
-fn set_greeting(name: &str) {
+fn set_greeting(name: &str)
+{
     let _ = GREETING.set(format!("hello, {name}"));
 }
 ```

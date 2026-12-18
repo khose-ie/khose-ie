@@ -10,13 +10,16 @@
 
 ```rust
 // Only accepts &mut Vec<u8>; arrays and slices are excluded
-fn fill_zeros(buf: &mut Vec<u8>) {
-    for b in buf.iter_mut() {
+fn fill_zeros(buf: &mut Vec<u8>)
+{
+    for b in buf.iter_mut()
+    {
         *b = 0;
     }
 }
 
-fn main() {
+fn main()
+{
     let mut data = vec![1u8, 2, 3];
     fill_zeros(&mut data);
 
@@ -30,17 +33,21 @@ fn main() {
 
 ```rust
 // Accepts Vec<u8>, [u8; N], &mut [u8] — any type that lends &mut [u8]
-fn fill_zeros(mut buf: impl AsMut<[u8]>) {
-    for b in buf.as_mut().iter_mut() {
+fn fill_zeros(mut buf: impl AsMut<[u8]>)
+{
+    for b in buf.as_mut().iter_mut()
+    {
         *b = 0;
     }
 }
 
-fn verify(mut buf: impl AsMut<[u8]>) -> bool {
+fn verify(mut buf: impl AsMut<[u8]>) -> bool
+{
     buf.as_mut().iter().all(|&b| b == 0)
 }
 
-fn main() {
+fn main()
+{
     let mut vec_buf = vec![1u8, 2, 3];
     fill_zeros(&mut vec_buf);
     assert!(verify(&mut vec_buf));

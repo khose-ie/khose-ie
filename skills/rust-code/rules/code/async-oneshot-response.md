@@ -18,7 +18,8 @@ let response = rx.recv().await.unwrap();
 // Using shared state - complex
 let result = Arc::new(Mutex::new(None));
 send_request(result.clone()).await;
-while result.lock().await.is_none() {
+while result.lock().await.is_none()
+{
     tokio::time::sleep(Duration::from_millis(10)).await;  // Polling!
 }
 ```
@@ -44,12 +45,15 @@ let response = rx.await?;
 ```rust
 use tokio::sync::{mpsc, oneshot};
 
-enum Request {
-    Get {
+enum Request
+{
+    Get
+    {
         key: String,
         reply: oneshot::Sender<Option<Value>>,
     },
-    Set {
+    Set
+    {
         key: String,
         value: Value,
         reply: oneshot::Sender<bool>,
@@ -57,16 +61,21 @@ enum Request {
 }
 
 // Service handler
-async fn service(mut rx: mpsc::Receiver<Request>) {
+async fn service(mut rx: mpsc::Receiver<Request>)
+{
     let mut store = HashMap::new();
     
-    while let Some(req) = rx.recv().await {
-        match req {
-            Request::Get { key, reply } => {
+    while let Some(req) = rx.recv().await
+    {
+        match req
+        {
+            Request::Get { key, reply } =>
+            {
                 let value = store.get(&key).cloned();
                 let _ = reply.send(value);  // Ignore if receiver dropped
             }
-            Request::Set { key, value, reply } => {
+            Request::Set { key, value, reply } =>
+            {
                 store.insert(key, value);
                 let _ = reply.send(true);
             }
@@ -75,7 +84,8 @@ async fn service(mut rx: mpsc::Receiver<Request>) {
 }
 
 // Client
-async fn get_value(tx: &mpsc::Sender<Request>, key: &str) -> Option<Value> {
+async fn get_value(tx: &mpsc::Sender<Request>, key: &str) -> Option<Value>
+{
     let (reply_tx, reply_rx) = oneshot::channel();
     
     tx.send(Request::Get {
@@ -95,7 +105,8 @@ use tokio::time::{timeout, Duration};
 async fn request_with_timeout(
     tx: &mpsc::Sender<Request>,
     key: &str,
-) -> Result<Value, Error> {
+) -> Result<Value, Error>
+{
     let (reply_tx, reply_rx) = oneshot::channel();
     
     tx.send(Request::Get {
@@ -120,9 +131,11 @@ let (tx, rx) = oneshot::channel::<String>();
 
 // Sender dropped without sending
 drop(tx);
-match rx.await {
+match rx.await
+{
     Ok(value) => println!("Got: {}", value),
-    Err(oneshot::error::RecvError { .. }) => {
+    Err(oneshot::error::RecvError { .. }) =>
+    {
         println!("Sender dropped");
     }
 }
@@ -130,7 +143,8 @@ match rx.await {
 // Receiver dropped before send
 let (tx, rx) = oneshot::channel::<String>();
 drop(rx);
-match tx.send("hello".to_string()) {
+match tx.send("hello".to_string())
+{
     Ok(()) => println!("Sent"),
     Err(value) => println!("Receiver dropped, value: {}", value),
 }
@@ -143,9 +157,11 @@ match tx.send("hello".to_string()) {
 let (tx, rx) = oneshot::channel::<i32>();
 
 // In producer
-if tx.is_closed() {
+if tx.is_closed()
+{
     println!("Receiver already gone, skip expensive computation");
-} else {
+} else
+{
     let result = expensive_computation();
     tx.send(result).ok();
 }
@@ -162,18 +178,22 @@ tokio::select! {
 
 ```rust
 // Standardize request-response pattern
-struct RpcRequest<Req, Res> {
+struct RpcRequest<Req, Res>
+{
     request: Req,
     reply: oneshot::Sender<Res>,
 }
 
-impl<Req, Res> RpcRequest<Req, Res> {
-    fn new(request: Req) -> (Self, oneshot::Receiver<Res>) {
+impl<Req, Res> RpcRequest<Req, Res>
+{
+    fn new(request: Req) -> (Self, oneshot::Receiver<Res>)
+    {
         let (tx, rx) = oneshot::channel();
         (RpcRequest { request, reply: tx }, rx)
     }
     
-    fn respond(self, response: Res) {
+    fn respond(self, response: Res)
+    {
         let _ = self.reply.send(response);
     }
 }

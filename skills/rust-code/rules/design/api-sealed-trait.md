@@ -10,21 +10,25 @@ Public traits can be implemented by anyone, which may be undesirable when you ne
 
 ```rust
 // Anyone can implement this trait
-pub trait DatabaseDriver {
+pub trait DatabaseDriver
+{
     fn connect(&self, url: &str) -> Connection;
     fn execute(&self, query: &str) -> Result<Rows, Error>;
 }
 
 // External crate implements it incorrectly
-impl DatabaseDriver for MyBadDriver {
-    fn connect(&self, url: &str) -> Connection {
+impl DatabaseDriver for MyBadDriver
+{
+    fn connect(&self, url: &str) -> Connection
+    {
         // Buggy implementation that doesn't handle errors
         unsafe { force_connect(url) }
     }
 }
 
 // Later, you want to add a required method - BREAKING CHANGE
-pub trait DatabaseDriver {
+pub trait DatabaseDriver
+{
     fn connect(&self, url: &str) -> Connection;
     fn execute(&self, query: &str) -> Result<Rows, Error>;
     fn transaction(&self) -> Transaction;  // External impls now broken!
@@ -35,36 +39,59 @@ pub trait DatabaseDriver {
 
 ```rust
 // Create a private module with a private trait
-mod private {
-    pub trait Sealed {}
+mod private
+{
+    pub trait Sealed
+    {
+    }
 }
 
 // Public trait requires the private trait
-pub trait DatabaseDriver: private::Sealed {
+pub trait DatabaseDriver: private::Sealed
+{
     fn connect(&self, url: &str) -> Connection;
     fn execute(&self, query: &str) -> Result<Rows, Error>;
 }
 
 // Only your crate can implement Sealed, thus DatabaseDriver
 pub struct PostgresDriver;
-impl private::Sealed for PostgresDriver {}
-impl DatabaseDriver for PostgresDriver {
-    fn connect(&self, url: &str) -> Connection { ... }
-    fn execute(&self, query: &str) -> Result<Rows, Error> { ... }
+impl private::Sealed for PostgresDriver
+{
+}
+impl DatabaseDriver for PostgresDriver
+{
+    fn connect(&self, url: &str) -> Connection
+    {
+        ...
+    }
+    fn execute(&self, query: &str) -> Result<Rows, Error>
+    {
+        ...
+    }
 }
 
 pub struct MySqlDriver;
-impl private::Sealed for MySqlDriver {}
-impl DatabaseDriver for MySqlDriver {
-    fn connect(&self, url: &str) -> Connection { ... }
-    fn execute(&self, query: &str) -> Result<Rows, Error> { ... }
+impl private::Sealed for MySqlDriver
+{
+}
+impl DatabaseDriver for MySqlDriver
+{
+    fn connect(&self, url: &str) -> Connection
+    {
+        ...
+    }
+    fn execute(&self, query: &str) -> Result<Rows, Error>
+    {
+        ...
+    }
 }
 
 // External crate cannot implement - private::Sealed is not accessible
 // impl DatabaseDriver for ExternalDriver { }  // Error!
 
 // But external code CAN use the trait
-fn use_driver(driver: &impl DatabaseDriver) {
+fn use_driver(driver: &impl DatabaseDriver)
+{
     let conn = driver.connect("postgres://localhost");
 }
 ```
@@ -72,15 +99,20 @@ fn use_driver(driver: &impl DatabaseDriver) {
 ## Full Pattern
 
 ```rust
-pub mod db {
-    mod private {
-        pub trait Sealed {}
+pub mod db
+{
+    mod private
+    {
+        pub trait Sealed
+        {
+        }
     }
     
     /// Database driver trait.
     /// 
     /// This trait is sealed and cannot be implemented outside this crate.
-    pub trait Driver: private::Sealed {
+    pub trait Driver: private::Sealed
+    {
         /// Connects to the database.
         fn connect(&self, url: &str) -> Result<Connection, Error>;
         
@@ -89,18 +121,29 @@ pub mod db {
     }
     
     pub struct Postgres;
-    impl private::Sealed for Postgres {}
-    impl Driver for Postgres { ... }
+    impl private::Sealed for Postgres
+    {
+    }
+    impl Driver for Postgres
+    {
+        ...
+    }
     
     pub struct Sqlite;
-    impl private::Sealed for Sqlite {}
-    impl Driver for Sqlite { ... }
+    impl private::Sealed for Sqlite
+    {
+    }
+    impl Driver for Sqlite
+    {
+        ...
+    }
 }
 
 // Usage works fine
 use db::{Driver, Postgres};
 
-fn query(driver: &impl Driver) {
+fn query(driver: &impl Driver)
+{
     driver.execute("SELECT 1")?;
 }
 
@@ -111,23 +154,28 @@ query(&Postgres);
 
 ```rust
 // 1. Add methods without breaking changes
-pub trait Format: private::Sealed {
+pub trait Format: private::Sealed
+{
     fn format(&self) -> String;
     
     // Added later - not breaking because no external impls exist
-    fn format_pretty(&self) -> String {
+    fn format_pretty(&self) -> String
+    {
         self.format()  // Default implementation
     }
 }
 
 // 2. Guarantee invariants
-pub trait SafeBuffer: private::Sealed {
+pub trait SafeBuffer: private::Sealed
+{
     // You control all implementations, so you know they're all correct
     fn get(&self, index: usize) -> Option<&u8>;
 }
 
 // 3. Use as marker traits
-pub trait ValidConfig: private::Sealed {}
+pub trait ValidConfig: private::Sealed
+{
+}
 // Only validated configs implement this
 ```
 
@@ -135,17 +183,24 @@ pub trait ValidConfig: private::Sealed {}
 
 ```rust
 // Allow implementing some methods but not all
-mod private {
-    pub trait SealedCore {}
+mod private
+{
+    pub trait SealedCore
+    {
+    }
 }
 
-pub trait Plugin: private::SealedCore {
+pub trait Plugin: private::SealedCore
+{
     // Sealed - only we implement
     fn initialize(&self);
     fn shutdown(&self);
     
     // Open - users can override
-    fn name(&self) -> &str { "unnamed" }
+    fn name(&self) -> &str
+    {
+        "unnamed"
+    }
 }
 
 // Only we can add new required sealed methods

@@ -12,8 +12,10 @@ The standard library has a blanket implementation: `impl<T, U> Into<U> for T whe
 struct UserId(u64);
 
 // Non-idiomatic: implementing Into directly
-impl Into<UserId> for u64 {
-    fn into(self) -> UserId {
+impl Into<UserId> for u64
+{
+    fn into(self) -> UserId
+    {
         UserId(self)
     }
 }
@@ -29,8 +31,10 @@ let id: UserId = 42.into(); // Works, but limited
 struct UserId(u64);
 
 // Idiomatic: implement From
-impl From<u64> for UserId {
-    fn from(id: u64) -> Self {
+impl From<u64> for UserId
+{
+    fn from(id: u64) -> Self
+    {
         UserId(id)
     }
 }
@@ -40,7 +44,8 @@ let id = UserId::from(42);   // From syntax
 let id: UserId = 42.into();  // Into syntax (via blanket impl)
 
 // And Into bound works in generics
-fn process(id: impl Into<UserId>) {
+fn process(id: impl Into<UserId>)
+{
     let id: UserId = id.into();
 }
 process(42u64);  // Works!
@@ -54,13 +59,17 @@ impl<T, U> Into<U> for T
 where
     U: From<T>,
 {
-    fn into(self) -> U {
+    fn into(self) -> U
+    {
         U::from(self)
     }
 }
 
 // So when you implement From:
-impl From<String> for MyType { ... }
+impl From<String> for MyType
+{
+    ...
+}
 
 // You automatically get:
 // impl Into<MyType> for String { ... }
@@ -71,14 +80,18 @@ impl From<String> for MyType { ... }
 ```rust
 struct Email(String);
 
-impl From<String> for Email {
-    fn from(s: String) -> Self {
+impl From<String> for Email
+{
+    fn from(s: String) -> Self
+    {
         Email(s)
     }
 }
 
-impl From<&str> for Email {
-    fn from(s: &str) -> Self {
+impl From<&str> for Email
+{
+    fn from(s: &str) -> Self
+    {
         Email(s.to_string())
     }
 }
@@ -98,10 +111,12 @@ use std::convert::TryFrom;
 struct PositiveInt(u32);
 
 // Fallible conversion
-impl TryFrom<i32> for PositiveInt {
+impl TryFrom<i32> for PositiveInt
+{
     type Error = &'static str;
     
-    fn try_from(value: i32) -> Result<Self, Self::Error> {
+    fn try_from(value: i32) -> Result<Self, Self::Error>
+    {
         if value > 0 {
             Ok(PositiveInt(value as u32))
         } else {
@@ -124,8 +139,13 @@ from_over_into = "warn"  # Warns when implementing Into instead of From
 
 ```rust
 // Clippy will warn:
-impl Into<Bar> for Foo {  // Warning: prefer From
-    fn into(self) -> Bar { ... }
+impl Into<Bar> for Foo
+{
+    // Warning: prefer From
+    fn into(self) -> Bar
+    {
+        ...
+    }
 }
 ```
 

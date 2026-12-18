@@ -10,13 +10,19 @@ Some return values should never be ignored—`Result`, locks, RAII guards, compu
 
 ```rust
 // Result ignored - error silently dropped
-fn send_email(to: &str, body: &str) -> Result<(), EmailError> { ... }
+fn send_email(to: &str, body: &str) -> Result<(), EmailError>
+{
+    ...
+}
 
 send_email("user@example.com", "Hello!");  // No warning if Result ignored!
 // Email may have failed, but we don't know
 
 // Computed value ignored - likely a bug
-fn compute_checksum(data: &[u8]) -> u32 { ... }
+fn compute_checksum(data: &[u8]) -> u32
+{
+    ...
+}
 
 let data = vec![1, 2, 3, 4];
 compute_checksum(&data);  // Result discarded - pointless call
@@ -26,14 +32,20 @@ compute_checksum(&data);  // Result discarded - pointless call
 
 ```rust
 #[must_use = "this `Result` may be an `Err` that should be handled"]
-fn send_email(to: &str, body: &str) -> Result<(), EmailError> { ... }
+fn send_email(to: &str, body: &str) -> Result<(), EmailError>
+{
+    ...
+}
 
 send_email("user@example.com", "Hello!");  
 // Warning: unused `Result` that must be used
 
 // Mark pure functions
 #[must_use = "this returns a new value and does not modify the input"]
-fn compute_checksum(data: &[u8]) -> u32 { ... }
+fn compute_checksum(data: &[u8]) -> u32
+{
+    ...
+}
 
 compute_checksum(&data);
 // Warning: unused return value of `compute_checksum` that must be used
@@ -44,15 +56,24 @@ compute_checksum(&data);
 ```rust
 // Mark the type itself when it should always be used
 #[must_use = "futures do nothing unless polled"]
-struct MyFuture<T> { ... }
+struct MyFuture<T>
+{
+    ...
+}
 
 // Mark RAII guards
 #[must_use = "if unused, the lock will be immediately released"]
-struct MutexGuard<'a, T> { ... }
+struct MutexGuard<'a, T>
+{
+    ...
+}
 
 // Mark results/errors
 #[must_use = "errors should be handled"]
-enum AppError { ... }
+enum AppError
+{
+    ...
+}
 ```
 
 ## Standard Library Examples
@@ -75,22 +96,37 @@ s.to_uppercase();  // Warning: unused String
 ```rust
 // ✅ Pure functions (no side effects)
 #[must_use]
-fn add(a: i32, b: i32) -> i32 { a + b }
+fn add(a: i32, b: i32) -> i32
+{
+    a + b
+}
 
 // ✅ Builder methods returning Self
 #[must_use = "builder methods return a new builder"]
-fn with_timeout(self, t: Duration) -> Self { ... }
+fn with_timeout(self, t: Duration) -> Self
+{
+    ...
+}
 
 // ✅ Fallible operations
 #[must_use]
-fn try_parse(s: &str) -> Result<Data, ParseError> { ... }
+fn try_parse(s: &str) -> Result<Data, ParseError>
+{
+    ...
+}
 
 // ✅ Iterators and futures (lazy)
 #[must_use = "iterators are lazy and do nothing unless consumed"]
-struct Map<I, F> { ... }
+struct Map<I, F>
+{
+    ...
+}
 
 // ❌ Side-effecting functions where result is optional
-fn log(msg: &str) -> Result<(), io::Error> { ... }  // Might be ok to ignore
+fn log(msg: &str) -> Result<(), io::Error>
+{
+    ...
+}  // Might be ok to ignore
 
 // ❌ Methods with useful side effects
 fn vec.push(item);  // Mutates vec, no return to use
@@ -100,13 +136,22 @@ fn vec.push(item);  // Mutates vec, no return to use
 
 ```rust
 #[must_use = "creating a guard does nothing without assignment"]
-struct ScopeGuard { ... }
+struct ScopeGuard
+{
+    ...
+}
 
 #[must_use = "this returns the old value"]
-fn replace(&mut self, new: T) -> T { ... }
+fn replace(&mut self, new: T) -> T
+{
+    ...
+}
 
 #[must_use = "use `.await` to execute the future"]
-async fn fetch() -> Data { ... }
+async fn fetch() -> Data
+{
+    ...
+}
 ```
 
 ## Clippy Lints

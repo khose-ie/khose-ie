@@ -37,9 +37,11 @@ extern "C" {
 #[repr(transparent)]
 struct SafePointer(*mut c_void);
 
-impl SafePointer {
+impl SafePointer
+{
     // Safe Rust API around raw pointer
-    pub fn new(ptr: *mut c_void) -> Option<Self> {
+    pub fn new(ptr: *mut c_void) -> Option<Self>
+    {
         if ptr.is_null() {
             None
         } else {
@@ -64,7 +66,10 @@ assert_eq!(size_of::<Meters>(), size_of::<f64>());
 assert_eq!(align_of::<Meters>(), align_of::<f64>());
 
 // Same ABI - can pass where f64 expected
-extern "C" fn measure(distance: Meters) { ... }
+extern "C" fn measure(distance: Meters)
+{
+    ...
+}
 ```
 
 ## With PhantomData
@@ -74,7 +79,8 @@ use std::marker::PhantomData;
 
 // PhantomData is zero-sized, doesn't affect layout
 #[repr(transparent)]
-struct TypedHandle<T> {
+struct TypedHandle<T>
+{
     raw: u64,
     _marker: PhantomData<T>,  // Zero-sized, ignored for layout
 }
@@ -98,7 +104,8 @@ assert_eq!(size_of::<Option<NonZeroHandle>>(), size_of::<u64>());
 ## FFI Pattern
 
 ```rust
-mod ffi {
+mod ffi
+{
     use std::os::raw::c_int;
     
     #[repr(transparent)]
@@ -112,12 +119,15 @@ mod ffi {
 }
 
 // Safe wrapper
-pub struct File {
+pub struct File
+{
     fd: ffi::FileDescriptor,
 }
 
-impl File {
-    pub fn open(path: &str) -> std::io::Result<Self> {
+impl File
+{
+    pub fn open(path: &str) -> std::io::Result<Self>
+    {
         let c_path = std::ffi::CString::new(path)?;
         let fd = unsafe { ffi::open(c_path.as_ptr(), 0) };
         // ... error handling

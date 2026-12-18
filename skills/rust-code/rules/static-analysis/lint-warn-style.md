@@ -33,7 +33,8 @@ let y = x.clone();  // Just use: let y = x;
 iter.map(|x| foo(x))  // Just use: iter.map(foo)
 
 // WARN: Redundant pattern matching
-match result {
+match result
+{
     Ok(x) => Ok(x),
     Err(e) => Err(e),
 }  // Just return result
@@ -43,7 +44,8 @@ match result {
 
 ```rust
 // WARN: Should use if let
-match option {
+match option
+{
     Some(x) => do_something(x),
     None => {},
 }
@@ -58,8 +60,10 @@ let value = if option.is_some() {
 // Better: option.unwrap_or_else(default)
 
 // WARN: Collapsible if statements
-if condition1 {
-    if condition2 {
+if condition1
+{
+    if condition2
+    {
         do_something();
     }
 }
@@ -70,11 +74,18 @@ if condition1 {
 
 ```rust
 // WARN: Function should not start with 'is_' returning non-bool
-fn is_valid() -> i32 { 0 }  // Misleading name
+fn is_valid() -> i32
+{
+    0
+}  // Misleading name
 
 // WARN: Method should not be named 'new' without returning Self
-impl Foo {
-    fn new() -> Bar { Bar }  // Confusing
+impl Foo
+{
+    fn new() -> Bar
+    {
+        Bar
+    }  // Confusing
 }
 ```
 
@@ -95,11 +106,14 @@ impl Foo {
 
 ```rust
 // Before (style warnings)
-fn process(data: Vec<i32>) -> Option<i32> {
-    if data.len() == 0 {
+fn process(data: Vec<i32>) -> Option<i32>
+{
+    if data.len() == 0
+    {
         return None;
     }
-    let first = match data.first() {
+    let first = match data.first()
+    {
         Some(x) => x,
         None => return None,
     };
@@ -107,8 +121,10 @@ fn process(data: Vec<i32>) -> Option<i32> {
 }
 
 // After (idiomatic)
-fn process(data: Vec<i32>) -> Option<i32> {
-    if data.is_empty() {
+fn process(data: Vec<i32>) -> Option<i32>
+{
+    if data.is_empty()
+    {
         return None;
     }
     let first = data.first()?;
@@ -123,7 +139,8 @@ Some style lints may conflict with team preferences:
 ```rust
 // If your team prefers explicit returns
 #[allow(clippy::needless_return)]
-fn explicit_return() -> i32 {
+fn explicit_return() -> i32
+{
     return 42;
 }
 ```

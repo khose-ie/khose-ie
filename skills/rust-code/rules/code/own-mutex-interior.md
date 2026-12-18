@@ -37,7 +37,8 @@ let handles: Vec<_> = (0..10).map(|i| {
     })
 }).collect();
 
-for handle in handles {
+for handle in handles
+{
     handle.join().unwrap();
 }
 
@@ -54,9 +55,11 @@ use std::sync::{Arc, Mutex};
 let mutex = Arc::new(Mutex::new(0));
 
 // Handle poisoning gracefully
-match mutex.lock() {
+match mutex.lock()
+{
     Ok(guard) => println!("Value: {}", *guard),
-    Err(poisoned) => {
+    Err(poisoned) =>
+    {
         // Recover the data anyway
         let guard = poisoned.into_inner();
         println!("Recovered value: {}", *guard);

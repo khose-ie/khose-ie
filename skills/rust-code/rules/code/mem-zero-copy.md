@@ -10,14 +10,16 @@ Zero-copy means working with data without copying it. Instead of allocating new 
 
 ```rust
 // Copies every line into a new String
-fn get_lines(data: &str) -> Vec<String> {
+fn get_lines(data: &str) -> Vec<String>
+{
     data.lines()
         .map(|line| line.to_string())  // Allocates!
         .collect()
 }
 
 // Copies the entire buffer
-fn process_packet(buffer: &[u8]) -> Vec<u8> {
+fn process_packet(buffer: &[u8]) -> Vec<u8>
+{
     let header = buffer[0..16].to_vec();  // Copy!
     let body = buffer[16..].to_vec();      // Copy!
     // Process...
@@ -29,12 +31,14 @@ fn process_packet(buffer: &[u8]) -> Vec<u8> {
 
 ```rust
 // Zero-copy: returns references to original data
-fn get_lines(data: &str) -> Vec<&str> {
+fn get_lines(data: &str) -> Vec<&str>
+{
     data.lines().collect()  // Just pointers!
 }
 
 // Zero-copy with slices
-fn process_packet(buffer: &[u8]) -> (&[u8], &[u8]) {
+fn process_packet(buffer: &[u8]) -> (&[u8], &[u8])
+{
     let header = &buffer[0..16];  // Just a pointer + length
     let body = &buffer[16..];     // Just a pointer + length
     (header, body)
@@ -63,8 +67,10 @@ A common pattern — seen in HTTP servers and similar code — returns
 `Cow<'static, str>` to avoid allocating for well-known static values:
 
 ```rust
-fn method_to_cow(method: &http::Method) -> Cow<'static, str> {
-    match *method {
+fn method_to_cow(method: &http::Method) -> Cow<'static, str>
+{
+    match *method
+    {
         Method::GET => Cow::Borrowed("GET"),      // Zero-copy
         Method::POST => Cow::Borrowed("POST"),    // Zero-copy
         Method::PUT => Cow::Borrowed("PUT"),      // Zero-copy
@@ -77,12 +83,14 @@ fn method_to_cow(method: &http::Method) -> Cow<'static, str> {
 
 ```rust
 // Bad: Copies each parsed field
-struct ParsedBad {
+struct ParsedBad
+{
     name: String,
     value: String,
 }
 
-fn parse_bad(input: &str) -> ParsedBad {
+fn parse_bad(input: &str) -> ParsedBad
+{
     let (name, value) = input.split_once('=').unwrap();
     ParsedBad {
         name: name.to_string(),   // Copy!
@@ -91,12 +99,14 @@ fn parse_bad(input: &str) -> ParsedBad {
 }
 
 // Good: References into original string
-struct Parsed<'a> {
+struct Parsed<'a>
+{
     name: &'a str,
     value: &'a str,
 }
 
-fn parse_good(input: &str) -> Parsed<'_> {
+fn parse_good(input: &str) -> Parsed<'_>
+{
     let (name, value) = input.split_once('=').unwrap();
     Parsed { name, value }  // Zero-copy!
 }
@@ -108,11 +118,14 @@ fn parse_good(input: &str) -> Parsed<'_> {
 use std::borrow::Cow;
 
 // Zero-copy when possible, copy when needed
-fn normalize<'a>(input: &'a str) -> Cow<'a, str> {
-    if input.contains('\t') {
+fn normalize<'a>(input: &'a str) -> Cow<'a, str>
+{
+    if input.contains('\t')
+    {
         // Must copy to modify
         Cow::Owned(input.replace('\t', "    "))
-    } else {
+    } else
+    {
         // Zero-copy reference
         Cow::Borrowed(input)
     }
@@ -125,14 +138,16 @@ fn normalize<'a>(input: &'a str) -> Cow<'a, str> {
 use memchr::memchr;
 
 // Fast byte search using SIMD
-fn find_newline(data: &[u8]) -> Option<usize> {
+fn find_newline(data: &[u8]) -> Option<usize>
+{
     memchr(b'\n', data)  // SIMD-accelerated, no allocation
 }
 
 // Find all occurrences
 use memchr::memchr_iter;
 
-fn count_newlines(data: &[u8]) -> usize {
+fn count_newlines(data: &[u8]) -> usize
+{
     memchr_iter(b'\n', data).count()
 }
 ```
@@ -141,17 +156,20 @@ fn count_newlines(data: &[u8]) -> usize {
 
 ```rust
 // Need to modify data - must copy
-fn uppercase(s: &str) -> String {
+fn uppercase(s: &str) -> String
+{
     s.to_uppercase()  // Creates new String
 }
 
 // Need data to outlive source
-fn store_for_later(s: &str) -> String {
+fn store_for_later(s: &str) -> String
+{
     s.to_string()  // Must copy for ownership
 }
 
 // Cross-thread transfer (without Arc)
-fn send_to_thread(data: &[u8]) {
+fn send_to_thread(data: &[u8])
+{
     let owned = data.to_vec();  // Must copy
     std::thread::spawn(move || {
         process(&owned);

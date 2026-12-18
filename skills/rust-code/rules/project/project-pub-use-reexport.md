@@ -60,12 +60,20 @@ pub use internal::{
 ## Pattern: Rename on Re-export
 
 ```rust
-mod v1 {
-    pub struct Client { /* old implementation */ }
+mod v1
+{
+    pub struct Client
+    {
+        /* old implementation */
+    }
 }
 
-mod v2 {
-    pub struct Client { /* new implementation */ }
+mod v2
+{
+    pub struct Client
+    {
+        /* new implementation */
+    }
 }
 
 // Re-export with clear names
@@ -77,7 +85,8 @@ pub use v1::Client as LegacyClient;
 
 ```rust
 // src/lib.rs
-pub mod prelude {
+pub mod prelude
+{
     pub use crate::{
         Config,
         Client,

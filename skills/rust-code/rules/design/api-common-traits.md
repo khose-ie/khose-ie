@@ -10,7 +10,8 @@ Standard traits make your types interoperable with the Rust ecosystem. `Debug` e
 
 ```rust
 // Bare struct - severely limited usability
-pub struct Point {
+pub struct Point
+{
     pub x: f64,
     pub y: f64,
 }
@@ -32,7 +33,8 @@ let copy = point.clone();  // Error: Clone not implemented
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Point {
+pub struct Point
+{
     pub x: f64,
     pub y: f64,
 }
@@ -72,18 +74,23 @@ pub struct EntityId(u64);
 
 // Value types
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-pub struct Vector2 { x: f32, y: f32 }
+pub struct Vector2
+{
+    x: f32, y: f32
+}
 
 // Configuration
 #[derive(Debug, Clone, PartialEq, Default)]
-pub struct Config {
+pub struct Config
+{
     name: String,
     options: HashMap<String, String>,
 }
 
 // Error types
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum ParseError {
+pub enum ParseError
+{
     InvalidSyntax(String),
     UnexpectedToken(Token),
 }
@@ -95,16 +102,22 @@ pub enum ParseError {
 // When derive doesn't do what you want
 struct CaseInsensitiveString(String);
 
-impl PartialEq for CaseInsensitiveString {
-    fn eq(&self, other: &Self) -> bool {
+impl PartialEq for CaseInsensitiveString
+{
+    fn eq(&self, other: &Self) -> bool
+    {
         self.0.to_lowercase() == other.0.to_lowercase()
     }
 }
 
-impl Eq for CaseInsensitiveString {}
+impl Eq for CaseInsensitiveString
+{
+}
 
-impl Hash for CaseInsensitiveString {
-    fn hash<H: Hasher>(&self, state: &mut H) {
+impl Hash for CaseInsensitiveString
+{
+    fn hash<H: Hasher>(&self, state: &mut H)
+    {
         // Must be consistent with PartialEq
         self.0.to_lowercase().hash(state);
     }
@@ -113,8 +126,10 @@ impl Hash for CaseInsensitiveString {
 // Custom Debug for sensitive data
 struct Password(String);
 
-impl Debug for Password {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+impl Debug for Password
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result
+    {
         write!(f, "Password([REDACTED])")
     }
 }
@@ -127,14 +142,16 @@ use serde::{Serialize, Deserialize};
 
 // For serializable types
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct ApiResponse {
+pub struct ApiResponse
+{
     pub status: String,
     pub data: Vec<Item>,
 }
 
 // With custom serialization
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Config {
+pub struct Config
+{
     #[serde(default)]
     pub verbose: bool,
     
@@ -148,7 +165,10 @@ pub struct Config {
 ```rust
 // At minimum, public types should have:
 #[derive(Debug, Clone, PartialEq)]
-pub struct MyType { ... }
+pub struct MyType
+{
+    ...
+}
 
 // Add based on use case:
 // + Eq, Hash       → for HashMap keys

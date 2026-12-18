@@ -9,7 +9,8 @@ Awaiting futures sequentially takes the sum of their durations. `join!` runs fut
 ## Bad
 
 ```rust
-async fn fetch_data() -> (User, Posts, Comments) {
+async fn fetch_data() -> (User, Posts, Comments)
+{
     // Sequential: 300ms total (100 + 100 + 100)
     let user = fetch_user().await;        // 100ms
     let posts = fetch_posts().await;      // 100ms  
@@ -18,7 +19,8 @@ async fn fetch_data() -> (User, Posts, Comments) {
     (user, posts, comments)
 }
 
-async fn read_configs() -> Result<(Config, Settings)> {
+async fn read_configs() -> Result<(Config, Settings)>
+{
     // Sequential: 20ms + 20ms = 40ms
     let config = fs::read_to_string("config.toml").await?;
     let settings = fs::read_to_string("settings.json").await?;
@@ -32,7 +34,8 @@ async fn read_configs() -> Result<(Config, Settings)> {
 ```rust
 use tokio::join;
 
-async fn fetch_data() -> (User, Posts, Comments) {
+async fn fetch_data() -> (User, Posts, Comments)
+{
     // Concurrent: ~100ms total (max of all three)
     let (user, posts, comments) = join!(
         fetch_user(),
@@ -45,7 +48,8 @@ async fn fetch_data() -> (User, Posts, Comments) {
 
 use tokio::try_join;
 
-async fn read_configs() -> Result<(Config, Settings)> {
+async fn read_configs() -> Result<(Config, Settings)>
+{
     // Concurrent: ~20ms total
     let (config_str, settings_str) = try_join!(
         fs::read_to_string("config.toml"),
@@ -73,7 +77,8 @@ let (a, b, c) = try_join!(fallible_a, fallible_b, fallible_c)?;
 ```rust
 use futures::future::join_all;
 
-async fn fetch_all_users(ids: &[u64]) -> Vec<User> {
+async fn fetch_all_users(ids: &[u64]) -> Vec<User>
+{
     let futures: Vec<_> = ids.iter()
         .map(|id| fetch_user(*id))
         .collect();
@@ -84,7 +89,8 @@ async fn fetch_all_users(ids: &[u64]) -> Vec<User> {
 // With fallible futures
 use futures::future::try_join_all;
 
-async fn fetch_all_users(ids: &[u64]) -> Result<Vec<User>> {
+async fn fetch_all_users(ids: &[u64]) -> Result<Vec<User>>
+{
     let futures: Vec<_> = ids.iter()
         .map(|id| fetch_user(*id))
         .collect();
@@ -98,7 +104,8 @@ async fn fetch_all_users(ids: &[u64]) -> Result<Vec<User>> {
 ```rust
 use futures::stream::{self, StreamExt};
 
-async fn fetch_with_limit(ids: &[u64]) -> Vec<Result<User>> {
+async fn fetch_with_limit(ids: &[u64]) -> Vec<Result<User>>
+{
     stream::iter(ids)
         .map(|id| fetch_user(*id))
         .buffer_unordered(10)  // Max 10 concurrent requests
@@ -109,7 +116,8 @@ async fn fetch_with_limit(ids: &[u64]) -> Vec<Result<User>> {
 // Or with tokio::sync::Semaphore
 use tokio::sync::Semaphore;
 
-async fn fetch_with_semaphore(ids: &[u64]) -> Vec<User> {
+async fn fetch_with_semaphore(ids: &[u64]) -> Vec<User>
+{
     let semaphore = Arc::new(Semaphore::new(10));
     
     let futures: Vec<_> = ids.iter().map(|id| {
@@ -128,20 +136,23 @@ async fn fetch_with_semaphore(ids: &[u64]) -> Vec<User> {
 
 ```rust
 // ❌ Dependent futures - must be sequential
-async fn create_and_populate() -> Result<()> {
+async fn create_and_populate() -> Result<()>
+{
     let db = create_database().await?;   // Must complete first
     populate_tables(&db).await?;          // Depends on db
     Ok(())
 }
 
 // ❌ Short-circuiting logic
-async fn find_first() -> Option<Data> {
+async fn find_first() -> Option<Data>
+{
     // Want to stop when one succeeds
     // Use select! instead
 }
 
 // ❌ Shared mutable state
-async fn bad_shared_state() {
+async fn bad_shared_state()
+{
     let counter = Arc::new(Mutex::new(0));
     // This might work but can cause contention
     join!(

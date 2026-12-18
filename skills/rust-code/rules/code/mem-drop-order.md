@@ -21,7 +21,8 @@ Drop order is observable. RAII guards (mutex locks, file handles, database trans
 ```rust
 use std::sync::{Mutex, MutexGuard};
 
-struct DatabaseSession {
+struct DatabaseSession
+{
     // BUG: `guard` is declared first, so it drops FIRST.
     // But `guard` protects the connection — dropping the lock
     // before the transaction is committed lets another thread
@@ -32,8 +33,10 @@ struct DatabaseSession {
 
 struct Transaction; // pretend this commits on drop
 
-impl Drop for Transaction {
-    fn drop(&mut self) {
+impl Drop for Transaction
+{
+    fn drop(&mut self)
+    {
         println!("transaction committed");
     }
 }
@@ -48,13 +51,16 @@ use std::sync::{Mutex, MutexGuard};
 
 struct Transaction; // commits on drop
 
-impl Drop for Transaction {
-    fn drop(&mut self) {
+impl Drop for Transaction
+{
+    fn drop(&mut self)
+    {
         println!("transaction committed");
     }
 }
 
-struct DatabaseSession {
+struct DatabaseSession
+{
     // CORRECT: `transaction` is declared first, so it drops first
     // (commit happens), THEN `guard` drops (lock released).
     transaction: Transaction,
@@ -69,7 +75,8 @@ Fields drop in declaration order, so the field at the top of the struct drops fi
 Local variables drop in **reverse** declaration order, which is often what you want (last-in, first-out). When the natural order is wrong, use explicit `drop`:
 
 ```rust
-fn process() {
+fn process()
+{
     let conn = open_connection();   // dropped third (last to drop)
     let txn  = begin_transaction(); // dropped second
     let guard = acquire_lock();     // dropped first — WRONG if txn needs the lock
@@ -79,12 +86,28 @@ fn process() {
     drop(guard); // lock released here
     txn.commit(); // runs before conn closes
 } // conn drops here
-# fn open_connection() -> () {}
-# fn begin_transaction() -> () {}
-# fn acquire_lock() -> () {}
-# fn do_work(_: &()) {}
-# trait Commit { fn commit(self); }
-# impl Commit for () { fn commit(self) {} }
+# fn open_connection() -> ()
+{
+}
+# fn begin_transaction() -> ()
+{
+}
+# fn acquire_lock() -> ()
+{
+}
+# fn do_work(_: &())
+{
+}
+# trait Commit
+{
+    fn commit(self);
+}
+# impl Commit for ()
+{
+    fn commit(self)
+    {
+    }
+}
 ```
 
 ## `ManuallyDrop` for Full Control
@@ -94,14 +117,17 @@ When you need to opt completely out of automatic drop (e.g., in `unsafe` code, o
 ```rust
 use std::mem::ManuallyDrop;
 
-struct ResourcePair {
+struct ResourcePair
+{
     // child must be cleaned up before parent
     child: ManuallyDrop<Child>,
     parent: Parent,
 }
 
-impl Drop for ResourcePair {
-    fn drop(&mut self) {
+impl Drop for ResourcePair
+{
+    fn drop(&mut self)
+    {
         // SAFETY: `child` is not accessed after this point
         unsafe { ManuallyDrop::drop(&mut self.child) };
         // `parent` drops automatically after this block

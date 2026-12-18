@@ -29,14 +29,17 @@ undocumented_unsafe_blocks = "deny"
 ## Bad
 
 ```rust
-pub fn read_data(ptr: *const u8, len: usize) -> &[u8] {
+pub fn read_data(ptr: *const u8, len: usize) -> &[u8]
+{
     unsafe {
         std::slice::from_raw_parts(ptr, len)  // WARN: undocumented
     }
 }
 
-impl Buffer {
-    pub fn get_unchecked(&self, index: usize) -> &u8 {
+impl Buffer
+{
+    pub fn get_unchecked(&self, index: usize) -> &u8
+    {
         unsafe { self.data.get_unchecked(index) }  // WARN
     }
 }
@@ -45,7 +48,8 @@ impl Buffer {
 ## Good
 
 ```rust
-pub fn read_data(ptr: *const u8, len: usize) -> &[u8] {
+pub fn read_data(ptr: *const u8, len: usize) -> &[u8]
+{
     // SAFETY: Caller guarantees:
     // - ptr is valid for reads of len bytes
     // - ptr is properly aligned for u8
@@ -56,8 +60,10 @@ pub fn read_data(ptr: *const u8, len: usize) -> &[u8] {
     }
 }
 
-impl Buffer {
-    pub fn get_unchecked(&self, index: usize) -> &u8 {
+impl Buffer
+{
+    pub fn get_unchecked(&self, index: usize) -> &u8
+    {
         debug_assert!(index < self.len(), "index out of bounds");
         // SAFETY: We verified index < len in debug builds.
         // Callers must ensure index is within bounds.
@@ -113,8 +119,12 @@ let value = unsafe { libc::getenv(key.as_ptr()) };
 ```rust
 // SAFETY: MyType contains no pointers or interior mutability,
 // and all bit patterns are valid MyType values.
-unsafe impl Send for MyType {}
-unsafe impl Sync for MyType {}
+unsafe impl Send for MyType
+{
+}
+unsafe impl Sync for MyType
+{
+}
 ```
 
 ## Related Lints

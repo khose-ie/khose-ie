@@ -11,17 +11,20 @@ Rust's `cargo doc` generates beautiful HTML documentation from doc comments, but
 ## Bad
 
 ```rust
-pub struct Config {
+pub struct Config
+{
     pub timeout: Duration,
     pub retries: u32,
     pub base_url: String,
 }
 
-pub fn connect(config: Config) -> Result<Connection, Error> {
+pub fn connect(config: Config) -> Result<Connection, Error>
+{
     // ...
 }
 
-pub enum Status {
+pub enum Status
+{
     Pending,
     Active,
     Failed,
@@ -45,7 +48,8 @@ pub enum Status {
 ///     base_url: "https://api.example.com".to_string(),
 /// };
 /// ```
-pub struct Config {
+pub struct Config
+{
     /// Maximum time to wait for a response before timing out.
     pub timeout: Duration,
     
@@ -62,12 +66,14 @@ pub struct Config {
 ///
 /// Returns an error if the connection cannot be established
 /// or if the configuration is invalid.
-pub fn connect(config: Config) -> Result<Connection, Error> {
+pub fn connect(config: Config) -> Result<Connection, Error>
+{
     // ...
 }
 
 /// Represents the current status of a job.
-pub enum Status {
+pub enum Status
+{
     /// Job is waiting to be processed.
     Pending,
     /// Job is currently being processed.

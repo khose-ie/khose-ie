@@ -9,19 +9,23 @@ Builder pattern methods return a modified builder. Without `#[must_use]`, callin
 ## Bad
 
 ```rust
-struct RequestBuilder {
+struct RequestBuilder
+{
     url: String,
     timeout: Option<Duration>,
     headers: Vec<(String, String)>,
 }
 
-impl RequestBuilder {
-    fn timeout(mut self, duration: Duration) -> Self {
+impl RequestBuilder
+{
+    fn timeout(mut self, duration: Duration) -> Self
+    {
         self.timeout = Some(duration);
         self
     }
     
-    fn header(mut self, key: &str, value: &str) -> Self {
+    fn header(mut self, key: &str, value: &str) -> Self
+    {
         self.headers.push((key.to_string(), value.to_string()));
         self
     }
@@ -37,21 +41,25 @@ let response = request.send();  // Sends with no timeout or headers
 ## Good
 
 ```rust
-struct RequestBuilder {
+struct RequestBuilder
+{
     url: String,
     timeout: Option<Duration>,
     headers: Vec<(String, String)>,
 }
 
-impl RequestBuilder {
+impl RequestBuilder
+{
     #[must_use = "builder methods return modified builder - chain or assign"]
-    fn timeout(mut self, duration: Duration) -> Self {
+    fn timeout(mut self, duration: Duration) -> Self
+    {
         self.timeout = Some(duration);
         self
     }
     
     #[must_use = "builder methods return modified builder - chain or assign"]
-    fn header(mut self, key: &str, value: &str) -> Self {
+    fn header(mut self, key: &str, value: &str) -> Self
+    {
         self.headers.push((key.to_string(), value.to_string()));
         self
     }
@@ -72,24 +80,29 @@ let response = RequestBuilder::new("https://api.example.com")
 
 ```rust
 #[must_use = "builders do nothing unless consumed"]
-struct ConfigBuilder {
+struct ConfigBuilder
+{
     log_level: Level,
     max_connections: usize,
 }
 
 // Now all methods returning Self warn if ignored
-impl ConfigBuilder {
-    fn log_level(mut self, level: Level) -> Self {
+impl ConfigBuilder
+{
+    fn log_level(mut self, level: Level) -> Self
+    {
         self.log_level = level;
         self
     }
     
-    fn max_connections(mut self, n: usize) -> Self {
+    fn max_connections(mut self, n: usize) -> Self
+    {
         self.max_connections = n;
         self
     }
     
-    fn build(self) -> Config {
+    fn build(self) -> Config
+    {
         Config {
             log_level: self.log_level,
             max_connections: self.max_connections,
@@ -103,13 +116,22 @@ impl ConfigBuilder {
 ```rust
 // Descriptive message helps users understand
 #[must_use = "builder methods return modified builder"]
-fn with_foo(self, foo: Foo) -> Self { ... }
+fn with_foo(self, foo: Foo) -> Self
+{
+    ...
+}
 
 #[must_use = "this creates a new String and does not modify the original"]
-fn to_uppercase(&self) -> String { ... }
+fn to_uppercase(&self) -> String
+{
+    ...
+}
 
 #[must_use = "iterator adaptors are lazy - use .collect() to consume"]
-fn map<F>(self, f: F) -> Map<Self, F> { ... }
+fn map<F>(self, f: F) -> Map<Self, F>
+{
+    ...
+}
 ```
 
 ## Clippy Lint
@@ -129,7 +151,10 @@ x.map(|v| v * 2);  // Warning: unused return value
 
 // std::Result - must_use on the type itself
 #[must_use = "this `Result` may be an `Err` variant, which should be handled"]
-pub enum Result<T, E> { ... }
+pub enum Result<T, E>
+{
+    ...
+}
 
 // Iterator adaptors
 let v = vec![1, 2, 3];

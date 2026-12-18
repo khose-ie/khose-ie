@@ -9,12 +9,14 @@
 ## Bad
 
 ```rust
-struct Document {
+struct Document
+{
     // Vec signals "might grow" but we never push after creation
     paragraphs: Vec<Paragraph>,  // 24 bytes: ptr + len + capacity
 }
 
-fn load_document(data: &[u8]) -> Document {
+fn load_document(data: &[u8]) -> Document
+{
     let paragraphs: Vec<Paragraph> = parse_paragraphs(data);
     // paragraphs has capacity >= len, wasting the capacity field
     Document { paragraphs }
@@ -24,12 +26,14 @@ fn load_document(data: &[u8]) -> Document {
 ## Good
 
 ```rust
-struct Document {
+struct Document
+{
     // Box<[T]> signals "fixed size" - clear intent
     paragraphs: Box<[Paragraph]>,  // 16 bytes: ptr + len (as fat pointer)
 }
 
-fn load_document(data: &[u8]) -> Document {
+fn load_document(data: &[u8]) -> Document
+{
     let paragraphs: Vec<Paragraph> = parse_paragraphs(data);
     Document { 
         paragraphs: paragraphs.into_boxed_slice()  // Shrinks + converts
@@ -95,12 +99,15 @@ assert_eq!(size_of::<String>(), 24);
 assert_eq!(size_of::<Box<str>>(), 16);
 
 // For immutable strings
-struct Name {
+struct Name
+{
     value: Box<str>,  // Saves 8 bytes vs String
 }
 
-impl Name {
-    fn new(s: &str) -> Self {
+impl Name
+{
+    fn new(s: &str) -> Self
+    {
         Name { value: s.into() }  // &str -> Box<str>
     }
 }
@@ -114,18 +121,22 @@ let boxed: Box<str> = s.into_boxed_str();
 
 ```rust
 // Cache with millions of entries
-struct Cache {
+struct Cache
+{
     // 8 bytes saved per entry adds up
     entries: HashMap<Key, Box<[u8]>>,
 }
 
-impl Cache {
-    fn insert(&mut self, key: Key, data: Vec<u8>) {
+impl Cache
+{
+    fn insert(&mut self, key: Key, data: Vec<u8>)
+    {
         // Convert to boxed slice for storage
         self.entries.insert(key, data.into_boxed_slice());
     }
     
-    fn get(&self, key: &Key) -> Option<&[u8]> {
+    fn get(&self, key: &Key) -> Option<&[u8]>
+    {
         // Returns regular slice reference
         self.entries.get(key).map(|b| b.as_ref())
     }

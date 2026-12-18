@@ -9,7 +9,8 @@ Using `i64` when `i16` suffices wastes 6 bytes per value. In arrays, vectors, an
 ## Bad
 
 ```rust
-struct Pixel {
+struct Pixel
+{
     r: u64,  // Color channels 0-255 = 8 bits needed
     g: u64,  // Using 64 bits = 8x waste
     b: u64,
@@ -17,13 +18,15 @@ struct Pixel {
 }
 // Size: 32 bytes per pixel
 
-struct HttpStatus {
+struct HttpStatus
+{
     code: i32,      // HTTP codes 100-599 = 10 bits needed
     version: i32,   // HTTP 1.0, 1.1, 2, 3 = 2 bits needed
 }
 // Size: 8 bytes per status
 
-struct GeoPoint {
+struct GeoPoint
+{
     lat: f64,   // -90 to 90
     lon: f64,   // -180 to 180
 }
@@ -33,7 +36,8 @@ struct GeoPoint {
 ## Good
 
 ```rust
-struct Pixel {
+struct Pixel
+{
     r: u8,
     g: u8,
     b: u8,
@@ -41,13 +45,15 @@ struct Pixel {
 }
 // Size: 4 bytes per pixel (8x smaller!)
 
-struct HttpStatus {
+struct HttpStatus
+{
     code: u16,      // 100-599 fits in u16
     version: u8,    // 1, 2, 3 fits in u8
 }
 // Size: 3 bytes (+ 1 padding = 4 bytes)
 
-struct GeoPoint {
+struct GeoPoint
+{
     lat: f32,   // ~7 decimal digits precision
     lon: f32,   // Sufficient for most geo applications
 }
@@ -73,7 +79,8 @@ struct GeoPoint {
 use std::mem::size_of;
 
 // Poor ordering - 24 bytes due to padding
-struct Wasteful {
+struct Wasteful
+{
     a: u8,    // 1 byte + 7 padding
     b: u64,   // 8 bytes
     c: u8,    // 1 byte + 7 padding
@@ -81,7 +88,8 @@ struct Wasteful {
 assert_eq!(size_of::<Wasteful>(), 24);
 
 // Better ordering - 16 bytes
-struct Efficient {
+struct Efficient
+{
     b: u64,   // 8 bytes (aligned)
     a: u8,    // 1 byte
     c: u8,    // 1 byte + 6 padding
@@ -89,7 +97,8 @@ struct Efficient {
 assert_eq!(size_of::<Efficient>(), 16);
 
 // Even better with smaller types - 10 bytes
-struct Compact {
+struct Compact
+{
     b: u32,   // 4 bytes (if u32 suffices)
     a: u8,    // 1 byte
     c: u8,    // 1 byte
@@ -109,9 +118,11 @@ let big: u32 = 1000;
 let small: u8 = big.try_into().expect("value out of range");
 
 // Or use checked conversion
-if let Ok(small) = u8::try_from(big) {
+if let Ok(small) = u8::try_from(big)
+{
     use_small(small);
-} else {
+} else
+{
     handle_overflow();
 }
 ```
@@ -123,7 +134,8 @@ use bitflags::bitflags;
 
 // Instead of 8 separate bool fields (8 bytes minimum)
 bitflags! {
-    struct Permissions: u8 {
+    struct Permissions: u8
+    {
         const READ    = 0b0000_0001;
         const WRITE   = 0b0000_0010;
         const EXECUTE = 0b0000_0100;
@@ -133,7 +145,8 @@ bitflags! {
 // All 8 flags in 1 byte!
 
 let perms = Permissions::READ | Permissions::WRITE;
-if perms.contains(Permissions::READ) {
+if perms.contains(Permissions::READ)
+{
     // ...
 }
 ```

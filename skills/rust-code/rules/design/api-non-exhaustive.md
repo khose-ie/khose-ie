@@ -10,14 +10,16 @@ Adding a variant to a public enum or a field to a public struct is normally a br
 
 ```rust
 // Public enum - adding variant breaks downstream matches
-pub enum ErrorKind {
+pub enum ErrorKind
+{
     NotFound,
     PermissionDenied,
     TimedOut,
 }
 
 // Downstream code
-match error.kind() {
+match error.kind()
+{
     ErrorKind::NotFound => ...,
     ErrorKind::PermissionDenied => ...,
     ErrorKind::TimedOut => ...,
@@ -25,7 +27,8 @@ match error.kind() {
 }
 
 // Public struct - adding field breaks downstream construction
-pub struct Config {
+pub struct Config
+{
     pub name: String,
     pub value: i32,
 }
@@ -40,7 +43,8 @@ let config = Config { name: "test".into(), value: 42 };
 ```rust
 // Can add variants in minor versions
 #[non_exhaustive]
-pub enum ErrorKind {
+pub enum ErrorKind
+{
     NotFound,
     PermissionDenied,
     TimedOut,
@@ -48,7 +52,8 @@ pub enum ErrorKind {
 }
 
 // Downstream code MUST have wildcard
-match error.kind() {
+match error.kind()
+{
     ErrorKind::NotFound => ...,
     ErrorKind::PermissionDenied => ...,
     ErrorKind::TimedOut => ...,
@@ -57,7 +62,8 @@ match error.kind() {
 
 // Can add fields in minor versions
 #[non_exhaustive]
-pub struct Config {
+pub struct Config
+{
     pub name: String,
     pub value: i32,
 }
@@ -66,8 +72,10 @@ pub struct Config {
 // let config = Config { name: "test".into(), value: 42 };  // Error!
 
 // Must use constructor
-impl Config {
-    pub fn new(name: impl Into<String>, value: i32) -> Self {
+impl Config
+{
+    pub fn new(name: impl Into<String>, value: i32) -> Self
+    {
         Config { name: name.into(), value }
     }
 }
@@ -77,14 +85,17 @@ impl Config {
 
 ```rust
 #[non_exhaustive]
-pub enum Status {
+pub enum Status
+{
     Active,
     Inactive,
 }
 
 // Inside your crate: exhaustive match is allowed
-fn internal(s: Status) {
-    match s {
+fn internal(s: Status)
+{
+    match s
+    {
         Status::Active => {},
         Status::Inactive => {},
         // No wildcard needed inside defining crate
@@ -92,8 +103,10 @@ fn internal(s: Status) {
 }
 
 // Outside your crate: wildcard required
-fn external(s: my_crate::Status) {
-    match s {
+fn external(s: my_crate::Status)
+{
+    match s
+    {
         my_crate::Status::Active => {},
         my_crate::Status::Inactive => {},
         _ => {},  // REQUIRED
@@ -105,20 +118,24 @@ fn external(s: my_crate::Status) {
 
 ```rust
 #[non_exhaustive]
-pub struct Point {
+pub struct Point
+{
     pub x: f64,
     pub y: f64,
 }
 
-impl Point {
+impl Point
+{
     // Provide constructor
-    pub fn new(x: f64, y: f64) -> Self {
+    pub fn new(x: f64, y: f64) -> Self
+    {
         Point { x, y }
     }
 }
 
 // External code can read fields but not construct with literals
-fn external(p: Point) {
+fn external(p: Point)
+{
     println!("x: {}, y: {}", p.x, p.y);  // Reading is fine
     
     // let p2 = Point { x: 1.0, y: 2.0 };  // Error!
@@ -129,17 +146,22 @@ fn external(p: Point) {
 ## Non-Exhaustive Variants
 
 ```rust
-pub enum Message {
+pub enum Message
+{
     // Specific variant is non-exhaustive
     #[non_exhaustive]
-    Error { code: u32, message: String },
+    Error
+    {
+        code: u32, message: String
+    },
     
     Ok(Data),
 }
 
 // Can destructure Ok normally
 // But Error requires `..` to handle future fields
-match msg {
+match msg
+{
     Message::Ok(data) => {},
     Message::Error { code, message, .. } => {},  // `..` required
 }
@@ -150,20 +172,34 @@ match msg {
 ```rust
 // ✅ Use for public API types that may evolve
 #[non_exhaustive]
-pub enum ApiError { ... }
+pub enum ApiError
+{
+    ...
+}
 
 #[non_exhaustive]
-pub struct Options { ... }
+pub struct Options
+{
+    ...
+}
 
 // ✅ Use for error types
 #[non_exhaustive]
-pub enum MyError { ... }
+pub enum MyError
+{
+    ...
+}
 
 // ❌ Don't use for internal types
-enum InternalState { ... }  // Not public, no concern
+enum InternalState
+{
+    ...
+}  // Not public, no concern
 
 // ❌ Don't use for stable, complete types
-pub enum Ordering {  // Less, Equal, Greater is complete
+pub enum Ordering
+{
+    // Less, Equal, Greater is complete
     Less,
     Equal,
     Greater,

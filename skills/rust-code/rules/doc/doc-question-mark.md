@@ -19,7 +19,8 @@ Rust doctests wrap examples in a function that returns `Result<(), E>` by defaul
 /// let config = Config::from_file("config.toml").unwrap();
 /// println!("{:?}", config.database_url);
 /// ```
-pub fn from_file(path: &str) -> Result<Config, Error> {
+pub fn from_file(path: &str) -> Result<Config, Error>
+{
     // ...
 }
 
@@ -32,7 +33,8 @@ pub fn from_file(path: &str) -> Result<Config, Error> {
 /// let response = client.get("https://api.example.com").unwrap();
 /// let data: Data = response.json().unwrap();
 /// ```
-pub async fn get(&self, url: &str) -> Result<Response, Error> {
+pub async fn get(&self, url: &str) -> Result<Response, Error>
+{
     // ...
 }
 ```
@@ -52,7 +54,8 @@ pub async fn get(&self, url: &str) -> Result<Response, Error> {
 /// # Ok(())
 /// # }
 /// ```
-pub fn from_file(path: &str) -> Result<Config, Error> {
+pub fn from_file(path: &str) -> Result<Config, Error>
+{
     // ...
 }
 
@@ -69,7 +72,8 @@ pub fn from_file(path: &str) -> Result<Config, Error> {
 /// # Ok(())
 /// # }
 /// ```
-pub async fn get(&self, url: &str) -> Result<Response, Error> {
+pub async fn get(&self, url: &str) -> Result<Response, Error>
+{
     // ...
 }
 ```

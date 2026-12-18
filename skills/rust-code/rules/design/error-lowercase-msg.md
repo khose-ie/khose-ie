@@ -12,7 +12,8 @@ Error messages are often chained, logged, or displayed with additional context. 
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum ConfigError {
+enum ConfigError
+{
     #[error("Failed to read config file.")]  // Capital F, trailing period
     ReadFailed(#[from] std::io::Error),
     
@@ -33,7 +34,8 @@ enum ConfigError {
 use thiserror::Error;
 
 #[derive(Error, Debug)]
-enum ConfigError {
+enum ConfigError
+{
     #[error("failed to read config file")]  // lowercase, no period
     ReadFailed(#[from] std::io::Error),
     
@@ -79,7 +81,8 @@ The standard library follows this convention:
 ```rust
 use anyhow::{Context, Result};
 
-fn load_user(id: u64) -> Result<User> {
+fn load_user(id: u64) -> Result<User>
+{
     let data = fetch(id)
         .with_context(|| format!("failed to fetch user {}", id))?;
     
@@ -96,7 +99,8 @@ fn load_user(id: u64) -> Result<User> {
 ```rust
 #[derive(Error, Debug)]
 #[error("invalid configuration")]  // Display: for users/logs
-pub struct ConfigError {
+pub struct ConfigError
+{
     path: PathBuf,
     source: io::Error,
 }

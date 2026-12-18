@@ -9,8 +9,10 @@
 ## Bad
 
 ```rust
-fn top_priority_task(tasks: &mut Vec<(u32, String)>) -> Option<String> {
-    if tasks.is_empty() {
+fn top_priority_task(tasks: &mut Vec<(u32, String)>) -> Option<String>
+{
+    if tasks.is_empty()
+    {
         return None;
     }
     // O(n) scan to find the max, then O(n) shift to remove it — O(n) per call.
@@ -22,14 +24,16 @@ fn top_priority_task(tasks: &mut Vec<(u32, String)>) -> Option<String> {
     Some(tasks.remove(max_idx).1)
 }
 
-fn main() {
+fn main()
+{
     let mut tasks = vec![
         (3, "low priority".to_string()),
         (10, "urgent".to_string()),
         (7, "medium priority".to_string()),
     ];
     // Repeated calls become O(n²) overall.
-    while let Some(task) = top_priority_task(&mut tasks) {
+    while let Some(task) = top_priority_task(&mut tasks)
+    {
         println!("running: {task}");
     }
 }
@@ -42,12 +46,14 @@ use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
 #[derive(Eq, PartialEq, Ord, PartialOrd)]
-struct Task {
+struct Task
+{
     priority: u32, // higher = more urgent
     name: String,
 }
 
-fn run_scheduler(tasks: impl IntoIterator<Item = (u32, &'static str)>) {
+fn run_scheduler(tasks: impl IntoIterator<Item = (u32, &'static str)>)
+{
     // BinaryHeap: O(log n) push and pop — max-priority task extracted first.
     let mut heap: BinaryHeap<Task> = tasks
         .into_iter()
@@ -57,17 +63,21 @@ fn run_scheduler(tasks: impl IntoIterator<Item = (u32, &'static str)>) {
         })
         .collect();
 
-    while let Some(task) = heap.pop() {
+    while let Some(task) = heap.pop()
+    {
         println!("running [priority={}]: {}", task.priority, task.name);
     }
 }
 
-fn top_k_largest(values: &[i32], k: usize) -> Vec<i32> {
+fn top_k_largest(values: &[i32], k: usize) -> Vec<i32>
+{
     // Min-heap of size k using Reverse<i32>: keeps the k largest elements.
     let mut min_heap: BinaryHeap<Reverse<i32>> = BinaryHeap::with_capacity(k + 1);
-    for &v in values {
+    for &v in values
+    {
         min_heap.push(Reverse(v));
-        if min_heap.len() > k {
+        if min_heap.len() > k
+        {
             min_heap.pop(); // discard the current minimum
         }
     }
@@ -77,7 +87,8 @@ fn top_k_largest(values: &[i32], k: usize) -> Vec<i32> {
     result
 }
 
-fn main() {
+fn main()
+{
     run_scheduler([
         (3, "low priority task"),
         (10, "urgent task"),

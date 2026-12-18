@@ -71,12 +71,14 @@ proptest! {
 use proptest::prelude::*;
 
 #[derive(Debug, Clone)]
-struct User {
+struct User
+{
     name: String,
     age: u8,
 }
 
-fn user_strategy() -> impl Strategy<Value = User> {
+fn user_strategy() -> impl Strategy<Value = User>
+{
     ("[a-zA-Z]{1,20}", 0..120u8)
         .prop_map(|(name, age)| User { name, age })
 }
@@ -93,7 +95,8 @@ proptest! {
 use proptest_derive::Arbitrary;
 
 #[derive(Debug, Arbitrary)]
-struct Point {
+struct Point
+{
     x: i32,
     y: i32,
 }

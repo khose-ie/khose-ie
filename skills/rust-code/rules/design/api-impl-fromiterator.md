@@ -11,16 +11,25 @@ The Rust API Guidelines (C-COLLECT) require that collection types implement `Fro
 ```rust
 struct Bag<T>(Vec<T>);
 
-impl<T> Bag<T> {
-    fn new() -> Self { Bag(Vec::new()) }
+impl<T> Bag<T>
+{
+    fn new() -> Self
+    {
+        Bag(Vec::new())
+    }
 
-    fn push(&mut self, item: T) { self.0.push(item); }
+    fn push(&mut self, item: T)
+    {
+        self.0.push(item);
+    }
 }
 
-fn main() {
+fn main()
+{
     // Callers must loop manually — no collect(), no extend(), no for loop
     let mut b = Bag::new();
-    for x in [1, 2, 3] {
+    for x in [1, 2, 3]
+    {
         b.push(x);
     }
 }
@@ -31,61 +40,85 @@ fn main() {
 ```rust
 struct Bag<T>(Vec<T>);
 
-impl<T> Bag<T> {
-    fn new() -> Self { Bag(Vec::new()) }
+impl<T> Bag<T>
+{
+    fn new() -> Self
+    {
+        Bag(Vec::new())
+    }
 
-    fn push(&mut self, item: T) { self.0.push(item); }
+    fn push(&mut self, item: T)
+    {
+        self.0.push(item);
+    }
 
-    fn len(&self) -> usize { self.0.len() }
+    fn len(&self) -> usize
+    {
+        self.0.len()
+    }
 
-    fn is_empty(&self) -> bool { self.0.is_empty() }
+    fn is_empty(&self) -> bool
+    {
+        self.0.is_empty()
+    }
 }
 
 // 1. FromIterator — enables .collect::<Bag<T>>()
-impl<T> FromIterator<T> for Bag<T> {
-    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
+impl<T> FromIterator<T> for Bag<T>
+{
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self
+    {
         Bag(iter.into_iter().collect())
     }
 }
 
 // 2. Extend — enables .extend(iter) and is used internally by collect
-impl<T> Extend<T> for Bag<T> {
-    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
+impl<T> Extend<T> for Bag<T>
+{
+    fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I)
+    {
         self.0.extend(iter);
     }
 }
 
 // 3a. IntoIterator for owned Bag (consuming)
-impl<T> IntoIterator for Bag<T> {
+impl<T> IntoIterator for Bag<T>
+{
     type Item = T;
     type IntoIter = std::vec::IntoIter<T>;
 
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.0.into_iter()
     }
 }
 
 // 3b. IntoIterator for &Bag (borrowing)
-impl<'a, T> IntoIterator for &'a Bag<T> {
+impl<'a, T> IntoIterator for &'a Bag<T>
+{
     type Item = &'a T;
     type IntoIter = std::slice::Iter<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.0.iter()
     }
 }
 
 // 3c. IntoIterator for &mut Bag (mutable borrowing)
-impl<'a, T> IntoIterator for &'a mut Bag<T> {
+impl<'a, T> IntoIterator for &'a mut Bag<T>
+{
     type Item = &'a mut T;
     type IntoIter = std::slice::IterMut<'a, T>;
 
-    fn into_iter(self) -> Self::IntoIter {
+    fn into_iter(self) -> Self::IntoIter
+    {
         self.0.iter_mut()
     }
 }
 
-fn main() {
+fn main()
+{
     // collect works
     let b: Bag<i32> = [1, 2, 3].into_iter().collect();
     assert_eq!(b.len(), 3);
@@ -96,7 +129,8 @@ fn main() {
     assert_eq!(b2.len(), 3);
 
     // for loop works on &Bag
-    for x in &b {
+    for x in &b
+    {
         let _ = x;
     }
 

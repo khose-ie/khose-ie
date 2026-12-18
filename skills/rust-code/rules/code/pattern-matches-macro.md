@@ -9,28 +9,35 @@
 ## Bad
 
 ```rust
-enum Status {
+enum Status
+{
     Active,
     Pending,
     Closed,
 }
 
-fn is_active(s: &Status) -> bool {
-    match s {
+fn is_active(s: &Status) -> bool
+{
+    match s
+    {
         Status::Active => true,
         _ => false,
     }
 }
 
-fn is_small_digit(n: u32) -> bool {
-    match n {
+fn is_small_digit(n: u32) -> bool
+{
+    match n
+    {
         1..=9 => true,
         _ => false,
     }
 }
 
-fn is_positive(opt: Option<i32>) -> bool {
-    match opt {
+fn is_positive(opt: Option<i32>) -> bool
+{
+    match opt
+    {
         Some(v) if v > 0 => true,
         _ => false,
     }
@@ -40,21 +47,25 @@ fn is_positive(opt: Option<i32>) -> bool {
 ## Good
 
 ```rust
-enum Status {
+enum Status
+{
     Active,
     Pending,
     Closed,
 }
 
-fn is_active(s: &Status) -> bool {
+fn is_active(s: &Status) -> bool
+{
     matches!(s, Status::Active)
 }
 
-fn is_small_digit(n: u32) -> bool {
+fn is_small_digit(n: u32) -> bool
+{
     matches!(n, 1..=9)
 }
 
-fn is_positive(opt: Option<i32>) -> bool {
+fn is_positive(opt: Option<i32>) -> bool
+{
     matches!(opt, Some(v) if v > 0)
 }
 ```
@@ -64,7 +75,8 @@ fn is_positive(opt: Option<i32>) -> bool {
 `matches!` accepts alternation with `|`, making multi-variant checks concise:
 
 ```rust
-fn is_terminal(s: &Status) -> bool {
+fn is_terminal(s: &Status) -> bool
+{
     matches!(s, Status::Closed | Status::Pending)
 }
 ```
@@ -74,12 +86,15 @@ fn is_terminal(s: &Status) -> bool {
 `matches!` pairs especially well with the `is_`/`has_`/`can_` naming convention for boolean predicate methods:
 
 ```rust
-impl Status {
-    pub fn is_active(&self) -> bool {
+impl Status
+{
+    pub fn is_active(&self) -> bool
+    {
         matches!(self, Self::Active)
     }
 
-    pub fn is_terminal(&self) -> bool {
+    pub fn is_terminal(&self) -> bool
+    {
         matches!(self, Self::Closed | Self::Pending)
     }
 }

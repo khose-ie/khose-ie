@@ -16,14 +16,16 @@ let (tx, mut rx) = mpsc::unbounded_channel::<Message>();
 
 // Fast producer, slow consumer = unbounded memory growth
 tokio::spawn(async move {
-    loop {
+    loop
+    {
         let msg = generate_message();
         tx.send(msg).unwrap();  // Never blocks, never fails (until OOM)
     }
 });
 
 tokio::spawn(async move {
-    while let Some(msg) = rx.recv().await {
+    while let Some(msg) = rx.recv().await
+    {
         slow_process(msg).await;  // Can't keep up
     }
 });
@@ -40,7 +42,8 @@ let (tx, mut rx) = mpsc::channel::<Message>(100);  // Max 100 items
 
 // Producer waits when channel full
 tokio::spawn(async move {
-    loop {
+    loop
+    {
         let msg = generate_message();
         // Blocks if channel is full - natural backpressure
         tx.send(msg).await.unwrap();
@@ -48,7 +51,8 @@ tokio::spawn(async move {
 });
 
 tokio::spawn(async move {
-    while let Some(msg) = rx.recv().await {
+    while let Some(msg) = rx.recv().await
+    {
         slow_process(msg).await;
     }
 });
@@ -91,18 +95,22 @@ let (tx, mut rx) = mpsc::channel::<Message>(100);
 tx.send(msg).await?;
 
 // Option 2: Try send, fail if full
-match tx.try_send(msg) {
+match tx.try_send(msg)
+{
     Ok(()) => println!("Sent"),
-    Err(TrySendError::Full(msg)) => {
+    Err(TrySendError::Full(msg)) =>
+    {
         println!("Channel full, dropping message");
     }
-    Err(TrySendError::Closed(msg)) => {
+    Err(TrySendError::Closed(msg)) =>
+    {
         println!("Receiver dropped");
     }
 }
 
 // Option 3: Timeout
-match timeout(Duration::from_secs(1), tx.send(msg)).await {
+match timeout(Duration::from_secs(1), tx.send(msg)).await
+{
     Ok(Ok(())) => println!("Sent"),
     Ok(Err(_)) => println!("Channel closed"),
     Err(_) => println!("Timeout - channel full for too long"),
@@ -137,7 +145,8 @@ let (tx, rx) = watch::channel::<State>(initial);
 ## Worker Pool Pattern
 
 ```rust
-async fn process_with_workers(items: Vec<Item>) -> Vec<Result> {
+async fn process_with_workers(items: Vec<Item>) -> Vec<Result>
+{
     let (tx, rx) = mpsc::channel(100);
     let rx = Arc::new(Mutex::new(rx));
     
@@ -145,12 +154,14 @@ async fn process_with_workers(items: Vec<Item>) -> Vec<Result> {
     let workers: Vec<_> = (0..4).map(|_| {
         let rx = rx.clone();
         tokio::spawn(async move {
-            loop {
+            loop
+                                        {
                 let item = {
                     let mut rx = rx.lock().await;
                     rx.recv().await
                 };
-                match item {
+                match item
+                                            {
                     Some(item) => process(item).await,
                     None => break,
                 }
@@ -159,7 +170,8 @@ async fn process_with_workers(items: Vec<Item>) -> Vec<Result> {
     }).collect();
     
     // Send items
-    for item in items {
+    for item in items
+    {
         tx.send(item).await.unwrap();
     }
     drop(tx);  // Signal workers to stop

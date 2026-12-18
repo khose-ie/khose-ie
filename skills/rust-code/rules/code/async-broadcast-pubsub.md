@@ -31,13 +31,15 @@ let mut rx1 = tx.subscribe();
 let mut rx2 = tx.subscribe();
 
 tokio::spawn(async move {
-    while let Ok(event) = rx1.recv().await {
+    while let Ok(event) = rx1.recv().await
+    {
         handle_in_logger(event);
     }
 });
 
 tokio::spawn(async move {
-    while let Ok(event) = rx2.recv().await {
+    while let Ok(event) = rx2.recv().await
+    {
         handle_in_metrics(event);
     }
 });
@@ -71,17 +73,22 @@ use tokio::sync::broadcast::{self, error::RecvError};
 
 let (tx, mut rx) = broadcast::channel::<Event>(16);
 
-loop {
-    match rx.recv().await {
-        Ok(event) => {
+loop
+{
+    match rx.recv().await
+    {
+        Ok(event) =>
+        {
             process(event);
         }
-        Err(RecvError::Lagged(count)) => {
+        Err(RecvError::Lagged(count)) =>
+        {
             // Receiver couldn't keep up, missed `count` messages
             log::warn!("Missed {} events", count);
             // Continue receiving new messages
         }
-        Err(RecvError::Closed) => {
+        Err(RecvError::Closed) =>
+        {
             break;  // All senders dropped
         }
     }
@@ -94,28 +101,40 @@ loop {
 use tokio::sync::broadcast;
 
 #[derive(Clone, Debug)]
-enum AppEvent {
-    UserLoggedIn { user_id: u64 },
-    OrderCreated { order_id: u64 },
+enum AppEvent
+{
+    UserLoggedIn
+    {
+        user_id: u64
+    },
+    OrderCreated
+    {
+        order_id: u64
+    },
     SystemShutdown,
 }
 
-struct EventBus {
+struct EventBus
+{
     tx: broadcast::Sender<AppEvent>,
 }
 
-impl EventBus {
-    fn new() -> Self {
+impl EventBus
+{
+    fn new() -> Self
+    {
         let (tx, _) = broadcast::channel(1000);
         EventBus { tx }
     }
     
-    fn publish(&self, event: AppEvent) {
+    fn publish(&self, event: AppEvent)
+    {
         // Ignore error if no subscribers
         let _ = self.tx.send(event);
     }
     
-    fn subscribe(&self) -> broadcast::Receiver<AppEvent> {
+    fn subscribe(&self) -> broadcast::Receiver<AppEvent>
+    {
         self.tx.subscribe()
     }
 }
@@ -126,7 +145,8 @@ let bus = EventBus::new();
 // Logger subscribes
 let mut log_rx = bus.subscribe();
 tokio::spawn(async move {
-    while let Ok(event) = log_rx.recv().await {
+    while let Ok(event) = log_rx.recv().await
+    {
         log::info!("Event: {:?}", event);
     }
 });
@@ -134,7 +154,8 @@ tokio::spawn(async move {
 // Metrics subscribes
 let mut metrics_rx = bus.subscribe();
 tokio::spawn(async move {
-    while let Ok(event) = metrics_rx.recv().await {
+    while let Ok(event) = metrics_rx.recv().await
+    {
         record_metric(&event);
     }
 });
@@ -166,7 +187,8 @@ let (tx, _) = watch::channel(initial_state);
 use tokio::sync::broadcast;
 
 #[derive(Clone)]  // Required for broadcast
-struct Event {
+struct Event
+{
     data: String,
 }
 
