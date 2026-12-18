@@ -67,6 +67,10 @@
 
 - [`control-iter-over-index`](rules/code/control-iter-over-index.md) - Prefer iterating over collections directly instead of using index-based loops
 
+### Formatting
+
+- [`format-block-line`](rules/code/format-block-line.md) - Separate control-flow blocks and logical statement groups with a single blank line
+
 ### Conversions
 
 - [`convert-tryfrom-fallible`](rules/code/convert-tryfrom-fallible.md) - Implement `TryFrom` for fallible conversions instead of ad-hoc conversion functions
